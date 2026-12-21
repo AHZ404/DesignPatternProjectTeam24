@@ -1,24 +1,20 @@
 import beneficiary.controller.BeneficiaryController;
 import beneficiary.model.Beneficiary;
-import beneficiary.service.BeneficiaryService;
 import beneficiary.view.BeneficiaryPanel;
 
 import database.DatabaseObserver;
 import database.JsonRepository;
 
+import facade.NonProfitFacade;
+
 import donation.controller.DonationController;
 import donation.model.*;
-import donation.service.DonationService;
 import donation.view.DonationPanel;
 
 import user.model.EventCoordinator;
 
 import volunteer.controller.VolunteerController;
 import volunteer.model.Volunteer;
-import volunteer.service.ConsoleVolunteerNotifier;
-import volunteer.service.JsonVolunteerRepository;
-import volunteer.service.VolunteerService;
-import volunteer.service.VolunteerTaskFactory;
 import volunteer.view.VolunteerPanel;
 
 import javax.swing.*;
@@ -33,9 +29,8 @@ public class Main {
     private static final String ADMIN_PASSWORD = "admin";
     private static final String NEW_ACCOUNT = "+ Create new account";
 
-    private static BeneficiaryService beneficiaryService;
-    private static DonationService donationService;
-    private static VolunteerService volunteerService;
+    // Facade: the only object Main uses to reach the three modules
+    private static NonProfitFacade facade;
 
     public static void main(String[] args) {
         if (args.length > 0 && "--donation-demo".equals(args[0])) {
@@ -57,12 +52,8 @@ public class Main {
             } catch (Exception ignored) { }
 
             try {
-                // Single shared JSON Database (Singleton) used by every module
-                JsonRepository jsonDb = JsonRepository.getInstance();
-                beneficiaryService = new BeneficiaryService(jsonDb);
-                donationService = new DonationService(jsonDb);
-                volunteerService = new VolunteerService(
-                        new JsonVolunteerRepository(jsonDb), new VolunteerTaskFactory(), new ConsoleVolunteerNotifier());
+                // Facade creates every service on the shared JSON Database (Singleton)
+                facade = new NonProfitFacade();
             } catch (RuntimeException ex) {
                 JOptionPane.showMessageDialog(null, "Cannot load JSON database: " + ex.getMessage(),
                         "Database Storage Error", JOptionPane.ERROR_MESSAGE);
@@ -111,9 +102,7 @@ public class Main {
     private static Integer chooseAccount(String role) {
         List<Object> accounts = new ArrayList<>();
         accounts.add(NEW_ACCOUNT);
-        if (DONOR.equals(role)) accounts.addAll(donationService.listDonors());
-        if (VOLUNTEER.equals(role)) accounts.addAll(volunteerService.getAllVolunteers());
-        if (BENEFICIARY.equals(role)) accounts.addAll(beneficiaryService.listBeneficiaries(""));
+        accounts.addAll(facade.getAccounts(role));
 
         Object picked = JOptionPane.showInputDialog(null, "Choose your account", role + " login",
                 JOptionPane.QUESTION_MESSAGE, null, accounts.toArray(), accounts.get(accounts.size() > 1 ? 1 : 0));
@@ -132,9 +121,7 @@ public class Main {
         form.add(new JLabel(third)); form.add(f3);
         if (JOptionPane.showConfirmDialog(null, form, "New " + role, JOptionPane.OK_CANCEL_OPTION,
                 JOptionPane.PLAIN_MESSAGE) != JOptionPane.OK_OPTION) return null;
-        if (DONOR.equals(role)) return donationService.addDonor(name.getText(), f2.getText(), "", f3.getText()).getDonorId();
-        if (VOLUNTEER.equals(role)) return volunteerService.registerVolunteer(name.getText(), f2.getText(), f3.getText(), List.of()).getUserId();
-        return beneficiaryService.register(name.getText(), f2.getText(), f3.getText()).getId();
+        return facade.createAccount(role, name.getText(), f2.getText(), f3.getText());
     }
 
     /** Builds the window for the given user type. Admin sees every module; other users see only their own data. */
@@ -145,9 +132,9 @@ public class Main {
 
         if (ADMIN.equals(role)) {
             EventCoordinator coordinator = new EventCoordinator(0, "Administrator", "admin@ngo.org", "");
-            DonationPanel donationPanel = new DonationPanel(new DonationController(donationService));
-            BeneficiaryPanel beneficiaryPanel = new BeneficiaryPanel(new BeneficiaryController(beneficiaryService));
-            VolunteerPanel volunteerPanel = new VolunteerPanel(new VolunteerController(volunteerService, coordinator));
+            DonationPanel donationPanel = new DonationPanel(new DonationController(facade.getDonationService()));
+            BeneficiaryPanel beneficiaryPanel = new BeneficiaryPanel(new BeneficiaryController(facade.getBeneficiaryService()));
+            VolunteerPanel volunteerPanel = new VolunteerPanel(new VolunteerController(facade.getVolunteerService(), coordinator));
             JTabbedPane tabs = new JTabbedPane();
             tabs.addTab("Donation Management", donationPanel);
             tabs.addTab("Beneficiary Management", beneficiaryPanel);
@@ -155,16 +142,16 @@ public class Main {
             content = tabs;
             observe(window, donationPanel, beneficiaryPanel, volunteerPanel);
         } else if (DONOR.equals(role)) {
-            DonationPanel panel = new DonationPanel(new DonationController(donationService), id);
+            DonationPanel panel = new DonationPanel(new DonationController(facade.getDonationService()), id);
             content = panel;
             observe(window, panel);
         } else if (VOLUNTEER.equals(role)) {
-            Volunteer me = volunteerService.getVolunteer(id);
-            VolunteerPanel panel = new VolunteerPanel(new VolunteerController(volunteerService, me), id);
+            Volunteer me = facade.getVolunteerService().getVolunteer(id);
+            VolunteerPanel panel = new VolunteerPanel(new VolunteerController(facade.getVolunteerService(), me), id);
             content = panel;
             observe(window, panel);
         } else {
-            BeneficiaryPanel panel = new BeneficiaryPanel(new BeneficiaryController(beneficiaryService), id);
+            BeneficiaryPanel panel = new BeneficiaryPanel(new BeneficiaryController(facade.getBeneficiaryService()), id);
             content = panel;
             observe(window, panel);
         }

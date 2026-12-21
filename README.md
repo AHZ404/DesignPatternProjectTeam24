@@ -10,7 +10,7 @@ A Java Swing desktop application designed for non-profit organizations to manage
 - **GUI Framework:** Java Swing (`JFrame`, `JTabbedPane`, `JSplitPane`, `JTable`)
 - **Persistence:** Local JSON file storage via Jackson (`jackson-databind`)
 - **Architecture:** Model-View-Controller (MVC) Pattern
-- **Design Patterns:** Strategy, Decorator, Factory, Singleton, Observer, Repository and MVC (see the [Design Pattern Map](#-design-pattern-map))
+- **Design Patterns:** Strategy, Decorator, Factory, Singleton, Observer, Facade, Repository and MVC (see the [Design Pattern Map](#-design-pattern-map))
 
 ---
 
@@ -23,6 +23,7 @@ A Java Swing desktop application designed for non-profit organizations to manage
 | **Factory** | Volunteer | `VolunteerTaskFactory.createTask(type, ...)` builds `FundraiserTask`, `WorkshopTask` or `OutreachTask` (subclasses of abstract `VolunteerTask`); called by `VolunteerService` | Used when the admin creates a task in **Volunteer Management → Tasks**. |
 | **Singleton** | Database | `JsonRepository`: private constructor + `JsonRepository.getInstance()` | Exactly one database object is created (from `data/database.json`) and shared by every module and every login session. |
 | **Observer** | Database + all UI panels | Subject: `JsonRepository` (`registerObserver`, `removeObserver`, `notifyObservers`). Observer interface: `DatabaseObserver` (`databaseChanged()`). Concrete observers: `DonationPanel`, `BeneficiaryPanel`, `VolunteerPanel`. Wiring: `Main.observe(...)` | After every saved change the database notifies all open screens, which refresh themselves. Example: an in-kind donation appears immediately in **Beneficiary Management → Inventory & Aid**. Screens unregister when their window closes or the user logs out. |
+| **Facade** | All modules | `NonProfitFacade` (in `facade/`) hides `DonationService`, `VolunteerService` and `BeneficiaryService`; client: `Main` | `Main` creates one facade instead of building every service itself, and the login screen calls `getAccounts(role)` and `createAccount(...)` instead of a separate call for each module. |
 | **Repository** | Volunteer | `VolunteerRepository` (interface), `JsonVolunteerRepository` (implementation over `JsonRepository`) | Volunteer business logic does not depend on how data is stored. |
 | **MVC** | Donation, Beneficiary, Volunteer | `model/` classes, `view/*Panel`, `controller/*Controller`, `service/*Service` | Views only call controllers; controllers delegate to services; services read/write the database. |
 
