@@ -83,6 +83,15 @@ public class JsonVolunteerRepository implements VolunteerRepository {
     }
 
     @Override
+    public void saveApproval(VolunteerHourRecord record, Volunteer volunteer) {
+        db.update(d -> {
+            d.volunteerHours.put(record.getRecordId(), record);
+            d.volunteers.put(volunteer.getUserId(), volunteer);
+            return null;
+        });
+    }
+
+    @Override
     public void saveHourRecord(VolunteerHourRecord r) {
         db.update(d -> d.volunteerHours.put(r.getRecordId(), r));
     }

@@ -6,6 +6,10 @@ import java.util.Date;
 public class Donation implements Serializable {
     private static final long serialVersionUID = 1L;
 
+    private int resourceId; // Zero for older records without a verified inventory link.
+    public int getResourceId() { return resourceId; }
+    public void setResourceId(int id) { resourceId = id; }
+
     private int donationId;
     private int donorId;
     private double amount;
@@ -77,6 +81,8 @@ public class Donation implements Serializable {
             System.out.println("No payment strategy selected!");
             return false;
         }
-        return paymentStrategy.ProcessPayment(this.amount);
+        boolean success = paymentStrategy.ProcessPayment(amount);
+        status = success ? "COMPLETED" : "FAILED";
+        return success;
     }
 }

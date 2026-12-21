@@ -28,6 +28,8 @@ public class DonationService {
     }
 
     public void updateDonor(int donorId, String name, String email, String phone, String taxId) {
+        if (name == null || name.isBlank())
+            throw new IllegalArgumentException("Donor name required.");
         repository.update(db -> {
             Donor donor = db.donors.get(donorId);
             if (donor == null) throw new IllegalArgumentException("Donor not found ID: " + donorId);
@@ -42,36 +44,40 @@ public class DonationService {
     public void deleteDonor(int donorId) {
         repository.update(db -> {
             if (!db.donors.containsKey(donorId)) throw new IllegalArgumentException("Donor not found ID: " + donorId);
+            if (db.donations.values().stream().anyMatch(d -> d.getDonorId() == donorId))
+                throw new IllegalStateException("Keep this donor for receipt and tax history.");
             db.donors.remove(donorId);
             return null;
         });
     }
 
     // --- DONATION CRUD & INVENTORY SYNC ---
-    public Donation recordDonation(int donorId, double amount, IPaymentStrategy paymentMethod) {
+    // Physical stock uses units. Monetary stock uses cents so fractional amounts survive.
+    private static int units(double amount, IPaymentStrategy method) {
+        if (!Double.isFinite(amount) || amount <= 0 || method == null)
+            throw new IllegalArgumentException("Choose a payment method and enter a positive amount.");
+        try {
+            var cents = java.math.BigDecimal.valueOf(amount).movePointRight(2).toBigIntegerExact();
+            return method instanceof InKindPayment item ? item.getUnitQuantity() : cents.intValueExact();
+        } catch (ArithmeticException ex) {
+            throw new IllegalArgumentException("Use at most two decimal places and a supported amount.");
+        }
+    }
+
+    public Donation recordDonation(int donorId, double amount, IPaymentStrategy method) {
+        int quantity = units(amount, method);
         return repository.update(db -> {
-            Donor donor = db.donors.get(donorId);
-            if (donor == null) throw new IllegalArgumentException("Donor not found ID: " + donorId);
-
-            boolean success = paymentMethod.ProcessPayment(amount);
-            String status = success ? "COMPLETED" : "FAILED";
-
-            Donation donation = new Donation(db.nextDonationId++, donorId, amount, new Date(), status, paymentMethod);
-            db.donations.put(donation.getDonationId(), donation);
-
-            // Automatically inject items/funds into the shared Inventory
-            if (success) {
-                int resId = db.nextId++;
-                Resource resource;
-                if (paymentMethod instanceof InKindPayment) {
-                    InKindPayment inKind = (InKindPayment) paymentMethod;
-                    resource = new Resource(resId, inKind.getItemName(), inKind.getItemCategory(), inKind.getUnitQuantity());
-                } else {
-                    String method = paymentMethod.getMethodName();
-                    resource = new Resource(resId, "Financial Funds (" + method + ")", "FINANCIAL", (int) amount);
-                }
-                db.resources.put(resource.getId(), resource);
+            if (!db.donors.containsKey(donorId)) throw new IllegalArgumentException("Donor not found.");
+            Donation donation = new Donation(db.nextDonationId, donorId, amount, new Date(), "PENDING", method);
+            if (donation.processDonation()) {
+                int id = db.nextId++;
+                Resource stock = method instanceof InKindPayment item
+                        ? new Resource(id, item.getItemName(), item.getItemCategory(), quantity)
+                        : new Resource(id, "Funds in cents (" + method.getMethodName() + ")", "FINANCIAL_CENTS", quantity);
+                db.resources.put(id, stock);
+                donation.setResourceId(id);
             }
+            db.donations.put(db.nextDonationId++, donation);
             return donation;
         });
     }
@@ -83,6 +89,20 @@ public class DonationService {
     public void deleteDonation(int donationId) {
         repository.update(db -> {
             if (!db.donations.containsKey(donationId)) throw new IllegalArgumentException("Donation not found ID: " + donationId);
+            Donation donation = db.donations.get(donationId);
+            if ("COMPLETED".equals(donation.getStatus())) {
+                int id = donation.getResourceId();
+                Resource resource = db.resources.get(id);
+                if (id == 0 || resource == null)
+                    throw new IllegalStateException("No verified inventory link. Keep this historical donation.");
+                if (db.distributions.values().stream().anyMatch(d -> d.getResourceId() == id)
+                        || db.requests.values().stream().anyMatch(q -> q.getResourceId() == id))
+                    throw new IllegalStateException("This donation is linked to assistance history.");
+                int left = resource.getStock() - units(donation.getAmount(), donation.getPaymentStrategy());
+                if (left < 0) throw new IllegalStateException("Insufficient stock to reverse donation.");
+                if (left == 0) db.resources.remove(id);
+                else db.resources.put(id, new Resource(id, resource.getName(), resource.getCategory(), left));
+            }
             db.donations.remove(donationId);
             return null;
         });

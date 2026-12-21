@@ -7,6 +7,8 @@ public class CreditCardPayment implements IPaymentStrategy {
     private CreditCardPayment() { } // for Jackson
 
     public CreditCardPayment(String transactionId) {
+        if (transactionId == null || transactionId.isBlank())
+            throw new IllegalArgumentException("Enter a card transaction ID.");
         this.transactionId = transactionId;
     }
 

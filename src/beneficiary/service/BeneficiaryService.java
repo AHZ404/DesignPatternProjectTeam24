@@ -46,6 +46,8 @@ public final class BeneficiaryService {
     }
 
     public void update(int id, String name, String contact, String address) {
+        if (name == null || name.isBlank())
+            throw new IllegalArgumentException("Name required");
         repository.update(db -> {
             Beneficiary existing = db.beneficiaries.get(id);
             if (existing == null) throw new IllegalArgumentException("Beneficiary not found ID: " + id);
@@ -58,6 +60,12 @@ public final class BeneficiaryService {
     public void deleteBeneficiary(int id) {
         repository.update(db -> {
             if (!db.beneficiaries.containsKey(id)) throw new IllegalArgumentException("Beneficiary not found ID: " + id);
+            if (db.needs.values().stream().anyMatch(n -> n.getBeneficiaryId() == id)
+                    || db.requests.values().stream().anyMatch(q -> q.getBeneficiaryId() == id)
+                    || db.distributions.values().stream().anyMatch(d -> d.getBeneficiaryId() == id)
+                    || db.services.values().stream().anyMatch(s -> s.getBeneficiaryId() == id)
+                    || db.impacts.values().stream().anyMatch(i -> i.getBeneficiaryId() == id))
+                throw new IllegalStateException("This beneficiary has recorded history and cannot be deleted.");
             db.beneficiaries.remove(id);
             return null;
         });
@@ -88,6 +96,8 @@ public final class BeneficiaryService {
     }
 
     public AssistanceRequest requestResource(int beneficiaryId, int resourceId, int quantity, String description) {
+        if (quantity <= 0)
+            throw new IllegalArgumentException("Request a positive quantity.");
         return repository.update(db -> {
             if (!db.beneficiaries.containsKey(beneficiaryId)) throw new IllegalArgumentException("Beneficiary not found");
             if (!db.resources.containsKey(resourceId)) throw new IllegalArgumentException("Resource not found");
@@ -101,6 +111,8 @@ public final class BeneficiaryService {
     }
 
     public AssistanceRequest requestService(int beneficiaryId, String description) {
+        if (description == null || description.isBlank())
+            throw new IllegalArgumentException("Describe the requested service.");
         return repository.update(db -> {
             if (!db.beneficiaries.containsKey(beneficiaryId)) throw new IllegalArgumentException("Beneficiary not found");
             AssistanceRequest r = new AssistanceRequest(
@@ -120,6 +132,7 @@ public final class BeneficiaryService {
         repository.update(db -> {
             AssistanceRequest r = db.requests.get(requestId);
             if (r == null) throw new IllegalArgumentException("Request not found ID: " + requestId);
+            requireOpen(r);
             AssistanceRequest cancelled = new AssistanceRequest(
                     r.getId(), r.getBeneficiaryId(), r.getType(), r.getResourceId(),
                     r.getQuantity(), r.getFulfilledQuantity(), r.getDescription(), AssistanceRequest.Status.CANCELLED, r.getCreatedAt()
@@ -131,6 +144,8 @@ public final class BeneficiaryService {
 
     // --- INVENTORY / RESOURCE CRUD ---
     public Resource addResource(String name, String category, int stock) {
+        if (stock < 0 || name.isBlank() || category.isBlank())
+            throw new IllegalArgumentException("Enter a name, category and non-negative stock.");
         return repository.update(db -> {
             Resource r = new Resource(db.nextId++, name, category, stock);
             db.resources.put(r.getId(), r);
@@ -143,10 +158,12 @@ public final class BeneficiaryService {
     }
 
     public void restock(int resourceId, int amount) {
+        if (amount <= 0)
+            throw new IllegalArgumentException("Restock quantity must be positive.");
         repository.update(db -> {
             Resource existing = db.resources.get(resourceId);
             if (existing == null) throw new IllegalArgumentException("Resource not found");
-            Resource updated = new Resource(resourceId, existing.getName(), existing.getCategory(), existing.getStock() + amount);
+            Resource updated = new Resource(resourceId, existing.getName(), existing.getCategory(), Math.addExact(existing.getStock(), amount));
             db.resources.put(resourceId, updated);
             return null;
         });
@@ -155,12 +172,42 @@ public final class BeneficiaryService {
     public void deleteResource(int resourceId) {
         repository.update(db -> {
             if (!db.resources.containsKey(resourceId)) throw new IllegalArgumentException("Resource not found");
+            if (db.requests.values().stream().anyMatch(q -> q.getResourceId() == resourceId)
+                    || db.distributions.values().stream().anyMatch(d -> d.getResourceId() == resourceId)
+                    || db.donations.values().stream().anyMatch(d -> d.getResourceId() == resourceId))
+                throw new IllegalStateException("Resource linked to a request, distribution or donation.");
             db.resources.remove(resourceId);
             return null;
         });
     }
 
+    private static void requireOpen(AssistanceRequest request) {
+        if (request.getStatus() != AssistanceRequest.Status.PENDING
+                && request.getStatus() != AssistanceRequest.Status.IN_PROGRESS)
+            throw new IllegalStateException("This request is already " + request.getStatus());
+    }
+
+    // ID zero denotes direct assistance without a request. Validate before changing stock.
+    private static void fulfill(database.Database db, int id, int beneficiaryId,
+                                AssistanceRequest.Type type, int resourceId, int quantity) {
+        if (id == 0) return;
+        AssistanceRequest q = db.requests.get(id);
+        if (q == null) throw new IllegalArgumentException("Request not found.");
+        requireOpen(q);
+        if (q.getBeneficiaryId() != beneficiaryId || q.getType() != type || q.getResourceId() != resourceId)
+            throw new IllegalArgumentException("Request does not match this beneficiary or kind of aid.");
+        if (quantity > q.getQuantity() - q.getFulfilledQuantity())
+            throw new IllegalArgumentException("Quantity exceeds the remaining request.");
+        int total = q.getFulfilledQuantity() + quantity;
+        AssistanceRequest.Status status = total == q.getQuantity()
+                ? AssistanceRequest.Status.FULFILLED : AssistanceRequest.Status.IN_PROGRESS;
+        db.requests.put(id, new AssistanceRequest(id, beneficiaryId, type, resourceId,
+                q.getQuantity(), total, q.getDescription(), status, q.getCreatedAt()));
+    }
+
     public ResourceDistribution distribute(int beneficiaryId, int resourceId, int quantity, int requestId, String notes) {
+        if (quantity <= 0)
+            throw new IllegalArgumentException("Distribution quantity must be positive.");
         return repository.update(db -> {
             Beneficiary b = db.beneficiaries.get(beneficiaryId);
             if (b == null) throw new IllegalArgumentException("Beneficiary not found");
@@ -169,25 +216,8 @@ public final class BeneficiaryService {
 
             if (r.getStock() < quantity) throw new IllegalArgumentException("Insufficient stock: only " + r.getStock() + " available");
 
-            // Update resource stock
-            Resource updatedResource = new Resource(resourceId, r.getName(), r.getCategory(), r.getStock() - quantity);
-            db.resources.put(resourceId, updatedResource);
-
-            // Update linked assistance request if present
-            if (requestId > 0) {
-                AssistanceRequest req = db.requests.get(requestId);
-                if (req != null) {
-                    int newFulfilled = req.getFulfilledQuantity() + quantity;
-                    AssistanceRequest.Status newStatus = newFulfilled >= req.getQuantity() ?
-                            AssistanceRequest.Status.FULFILLED : AssistanceRequest.Status.IN_PROGRESS;
-                    AssistanceRequest updatedReq = new AssistanceRequest(
-                            req.getId(), req.getBeneficiaryId(), req.getType(), req.getResourceId(),
-                            req.getQuantity(), newFulfilled, req.getDescription(), newStatus, req.getCreatedAt()
-                    );
-                    db.requests.put(requestId, updatedReq);
-                }
-            }
-
+            fulfill(db, requestId, beneficiaryId, AssistanceRequest.Type.RESOURCE, resourceId, quantity);
+            db.resources.put(resourceId, new Resource(resourceId, r.getName(), r.getCategory(), r.getStock() - quantity));
             ResourceDistribution dist = new ResourceDistribution(db.nextId++, beneficiaryId, resourceId, quantity, requestId, notes, now());
             db.distributions.put(dist.getId(), dist);
             return dist;
@@ -200,21 +230,11 @@ public final class BeneficiaryService {
 
     // --- SERVICES & IMPACT CRUD ---
     public ServiceRecord recordService(int beneficiaryId, String serviceName, int requestId, String notes) {
+        if (serviceName == null || serviceName.isBlank())
+            throw new IllegalArgumentException("Enter a service name.");
         return repository.update(db -> {
             if (!db.beneficiaries.containsKey(beneficiaryId)) throw new IllegalArgumentException("Beneficiary not found");
-            if (requestId > 0) {
-                AssistanceRequest req = db.requests.get(requestId);
-                if (req != null) {
-                    int newFulfilled = req.getFulfilledQuantity() + 1;
-                    AssistanceRequest.Status newStatus = newFulfilled >= req.getQuantity() ?
-                            AssistanceRequest.Status.FULFILLED : AssistanceRequest.Status.IN_PROGRESS;
-                    AssistanceRequest updatedReq = new AssistanceRequest(
-                            req.getId(), req.getBeneficiaryId(), req.getType(), req.getResourceId(),
-                            req.getQuantity(), newFulfilled, req.getDescription(), newStatus, req.getCreatedAt()
-                    );
-                    db.requests.put(requestId, updatedReq);
-                }
-            }
+            fulfill(db, requestId, beneficiaryId, AssistanceRequest.Type.SERVICE, 0, 1);
             ServiceRecord s = new ServiceRecord(db.nextId++, beneficiaryId, requestId, serviceName, notes, now());
             db.services.put(s.getId(), s);
             return s;
@@ -226,6 +246,8 @@ public final class BeneficiaryService {
     }
 
     public ImpactRecord recordImpact(int beneficiaryId, String outcome, String notes) {
+        if (outcome == null || outcome.isBlank())
+            throw new IllegalArgumentException("Enter an outcome.");
         return repository.update(db -> {
             if (!db.beneficiaries.containsKey(beneficiaryId)) throw new IllegalArgumentException("Beneficiary not found");
             ImpactRecord imp = new ImpactRecord(db.nextId++, beneficiaryId, outcome, notes, now());

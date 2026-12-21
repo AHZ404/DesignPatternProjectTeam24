@@ -25,7 +25,7 @@ public final class BeneficiaryPanel extends JPanel implements DatabaseObserver {
         this.controller=Objects.requireNonNull(controller);
         this.me=beneficiaryId;
         setBorder(BorderFactory.createEmptyBorder(12,12,12,12));
-        JLabel title=new JLabel(me==null ? "Beneficiary Management  |  Singleton Inventory Manager"
+        JLabel title=new JLabel(me==null ? "Beneficiary Management  |  Inventory & Assistance"
                 : "My Beneficiary Account  |  Profile, Needs & Requests");
         title.setFont(title.getFont().deriveFont(Font.BOLD,18f));
         add(title,BorderLayout.NORTH);
@@ -63,7 +63,7 @@ public final class BeneficiaryPanel extends JPanel implements DatabaseObserver {
     }
     private void action(Runnable runnable) {
         try {
-            runnable.run(); refresh();
+            runnable.run();
         } catch (IllegalArgumentException | IllegalStateException | ArithmeticException ex) {
             JOptionPane.showMessageDialog(this,ex.getMessage(),"Input error",JOptionPane.ERROR_MESSAGE);
         } catch (RuntimeException ex) {
@@ -286,6 +286,7 @@ public final class BeneficiaryPanel extends JPanel implements DatabaseObserver {
         DefaultTableModel q=(DefaultTableModel)requests.getModel();q.setRowCount(0);
         for (AssistanceRequest r:controller.listRequests())if(me==null||r.getBeneficiaryId()==me)q.addRow(new Object[]{r.getId(),r.getBeneficiaryId(),r.getType(),r.getDescription(),
                 r.getResourceId()==0?"—":r.getResourceId(),r.getQuantity(),r.getFulfilledQuantity(),r.getStatus()});
+        if (me != null) return;
         DefaultTableModel stock=(DefaultTableModel)resources.getModel();stock.setRowCount(0);
         for(Resource r:controller.listResources())stock.addRow(new Object[]{r.getId(),r.getName(),r.getCategory(),r.getStock()});
         DefaultTableModel aid=(DefaultTableModel)distributions.getModel();aid.setRowCount(0);
