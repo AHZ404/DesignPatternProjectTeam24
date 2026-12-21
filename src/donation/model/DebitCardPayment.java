@@ -1,11 +1,15 @@
+package donation.model;
+
 public class DebitCardPayment implements IPaymentStrategy {
+    private static final long serialVersionUID = 1L;
     private String transactionId;
+
+    private DebitCardPayment() { } // for Jackson
 
     public DebitCardPayment(String transactionId) {
         this.transactionId = transactionId;
     }
 
-    // Getter function for private attribute
     public String getTransactionId() {
         return transactionId;
     }
@@ -14,5 +18,10 @@ public class DebitCardPayment implements IPaymentStrategy {
     public boolean ProcessPayment(double amount) {
         System.out.println("Processing debit card payment of $" + amount + " [TxID: " + transactionId + "]");
         return true;
+    }
+
+    @Override
+    public String getMethodName() {
+        return "Debit Card";
     }
 }
