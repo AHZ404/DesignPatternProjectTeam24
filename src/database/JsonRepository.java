@@ -86,7 +86,7 @@ public final class JsonRepository {
         T result;
         synchronized (this) {
             result = operation.apply(database);
-            save(database); // Immediately flushes changes to data/database.json
+            save(database);
         }
         notifyObservers();
         return result;
