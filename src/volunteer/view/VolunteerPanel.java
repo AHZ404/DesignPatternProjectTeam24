@@ -90,7 +90,9 @@ public class VolunteerPanel extends JPanel implements DatabaseObserver {
     private final JTable assignmentTable = new JTable(assignmentModel);
     private final JTextField hoursDateField = new JTextField(LocalDate.now().toString(), 9);
     private final JTextField hoursField = new JTextField("3", 4);
-    private final DefaultTableModel hourModel = table("ID", "Assignment", "Volunteer", "Date", "Hours", "Approval", "Approved by");
+    private final DefaultTableModel hourModel = table("ID", "Assignment", "Volunteer", "Date", "Hours", "Approval", "Decided by");
+    private final JLabel pinnedLabel = new JLabel("No selection pinned");
+    private final JLabel queueLabel = new JLabel();
     private final JTable hourTable = new JTable(hourModel);
 
     private final JComboBox<Volunteer> historyVolunteerBox = new JComboBox<>();
@@ -131,7 +133,7 @@ public class VolunteerPanel extends JPanel implements DatabaseObserver {
         JButton deactivate = button("Deactivate", e -> controller.handleDeactivate(selectedId(volunteerTable)));
         if (me != null) {
             update.setText("Save my profile");
-            form.add(row(update, deactivate, button("Activate", e -> controller.handleActivate(me))));
+            form.add(row(update));
         } else form.add(row(
                 button("Register", e -> controller.handleRegister(nameField.getText(), emailField.getText(), phoneField.getText(), prefsField.getText())),
                 update, deactivate,
@@ -207,6 +209,8 @@ public class VolunteerPanel extends JPanel implements DatabaseObserver {
     private JComponent buildAssignmentsTab() {
         JPanel assign = titled("Assign a volunteer (VOL-05, VOL-06) — eligibility and schedule conflicts are checked (VOL-10)",
                 new FlowLayout(FlowLayout.LEFT));
+        assignVolunteerBox.setPreferredSize(new Dimension(200, 26));
+        assignTaskBox.setPreferredSize(new Dimension(240, 26));
         assign.add(new JLabel("Volunteer"));
         assign.add(assignVolunteerBox);
         assign.add(new JLabel("Task"));
@@ -225,7 +229,7 @@ public class VolunteerPanel extends JPanel implements DatabaseObserver {
                 button("Accept", e -> controller.handleRespondToAssignment(selectedId(assignmentTable), true)),
                 button("Decline", e -> controller.handleRespondToAssignment(selectedId(assignmentTable), false)),
                 complete, cancel,
-                new JLabel("      Log hours for selected assignment (VOL-07):  date"), hoursDateField,
+                new JLabel("    Date"), hoursDateField,
                 new JLabel("hours"), hoursField,
                 button("Log hours", e -> controller.handleLogHours(selectedId(assignmentTable), hoursDateField.getText(), hoursField.getText())));
 
@@ -235,16 +239,73 @@ public class VolunteerPanel extends JPanel implements DatabaseObserver {
 
         JPanel bottom = new JPanel(new BorderLayout());
         bottom.add(scroll(hourTable, "Hour records — a coordinator approves or rejects them"), BorderLayout.CENTER);
-        if (me == null) bottom.add(row(button("Approve", e -> controller.handleApproveHours(selectedId(hourTable), true)),
-                button("Reject", e -> controller.handleApproveHours(selectedId(hourTable), false))), BorderLayout.SOUTH);
+        if (me == null) {
+            hourTable.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
+            JPanel tools = new JPanel(new BorderLayout());
+            tools.add(row(button("Approve", e -> controller.decideHours(selectedHours(), true)),
+                    button("Reject", e -> controller.decideHours(selectedHours(), false)),
+                    button("Undo", e -> controller.undoDecision()),
+                    button("Redo", e -> controller.redoDecision()),
+                    button("Decision history", e -> showDecisions()),
+                    new JLabel("Ctrl / Shift selects multiple rows.")), BorderLayout.NORTH);
+            JTabbedPane shortcuts = new JTabbedPane();
+            shortcuts.addTab("Queue", row(
+                    button("Queue approval", e -> controller.queueHours(selectedHours(), true)),
+                    button("Queue rejection", e -> controller.queueHours(selectedHours(), false)),
+                    button("Review queue", e -> showQueue()),
+                    button("Run next", e -> controller.processQueue(false)),
+                    button("Run all", e -> controller.processQueue(true)),
+                    button("Discard next", e -> discardNext()), queueLabel));
+            shortcuts.addTab("Pinned selection", row(
+                    button("Pin selection", e -> {
+                        controller.pin(selectedHours());
+                        pinnedLabel.setText("Records " + controller.pinnedHours());
+                    }),
+                    button("Approve pinned", e -> controller.decidePinned(true)),
+                    button("Reject pinned", e -> controller.decidePinned(false)), pinnedLabel));
+            tools.add(shortcuts, BorderLayout.CENTER);
+            bottom.add(tools, BorderLayout.SOUTH);
+        }
 
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, top, bottom);
-        split.setResizeWeight(0.6);
+        split.setResizeWeight(0.45);
+        top.setMinimumSize(new Dimension(0, 100));
+        bottom.setMinimumSize(new Dimension(0, 180));
 
         JPanel panel = new JPanel(new BorderLayout());
         if (me == null) panel.add(assign, BorderLayout.NORTH);
         panel.add(split, BorderLayout.CENTER);
         return panel;
+    }
+
+    private List<Integer> selectedHours() {
+        return java.util.Arrays.stream(hourTable.getSelectedRows())
+                .mapToObj(row -> (Integer) hourTable.getValueAt(row, 0)).toList();
+    }
+
+    private void showQueue() {
+        List<String> entries = controller.queuedDecisions();
+        JTextArea list = new JTextArea(entries.isEmpty() ? "No pending commands."
+                : String.join("\n", entries), 10, 48);
+        list.setEditable(false);
+        JOptionPane.showMessageDialog(this, new JScrollPane(list),
+                "Saved queue • oldest first", JOptionPane.PLAIN_MESSAGE);
+    }
+
+    private void discardNext() {
+        List<String> pending = controller.queuedDecisions();
+        if (!pending.isEmpty() && JOptionPane.showConfirmDialog(this,
+                "Discard " + pending.get(0) + "?", "Queue", JOptionPane.YES_NO_OPTION)
+                == JOptionPane.YES_OPTION) controller.discardNext();
+    }
+
+    private void showDecisions() {
+        List<String> entries = controller.decisionHistory();
+        JTextArea log = new JTextArea(entries.isEmpty() ? "No successful decisions yet."
+                : String.join("\n", entries), 12, 46);
+        log.setEditable(false);
+        JOptionPane.showMessageDialog(this, new JScrollPane(log),
+                "Saved decision history", JOptionPane.PLAIN_MESSAGE);
     }
 
     private JComponent buildHistoryTab() {
@@ -254,11 +315,13 @@ public class VolunteerPanel extends JPanel implements DatabaseObserver {
         top.add(new JLabel("Volunteer"));
         top.add(historyVolunteerBox);
         top.add(totalHoursLabel);
-        top.add(new JLabel("    Certificate"));
-        top.add(certTypeBox);
-        top.add(button("Issue certificate", e -> controller.handleIssueCertificate(
-                (Volunteer) historyVolunteerBox.getSelectedItem(), (CertificateType) certTypeBox.getSelectedItem())));
-
+        if (me == null) {
+            top.add(new JLabel("    Certificate"));
+            top.add(certTypeBox);
+            top.add(button("Issue certificate", e -> controller.handleIssueCertificate(
+                    (Volunteer) historyVolunteerBox.getSelectedItem(), (CertificateType) certTypeBox.getSelectedItem())));
+    
+        }
         certificateArea.setEditable(false);
         certificateArea.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
         JScrollPane certScroll = new JScrollPane(certificateArea);
@@ -307,6 +370,7 @@ public class VolunteerPanel extends JPanel implements DatabaseObserver {
             }
             reselect(assignmentTable, selectedAssignment);
 
+            if (me == null) queueLabel.setText(controller.queuedDecisions().size() + " queued");
             hourModel.setRowCount(0);
             for (VolunteerHourRecord r : controller.getHourRecords()) {
                 if (me != null && r.getVolunteerId() != me) continue;
@@ -332,11 +396,13 @@ public class VolunteerPanel extends JPanel implements DatabaseObserver {
 
     private void refreshHistory() {
         historyModel.setRowCount(0);
+        certificateArea.setText("");
         Volunteer v = (Volunteer) historyVolunteerBox.getSelectedItem();
         if (v == null) {
             totalHoursLabel.setText("Approved hours: 0");
             return;
         }
+        certificateArea.setText(controller.certificates(v.getUserId()));
         List<VolunteerHourRecord> records = controller.getHourRecords(v.getUserId());
         for (VolunteerAssignment a : controller.getHistory(v.getUserId())) {
             VolunteerTask t = controller.getTask(a.getTaskId());

@@ -7,6 +7,8 @@ public class DebitCardPayment implements IPaymentStrategy {
     private DebitCardPayment() { } // for Jackson
 
     public DebitCardPayment(String transactionId) {
+        if (transactionId == null || transactionId.isBlank())
+            throw new IllegalArgumentException("Enter a card transaction ID.");
         this.transactionId = transactionId;
     }
 

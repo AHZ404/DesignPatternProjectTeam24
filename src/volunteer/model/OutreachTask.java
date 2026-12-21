@@ -33,6 +33,9 @@ public class OutreachTask extends VolunteerTask {
     }
 
     @Override
+    public void configureDetail(String value) { setTargetArea(value); }
+
+    @Override
     public String getTypeDetails() {
         return "Area: " + targetArea;
     }

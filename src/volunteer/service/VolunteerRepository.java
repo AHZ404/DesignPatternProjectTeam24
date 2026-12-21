@@ -26,6 +26,7 @@ public interface VolunteerRepository {
     List<VolunteerAssignment> findAssignmentsByTask(int taskId);
     List<VolunteerAssignment> findAllAssignments();
 
+    void saveApproval(VolunteerHourRecord record, Volunteer volunteer);
     void saveHourRecord(VolunteerHourRecord record);
     Optional<VolunteerHourRecord> findHourRecordById(int recordId);
     List<VolunteerHourRecord> findHourRecordsByVolunteer(int volunteerId);

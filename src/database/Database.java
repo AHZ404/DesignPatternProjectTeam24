@@ -39,5 +39,8 @@ public class Database implements Serializable {
     public Map<Integer, VolunteerHourRecord> volunteerHours = new LinkedHashMap<>();
     public Map<Integer, VolunteerCertificate> volunteerCertificates = new LinkedHashMap<>();
 
+    public List<volunteer.model.DecisionRequest> pendingDecisions = new ArrayList<>();
+    public List<String> decisionLog = new ArrayList<>();
+
     public Database() { }
 }

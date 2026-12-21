@@ -119,7 +119,10 @@ public class Main {
                 JOptionPane.QUESTION_MESSAGE, null, accounts.toArray(), accounts.get(accounts.size() > 1 ? 1 : 0));
         if (picked == null) return null;
         if (picked instanceof Donor) return ((Donor) picked).getDonorId();
-        if (picked instanceof Volunteer) return ((Volunteer) picked).getUserId();
+        if (picked instanceof Volunteer volunteer) {
+            if (!volunteer.isActive()) throw new IllegalStateException("Ask an administrator to reactivate your account.");
+            return volunteer.getUserId();
+        }
         if (picked instanceof Beneficiary) return ((Beneficiary) picked).getId();
 
         // Create a new account
@@ -170,7 +173,13 @@ public class Main {
         }
 
         JButton logout = new JButton("Log out");
-        logout.addActionListener(e -> { window.dispose(); showLogin(); });
+        logout.addActionListener(e -> window.dispose());
+        // Account deletion and logout both return here after observers are detached.
+        window.addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override public void windowClosed(java.awt.event.WindowEvent e) {
+                SwingUtilities.invokeLater(Main::showLogin);
+            }
+        });
         JPanel top = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         top.add(new JLabel("Logged in as " + who + "   "));
         top.add(logout);

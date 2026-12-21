@@ -66,6 +66,7 @@ public abstract class VolunteerTask implements Serializable {
     public abstract void execute();
 
     public abstract String getTypeDetails();
+    public abstract void configureDetail(String value);
 
     public int getTaskId() { return taskId; }
     public void setTaskId(int taskId) { this.taskId = taskId; }

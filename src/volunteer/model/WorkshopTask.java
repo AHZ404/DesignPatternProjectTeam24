@@ -35,6 +35,9 @@ public class WorkshopTask extends VolunteerTask {
     }
 
     @Override
+    public void configureDetail(String value) { setTopic(value); }
+
+    @Override
     public String getTypeDetails() {
         return "Topic: " + topic;
     }

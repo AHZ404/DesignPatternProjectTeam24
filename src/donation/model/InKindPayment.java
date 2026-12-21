@@ -9,6 +9,8 @@ public class InKindPayment implements IPaymentStrategy {
     private InKindPayment() { } // for Jackson
 
     public InKindPayment(String itemName, String itemCategory, int unitQuantity) {
+        if (itemName == null || itemName.isBlank() || itemCategory == null || itemCategory.isBlank() || unitQuantity <= 0)
+            throw new IllegalArgumentException("Enter an item, category and positive quantity.");
         this.itemName = itemName;
         this.itemCategory = itemCategory;
         this.unitQuantity = unitQuantity;

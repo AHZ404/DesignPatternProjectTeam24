@@ -77,7 +77,6 @@ public final class DonationPanel extends JPanel implements DatabaseObserver {
     private void action(Runnable runnable) {
         try {
             runnable.run();
-            refresh();
         } catch (IllegalArgumentException | IllegalStateException | ArithmeticException ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage(), "Input error", JOptionPane.ERROR_MESSAGE);
         } catch (RuntimeException ex) {
@@ -164,44 +163,22 @@ public final class DonationPanel extends JPanel implements DatabaseObserver {
                     JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
             if (choice == null) return;
 
-            IPaymentStrategy strategy;
-            double amount = 0.0;
-
-            if ("Cash".equals(choice)) {
-                String val = JOptionPane.showInputDialog(this, "Enter Cash Amount ($):");
-                if (val == null) return;
-                amount = Double.parseDouble(val.trim());
-                strategy = new CashPayment();
-            } else if ("Credit Card".equals(choice)) {
-                String[] x = prompt("Credit Card Payment", new String[]{"Amount ($)", "Transaction ID"}, "100.00", "TXN-" + System.currentTimeMillis() % 10000);
-                if (x == null) return;
-                amount = Double.parseDouble(x[0]);
-                strategy = new CreditCardPayment(x[1]);
-            } else if ("Debit Card".equals(choice)) {
-                String[] x = prompt("Debit Card Payment", new String[]{"Amount ($)", "Transaction ID"}, "100.00", "TXN-" + System.currentTimeMillis() % 10000);
-                if (x == null) return;
-                amount = Double.parseDouble(x[0]);
-                strategy = new DebitCardPayment(x[1]);
-            } else if ("Check".equals(choice)) {
-                String[] x = prompt("Check Payment", new String[]{"Amount ($)", "Check Number", "Bank Name"});
-                if (x == null) return;
-                amount = Double.parseDouble(x[0]);
-                strategy = new CheckPayment(x[1], x[2]);
-            } else {
-                String[] x = prompt("In-Kind Item Donation", new String[]{"Item Name", "Category", "Quantity", "Estimated Value ($)"});
-                if (x == null) return;
-                amount = Double.parseDouble(x[3]);
-                strategy = new InKindPayment(x[0], x[1], Integer.parseInt(x[2]));
+            String[] fields = switch (choice) {
+                case "Cash" -> prompt("Cash", new String[]{"Amount ($)"});
+                case "Credit Card", "Debit Card" -> prompt(choice, new String[]{"Amount ($)", "Transaction ID"},
+                        "100.00", "TXN-" + System.currentTimeMillis());
+                case "Check" -> prompt("Check", new String[]{"Amount ($)", "Check number", "Bank name"});
+                default -> prompt("In-kind item", new String[]{"Estimated value ($)", "Item", "Category", "Quantity"});
+            };
+            if (fields == null) return;
+            boolean cover = false;
+            if (choice.endsWith("Card")) {
+                int result = JOptionPane.showConfirmDialog(this, "Cover the 3% card processing fee?",
+                        "Processing fee", JOptionPane.YES_NO_CANCEL_OPTION);
+                if (result == JOptionPane.CANCEL_OPTION || result == JOptionPane.CLOSED_OPTION) return;
+                cover = result == JOptionPane.YES_OPTION;
             }
-
-            // Decorator: optionally add "donor covers the processing fee" to card payments only
-            if ((strategy instanceof CreditCardPayment || strategy instanceof DebitCardPayment) && JOptionPane.showConfirmDialog(this,
-                    String.format("Also cover the 3%% processing fee ($%.2f)?", amount * FeeCoveredPayment.FEE_RATE),
-                    "Cover Fee", JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION) {
-                strategy = new FeeCoveredPayment(strategy);
-            }
-
-            controller.recordDonation(donorId, amount, strategy);
+            controller.submitDonation(donorId, choice, fields, cover);
         }));
 
         JButton receipt = button("Print Receipt", () -> action(() -> {
@@ -214,7 +191,7 @@ public final class DonationPanel extends JPanel implements DatabaseObserver {
 
         JButton deleteDonation = button("Delete Record", () -> action(() -> {
             int id = selectedId(donationsTable);
-            if (JOptionPane.showConfirmDialog(this, "Delete donation record #" + id + "?", "Confirm delete",
+            if (JOptionPane.showConfirmDialog(this, "Remove the donation and reverse its inventory contribution for record #" + id + "?", "Confirm delete",
                     JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE) == JOptionPane.YES_OPTION) {
                 controller.deleteDonation(id);
             }

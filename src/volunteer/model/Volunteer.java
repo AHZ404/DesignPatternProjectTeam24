@@ -79,6 +79,11 @@ public class Volunteer extends User {
         this.approvedHours += hours;
     }
 
+    public void restoreApprovedHours(double previous) {
+        if (!Double.isFinite(previous) || previous < 0) throw new IllegalArgumentException("Invalid hours.");
+        approvedHours = previous;
+    }
+
     public void deactivate() { status = VolunteerStatus.INACTIVE; }
     public void activate() { status = VolunteerStatus.ACTIVE; }
     public boolean isActive() { return status == VolunteerStatus.ACTIVE; }

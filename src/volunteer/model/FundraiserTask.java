@@ -32,13 +32,16 @@ public class FundraiserTask extends VolunteerTask {
     }
 
     @Override
+    public void configureDetail(String value) { setTargetAmount(value.isBlank() ? 0 : Double.parseDouble(value)); }
+
+    @Override
     public String getTypeDetails() {
         return "Target: " + targetAmount;
     }
 
     public double getTargetAmount() { return targetAmount; }
     public void setTargetAmount(double targetAmount) {
-        if (targetAmount < 0) throw new IllegalArgumentException("Target amount cannot be negative.");
+        if (!Double.isFinite(targetAmount) || targetAmount < 0) throw new IllegalArgumentException("Target amount cannot be negative.");
         this.targetAmount = targetAmount;
     }
 }
