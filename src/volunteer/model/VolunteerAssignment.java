@@ -21,6 +21,14 @@ public class VolunteerAssignment implements Serializable {
     private LocalDateTime assignedAt = LocalDateTime.now();
     private int assignedById;
 
+    // State objects are not saved to JSON (transient); only the 'status' enum above is.
+    private transient final AssignmentState pendingState   = new PendingState(this);
+    private transient final AssignmentState acceptedState  = new AcceptedState(this);
+    private transient final AssignmentState declinedState  = new DeclinedState(this);
+    private transient final AssignmentState completedState = new CompletedState(this);
+    private transient final AssignmentState cancelledState = new CancelledState(this);
+    private transient AssignmentState state;
+
     private VolunteerAssignment() {
     }
 
@@ -32,33 +40,46 @@ public class VolunteerAssignment implements Serializable {
         this.assignedById = assignedById;
     }
 
-    public void accept() {
-        requireStatus(AssignmentStatus.PENDING, "accept");
-        status = AssignmentStatus.ACCEPTED;
+    // ---- State Pattern: the actions are delegated to the current state object ----
+
+    public void accept()   { state().accept(); }
+    public void decline()  { state().decline(); }
+    public void complete() { state().complete(); }
+    public void cancel()   { state().cancel(); }
+
+    /** Called by the state objects to move this assignment to another state. */
+    void setState(AssignmentState newState) {
+        this.state = newState;
+        this.status = newState.getStatus();   // keep the saved enum in sync
     }
 
-    public void decline() {
-        requireStatus(AssignmentStatus.PENDING, "decline");
-        status = AssignmentStatus.DECLINED;
-    }
-
-    public void complete() {
-        requireStatus(AssignmentStatus.ACCEPTED, "complete");
-        status = AssignmentStatus.COMPLETED;
-    }
-
-    public void cancel() {
-        if (!status.isActive()) {
-            throw new IllegalStateException("Only pending or accepted assignments can be cancelled (current: " + status + ").");
+    /**
+     * Returns the current state object. The enum in {@code status} is what is saved to
+     * database.json, so after loading (or whenever the two differ) the matching state
+     * object is looked up again from it.
+     */
+    private AssignmentState state() {
+        if (state == null || state.getStatus() != status) {
+            state = stateFor(status);
         }
-        status = AssignmentStatus.CANCELLED;
+        return state;
     }
 
-    private void requireStatus(AssignmentStatus expected, String action) {
-        if (status != expected) {
-            throw new IllegalStateException("Cannot " + action + " an assignment that is " + status + ".");
+    private AssignmentState stateFor(AssignmentStatus s) {
+        switch (s) {
+            case ACCEPTED:  return acceptedState;
+            case DECLINED:  return declinedState;
+            case COMPLETED: return completedState;
+            case CANCELLED: return cancelledState;
+            default:        return pendingState;
         }
     }
+
+    AssignmentState getPendingState()   { return pendingState; }
+    AssignmentState getAcceptedState()  { return acceptedState; }
+    AssignmentState getDeclinedState()  { return declinedState; }
+    AssignmentState getCompletedState() { return completedState; }
+    AssignmentState getCancelledState() { return cancelledState; }
 
     public int getAssignmentId() { return assignmentId; }
     public int getVolunteerId() { return volunteerId; }
