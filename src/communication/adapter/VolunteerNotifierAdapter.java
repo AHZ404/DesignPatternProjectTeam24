@@ -38,7 +38,7 @@ public class VolunteerNotifierAdapter implements VolunteerNotifier {
                 RecipientRole.VOLUNTEER,
                 defaultChannel,
                 subject,
-                message
+                message, RecipientRole.VOLUNTEER.accountKey(recipient.getUserId())
         );
     }
 }

@@ -59,8 +59,13 @@ public final class EventPanel extends JPanel implements DatabaseObserver {
             EventRegistration r = ticket();
             if (confirm("Release ticket " + r.ticket() + "?")) controller.withdraw(r);
         }));
-        if (controller.admin())
-            controls.add(button("Toggle attendance", () -> controller.toggleAttendance(ticket())));
+        if (controller.admin()) {
+            controls.add(button("Check in", () -> controller.checkIn(ticket())));
+            controls.add(button("Undo check-in", () -> {
+                EventRegistration r = ticket();
+                if (confirm("Undo check-in for " + r.ticket() + "?")) controller.undoCheckIn(r);
+            }));
+        }
         lower.add(controls, BorderLayout.SOUTH);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, upper, lower);
         split.setResizeWeight(0.55);

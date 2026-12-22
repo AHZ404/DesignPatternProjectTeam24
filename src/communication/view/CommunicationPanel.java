@@ -19,6 +19,7 @@ public final class CommunicationPanel extends JPanel implements DatabaseObserver
     private final RecipientRole currentUserRole; // null = Admin view
     private final String currentUserName;
     private final String currentUserContact;
+    private final int currentUserId;
 
     private final JTable logTable = new JTable();
     private final JComboBox<Object> filterRole = new JComboBox<>(new Object[]{"All Roles",
@@ -42,19 +43,20 @@ public final class CommunicationPanel extends JPanel implements DatabaseObserver
 
     /** Admin constructor: full send, broadcast, social outreach, and message log tabs. */
     public CommunicationPanel(CommunicationController controller) {
-        this(controller, null, "Administrator", "admin@ngo.org");
+        this(controller, null, "Administrator", "admin@ngo.org", 0);
     }
 
     /** User constructor: view own/public messages and send inquiries to the organization. */
     public CommunicationPanel(CommunicationController controller,
                               RecipientRole currentUserRole,
                               String currentUserName,
-                              String currentUserContact) {
+                              String currentUserContact, int currentUserId) {
         super(new BorderLayout(8, 8));
         this.controller = Objects.requireNonNull(controller);
         this.currentUserRole = currentUserRole;
         this.currentUserName = currentUserName;
         this.currentUserContact = currentUserContact;
+        this.currentUserId = currentUserId;
         setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
 
         JLabel title = new JLabel(currentUserRole == null
@@ -300,7 +302,7 @@ public final class CommunicationPanel extends JPanel implements DatabaseObserver
                 String target = ch == ChannelType.SMS ? "+1-555-0100" : "admin@ngo.org";
                 Message m = controller.sendMessage(
                         currentUserName, "Organization Admin", target,
-                        RecipientRole.ORGANIZATION, ch, subj.getText(), body.getText());
+                        RecipientRole.ORGANIZATION, ch, subj.getText(), body.getText(), currentUserRole.accountKey(currentUserId));
                 JOptionPane.showMessageDialog(this,
                         "Message " + m.getStatus() + "!\n" + m.getProviderResponse(),
                         "Sent", JOptionPane.INFORMATION_MESSAGE);
@@ -348,7 +350,9 @@ public final class CommunicationPanel extends JPanel implements DatabaseObserver
                     role,
                     channel,
                     subjectField.getText(),
-                    bodyArea.getText()
+                    bodyArea.getText(),
+                    selected != null && selected.getContactFor(channel).equalsIgnoreCase(customContactField.getText().trim())
+                            ? role.accountKey(selected.getId()) : null
             );
             int type = m.getStatus() == MessageStatus.SENT
                     ? JOptionPane.INFORMATION_MESSAGE : JOptionPane.WARNING_MESSAGE;
@@ -414,7 +418,7 @@ public final class CommunicationPanel extends JPanel implements DatabaseObserver
                     ? (ChannelType) filterChannel.getSelectedItem() : null;
             displayedMessages = controller.listMessagesFiltered(rf, cf, searchField.getText());
         } else {
-            displayedMessages = controller.listMessagesForUser(currentUserRole, currentUserName, currentUserContact);
+            displayedMessages = controller.listMessagesForUser(currentUserRole, currentUserId, currentUserContact);
         }
 
         DefaultTableModel tm = model("ID", "Date", "From", "To", "Role", "Channel", "Subject", "Status");
@@ -437,9 +441,16 @@ public final class CommunicationPanel extends JPanel implements DatabaseObserver
     public void databaseChanged() {
         SwingUtilities.invokeLater(() -> {
             if (currentUserRole == null) {
-                Object prev = recipientCombo.getSelectedItem();
+                RecipientContact previous = (RecipientContact) recipientCombo.getSelectedItem();
                 refreshRecipients();
-                if (prev != null) recipientCombo.setSelectedItem(prev);
+                if (previous != null) {
+                    for (int i = 0; i < recipientCombo.getItemCount(); i++) {
+                        if (recipientCombo.getItemAt(i).getId() == previous.getId()) {
+                            recipientCombo.setSelectedIndex(i);
+                            break;
+                        }
+                    }
+                }
             }
             refresh();
         });

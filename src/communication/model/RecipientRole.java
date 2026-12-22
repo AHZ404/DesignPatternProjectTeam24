@@ -14,6 +14,8 @@ public enum RecipientRole {
         this.displayName = displayName;
     }
 
+    public String accountKey(int id) { return name() + ":" + id; }
+
     public String getDisplayName() {
         return displayName;
     }

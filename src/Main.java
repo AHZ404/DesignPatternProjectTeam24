@@ -197,7 +197,7 @@ public class Main {
             String myName = me != null ? me.getName() : who;
             String myContact = me != null ? me.getEmail() : "";
             CommunicationPanel comms = new CommunicationPanel(
-                    new CommunicationController(communicationService), RecipientRole.DONOR, myName, myContact);
+                    new CommunicationController(communicationService), RecipientRole.DONOR, myName, myContact, id);
             tabs.addTab("My Donor Account", panel);
             tabs.addTab("Messages", comms);
             observe(window, panel, comms, eventPanel);
@@ -206,7 +206,7 @@ public class Main {
             VolunteerPanel panel = new VolunteerPanel(new VolunteerController(volunteerService, me), id);
             CommunicationPanel comms = new CommunicationPanel(
                     new CommunicationController(communicationService), RecipientRole.VOLUNTEER,
-                    me != null ? me.getName() : who, me != null ? me.getEmail() : "");
+                    me != null ? me.getName() : who, me != null ? me.getEmail() : "", id);
             tabs.addTab("My Volunteer Account", panel);
             tabs.addTab("Messages", comms);
             observe(window, panel, comms, eventPanel);
@@ -217,7 +217,7 @@ public class Main {
             String myName = me != null ? me.getName() : who;
             String myContact = me != null ? me.getContact() : "";
             CommunicationPanel comms = new CommunicationPanel(
-                    new CommunicationController(communicationService), RecipientRole.BENEFICIARY, myName, myContact);
+                    new CommunicationController(communicationService), RecipientRole.BENEFICIARY, myName, myContact, id);
             tabs.addTab("My Beneficiary Account", panel);
             tabs.addTab("Messages", comms);
             observe(window, panel, comms, eventPanel);

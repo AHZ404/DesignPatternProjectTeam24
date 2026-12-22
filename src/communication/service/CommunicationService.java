@@ -35,6 +35,13 @@ public class CommunicationService {
                                ChannelType channelType,
                                String subject,
                                String body) {
+        return sendMessage(senderName, recipientName, recipientContact, recipientRole,
+                channelType, subject, body, null);
+    }
+
+    public Message sendMessage(String senderName, String recipientName, String recipientContact,
+                               RecipientRole recipientRole, ChannelType channelType,
+                               String subject, String body, String inboxKey) {
         if (body == null || body.isBlank()) {
             throw new IllegalArgumentException("Message body cannot be empty.");
         }
@@ -68,6 +75,7 @@ public class CommunicationService {
                     new Date(),
                     providerResponse
             );
+            message.setInboxKey(inboxKey);
             db.messages.put(id, message);
             return message;
         });
@@ -87,7 +95,7 @@ public class CommunicationService {
         for (RecipientContact recipient : recipients) {
             String contact = recipient.getContactFor(channelType);
             if (!contact.isBlank()) {
-                sent.add(sendMessage(senderName, recipient.getName(), contact, role, channelType, subject, body));
+                sent.add(sendMessage(senderName, recipient.getName(), contact, role, channelType, subject, body, role.accountKey(recipient.getId())));
             }
         }
         return sent;
@@ -162,24 +170,18 @@ public class CommunicationService {
         });
     }
 
-    /** Returns messages addressed to or sent by a specific user (matched by name or contact). */
-    public List<Message> listMessagesForUser(RecipientRole role, String userName, String userContact) {
-        String nameLow = userName == null ? "" : userName.trim().toLowerCase();
-        String contactLow = userContact == null ? "" : userContact.trim().toLowerCase();
+    public List<Message> listMessagesForUser(RecipientRole role, int userId, String userContact) {
+        String key = role.accountKey(userId);
         return repository.read(db -> {
             List<Message> result = new ArrayList<>();
-            for (Message m : db.messages.values()) {
-                boolean publicPost = m.getRecipientRole() == RecipientRole.PUBLIC;
-                boolean matchesRecipient = m.getRecipientRole() == role
-                        && ((!contactLow.isEmpty() && m.getRecipientContact() != null
-                                && m.getRecipientContact().equalsIgnoreCase(contactLow))
-                        || (!nameLow.isEmpty() && m.getRecipientName() != null
-                                && m.getRecipientName().equalsIgnoreCase(nameLow)));
-                boolean matchesSender = !nameLow.isEmpty() && m.getSenderName() != null
-                        && m.getSenderName().toLowerCase().contains(nameLow);
-                if (publicPost || matchesRecipient || matchesSender) {
-                    result.add(m);
-                }
+            for (Message message : db.messages.values()) {
+                // Older records have no account ID. Never infer ownership from a display name.
+                boolean legacyMatch = message.getInboxKey() == null && message.getRecipientRole() == role
+                        && userContact != null && !userContact.isBlank()
+                        && userContact.trim().equalsIgnoreCase(message.getRecipientContact());
+                if (message.getRecipientRole() == RecipientRole.PUBLIC
+                        || key.equals(message.getInboxKey()) || legacyMatch)
+                    result.add(message);
             }
             Collections.reverse(result);
             return result;

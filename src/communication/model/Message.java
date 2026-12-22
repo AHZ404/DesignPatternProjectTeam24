@@ -9,6 +9,10 @@ public class Message implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private int messageId;
+    // The personal inbox that owns this entry, including inquiries sent to the admin.
+    private String inboxKey;
+    public String getInboxKey() { return inboxKey; }
+    public void setInboxKey(String inboxKey) { this.inboxKey = inboxKey; }
     private String senderName;
     private String recipientName;
     private String recipientContact;
