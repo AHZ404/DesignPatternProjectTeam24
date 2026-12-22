@@ -18,10 +18,29 @@ public final class JsonRepository {
     private final List<DatabaseObserver> observers = new ArrayList<>();
     private final Path filePath;
     private final ObjectMapper mapper;
-    private final Database database;
+    private Database database;
+    private boolean inTransaction;
+
+    // Compound actions (including macros) publish one write and one observer notification.
+    public void transaction(java.util.function.Consumer<Database> action) {
+        synchronized (this) {
+            if (inTransaction) throw new IllegalStateException("Nested transaction.");
+            inTransaction = true;
+            try {
+                action.accept(database);
+                save(database);
+            } catch (RuntimeException error) {
+                database = load();
+                throw error;
+            } finally {
+                inTransaction = false;
+            }
+        }
+        notifyObservers();
+    }
 
     public static synchronized JsonRepository getInstance() {
-        if (instance == null) instance = new JsonRepository(Paths.get("data", "database.json"));
+        if (instance == null) instance = new JsonRepository(Paths.get(System.getProperty("team24.data", "data"), "database.json"));
         return instance;
     }
 
@@ -34,7 +53,12 @@ public final class JsonRepository {
 
         // Polymorphic typing so polymorphic interface fields like IPaymentStrategy persist correctly
         this.mapper.activateDefaultTyping(
-                this.mapper.getPolymorphicTypeValidator(),
+                com.fasterxml.jackson.databind.jsontype.BasicPolymorphicTypeValidator.builder()
+                        .allowIfSubType("database.").allowIfSubType("donation.model.")
+                        .allowIfSubType("volunteer.model.").allowIfSubType("beneficiary.model.")
+                        .allowIfSubType(java.util.LinkedHashMap.class)
+                        .allowIfSubType(java.util.ArrayList.class)
+                        .allowIfSubType(java.util.Date.class).build(),
                 ObjectMapper.DefaultTyping.NON_FINAL
         );
 
@@ -44,8 +68,8 @@ public final class JsonRepository {
     private Database load() {
         File file = filePath.toFile();
 
-        // If file does not exist or is empty, create a fresh Database and save it
-        if (!file.exists() || file.length() == 0) {
+        // If file does not exist, create a fresh Database and save it
+        if (!file.exists()) {
             System.out.println("No existing database found. Creating new JSON database at: " + filePath);
             Database newDb = new Database();
             save(newDb);
@@ -56,23 +80,29 @@ public final class JsonRepository {
         try {
             Database loadedDb = mapper.readValue(file, Database.class);
             System.out.println("Successfully loaded persistent database from: " + filePath);
-            return loadedDb;
+            return Objects.requireNonNull(loadedDb, "Empty database");
         } catch (Exception e) {
-            System.err.println("Error loading JSON database (" + e.getMessage() + "). Preserving file and initializing in-memory fallback.");
-            e.printStackTrace();
-            return new Database();
+            throw new IllegalStateException("Cannot read " + filePath + ". Original file preserved.", e);
         }
     }
 
-    /** Synchronized disk write on every update */
-    private synchronized void save(Database db) {
+    // Finish serializing before replacing the last good file.
+    private void save(Database db) {
         try {
-            if (filePath.getParent() != null) {
-                Files.createDirectories(filePath.getParent());
+            Files.createDirectories(filePath.getParent());
+            Path temp = Files.createTempFile(filePath.getParent(), "database-", ".tmp");
+            try {
+                mapper.writeValue(temp.toFile(), db);
+                try {
+                    Files.move(temp, filePath, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+                } catch (AtomicMoveNotSupportedException ex) {
+                    Files.move(temp, filePath, StandardCopyOption.REPLACE_EXISTING);
+                }
+            } finally {
+                Files.deleteIfExists(temp);
             }
-            mapper.writeValue(filePath.toFile(), db);
         } catch (IOException e) {
-            throw new RuntimeException("Failed to persist JSON database to " + filePath, e);
+            throw new IllegalStateException("Failed to save " + filePath, e);
         }
     }
 
@@ -86,7 +116,13 @@ public final class JsonRepository {
         T result;
         synchronized (this) {
             result = operation.apply(database);
-            save(database);
+            if (inTransaction) return result;
+            try {
+                save(database);
+            } catch (RuntimeException failure) {
+                database = load();
+                throw failure;
+            }
         }
         notifyObservers();
         return result;

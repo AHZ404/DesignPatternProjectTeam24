@@ -63,7 +63,34 @@ public abstract class VolunteerTask implements Serializable {
 
     public abstract TaskType getType();
 
-    public abstract void execute();
+    /**
+     * Template Method: the fixed algorithm for starting a task.
+     * It is final so subclasses cannot change the order of the steps.
+     */
+    public final void execute() {
+        checkCanStart();      // step 1 - same for every task (concrete)
+        beginTask();          // step 2 - same for every task (concrete)
+        announceStart();      // step 3 - differs per task type (abstract)
+        afterStart();         // step 4 - optional extra (hook)
+    }
+
+    /** Concrete step: only an open or full task can be started. */
+    private void checkCanStart() {
+        if (status != TaskStatus.OPEN && status != TaskStatus.FULL) {
+            throw new IllegalStateException("Cannot start a task that is " + status + ".");
+        }
+    }
+
+    /** Concrete step shared by all task types. */
+    private void beginTask() {
+        status = TaskStatus.IN_PROGRESS;
+    }
+
+    /** Primitive operation: each task type says how it starts. */
+    protected abstract void announceStart();
+
+    /** Hook: does nothing by default; a subclass may override it. */
+    protected void afterStart() { }
 
     public abstract String getTypeDetails();
 
@@ -93,4 +120,6 @@ public abstract class VolunteerTask implements Serializable {
     public String toString() {
         return "#" + taskId + " " + title + " [" + getType() + "]";
     }
+
+    public abstract void configureDetail(String extra);
 }

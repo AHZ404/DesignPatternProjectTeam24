@@ -8,6 +8,8 @@ public class CheckPayment implements IPaymentStrategy {
     private CheckPayment() { } // for Jackson
 
     public CheckPayment(String checkNumber, String bankName) {
+        if (checkNumber == null || checkNumber.isBlank() || bankName == null || bankName.isBlank())
+            throw new IllegalArgumentException("Enter the check number and bank name.");
         this.checkNumber = checkNumber;
         this.bankName = bankName;
     }

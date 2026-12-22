@@ -1,10 +1,13 @@
 package volunteer.controller;
 
+import volunteer.command.*;
+import volunteer.model.DecisionRequest;
+import user.model.EventCoordinator;
+import database.JsonRepository;
+
 import user.model.User;
 import volunteer.model.AvailabilitySlot;
 import volunteer.model.CertificateType;
-import volunteer.model.FundraiserTask;
-import volunteer.model.OutreachTask;
 import volunteer.model.Skill;
 import volunteer.model.SkillLevel;
 import volunteer.model.TaskType;
@@ -13,7 +16,6 @@ import volunteer.model.VolunteerAssignment;
 import volunteer.model.VolunteerCertificate;
 import volunteer.model.VolunteerHourRecord;
 import volunteer.model.VolunteerTask;
-import volunteer.model.WorkshopTask;
 import volunteer.service.VolunteerService;
 import volunteer.view.VolunteerPanel;
 
@@ -29,6 +31,9 @@ import java.util.stream.Collectors;
 public class VolunteerController {
     private final VolunteerService service;
     private final User currentUser;
+    private final CommandJournal journal = new CommandJournal(JsonRepository.getInstance());
+    private final CommandInvoker invoker = new CommandInvoker(journal);
+    private List<Integer> pinned = List.of();
     private VolunteerPanel view;
 
     public VolunteerController(VolunteerService service, User currentUser) {
@@ -63,7 +68,7 @@ public class VolunteerController {
     }
 
     public void handleActivate(Integer volunteerId) {
-        run(() -> service.activateVolunteer(require(volunteerId, "Select a volunteer first.")));
+        run(() -> service.activateVolunteer(require(volunteerId, "Select a volunteer first."), currentUser));
     }
 
     public List<Volunteer> handleSearch(String keyword) {
@@ -105,31 +110,20 @@ public class VolunteerController {
             if (type == TaskType.FUNDRAISER && !extra.isEmpty()) parseDouble(extra, "Target amount");
             if (maxVolunteers < 1) throw new IllegalArgumentException("A task needs at least 1 volunteer place.");
 
-            VolunteerTask task = service.createTask(type, title, s, e);
+            VolunteerTask task = service.prepareTask(type, title, s, e, currentUser);
             task.setLocation(location == null ? "" : location.trim());
             task.setDescription(description == null ? "" : description.trim());
             task.setRequiredSkills(splitList(requiredSkills));
             task.setMaxVolunteers(maxVolunteers);
             task.setEventId(event);
-            applyTypeSpecific(task, extra);
-            service.saveTask(task);
+            task.configureDetail(extra);
+            service.saveTask(task, currentUser);
             view.showMessage("Created " + task.getType() + " task #" + task.getTaskId() + ".");
         });
     }
 
-    private void applyTypeSpecific(VolunteerTask task, String value) {
-        String v = value == null ? "" : value.trim();
-        if (task instanceof FundraiserTask) {
-            ((FundraiserTask) task).setTargetAmount(v.isEmpty() ? 0 : parseDouble(v, "Target amount"));
-        } else if (task instanceof WorkshopTask) {
-            ((WorkshopTask) task).setTopic(v);
-        } else if (task instanceof OutreachTask) {
-            ((OutreachTask) task).setTargetArea(v);
-        }
-    }
-
     public void handleCancelTask(Integer taskId) {
-        run(() -> service.cancelTask(require(taskId, "Select a task first.")));
+        run(() -> service.cancelTask(require(taskId, "Select a task first."), currentUser));
     }
 
     public void handleShowSuitable(Integer taskId) {
@@ -160,11 +154,11 @@ public class VolunteerController {
     }
 
     public void handleCompleteAssignment(Integer assignmentId) {
-        run(() -> service.completeAssignment(require(assignmentId, "Select an assignment first.")));
+        run(() -> service.completeAssignment(require(assignmentId, "Select an assignment first."), currentUser));
     }
 
     public void handleCancelAssignment(Integer assignmentId) {
-        run(() -> service.cancelAssignment(require(assignmentId, "Select an assignment first.")));
+        run(() -> service.cancelAssignment(require(assignmentId, "Select an assignment first."), currentUser));
     }
 
     public void handleLogHours(Integer assignmentId, String date, String hours) {
@@ -172,11 +166,97 @@ public class VolunteerController {
                 parseDate(date), parseDouble(hours, "Hours")));
     }
 
-    public void handleApproveHours(Integer recordId, boolean approve) {
+    // Client: bind the receiver, actor and selected IDs before a refresh can clear the table.
+    private Command buildCommand(List<Integer> ids, boolean approve) {
+        if (!(currentUser instanceof EventCoordinator)) throw new IllegalStateException("Coordinator required.");
+        if (ids.isEmpty()) throw new IllegalArgumentException("Select one or more hour records first.");
+        Command[] actions = new Command[ids.size()];
+        for (int i = 0; i < actions.length; i++) {
+            int id = ids.get(i);
+            actions[i] = approve ? new ApproveHoursCommand(service, id, currentUser)
+                                 : new RejectHoursCommand(service, id, currentUser);
+        }
+        return actions.length == 1 ? actions[0] : new MacroCommand(actions);
+    }
+
+    private void bind(int slot, List<Integer> ids) {
+        invoker.setCommand(slot, buildCommand(ids, true), buildCommand(ids, false));
+    }
+
+    public void decideHours(List<Integer> ids, boolean approve) {
         run(() -> {
-            int id = require(recordId, "Select an hour record first.");
-            if (approve) service.approveHours(id, currentUser); else service.rejectHours(id, currentUser);
+            bind(CommandInvoker.SELECTED, ids);
+            invoker.pressButton(CommandInvoker.SELECTED, approve);
+            view.showMessage((approve ? "Approved " : "Rejected ") + ids.size() + " hour record(s).");
         });
+    }
+
+    public void pin(List<Integer> ids) {
+        run(() -> {
+            bind(CommandInvoker.PINNED, ids);
+            pinned = List.copyOf(ids);
+            view.showMessage("Pinned hour records " + pinned);
+        });
+    }
+
+    public List<Integer> pinnedHours() { return pinned; }
+
+    public void decidePinned(boolean approve) {
+        run(() -> {
+            if (pinned.isEmpty()) throw new IllegalStateException("Pin a selection first.");
+            invoker.pressButton(CommandInvoker.PINNED, approve);
+            view.showMessage((approve ? "Approved " : "Rejected ") + pinned);
+        });
+    }
+
+    public void undoDecision() { run(invoker::undo); }
+    public void redoDecision() { run(invoker::redo); }
+
+    public void queueHours(List<Integer> ids, boolean approve) {
+        run(() -> {
+            if (!(currentUser instanceof EventCoordinator)) throw new IllegalStateException("Coordinator required.");
+            if (ids.isEmpty()) throw new IllegalArgumentException("Select hour records first.");
+            for (int id : ids) {
+                if (service.getHourRecord(id).getApprovalStatus() != volunteer.model.ApprovalStatus.PENDING)
+                    throw new IllegalStateException("Only pending records can be queued.");
+            }
+            journal.store(new DecisionRequest(currentUser.getUserId(), approve, ids));
+        });
+    }
+
+    public List<String> queuedDecisions() {
+        if (!(currentUser instanceof EventCoordinator)) return List.of();
+        return journal.load().stream().map(DecisionRequest::toString).toList();
+    }
+
+    public void processQueue(boolean all) {
+        run(() -> {
+            List<DecisionRequest> waiting = journal.load();
+            if (waiting.isEmpty()) throw new IllegalStateException("Queue is empty.");
+            for (DecisionRequest request : waiting) {
+                if (request.actorId != currentUser.getUserId())
+                    throw new IllegalStateException("This request belongs to a different coordinator.");
+                invoker.executeQueued(buildCommand(request.ids, request.approve));
+                if (!all) break;
+            }
+        });
+    }
+
+    public void discardNext() {
+        run(() -> {
+            if (!(currentUser instanceof EventCoordinator)) throw new IllegalStateException("Coordinator required.");
+            journal.discardNext();
+        });
+    }
+
+    public List<String> decisionHistory() {
+        if (!(currentUser instanceof EventCoordinator)) return List.of();
+        return journal.history();
+    }
+
+    public String certificates(int volunteerId) {
+        return service.getCertificates(volunteerId).stream()
+                .map(VolunteerCertificate::generate).collect(Collectors.joining("\n\n"));
     }
 
     public List<VolunteerAssignment> getAssignments() {
@@ -198,7 +278,7 @@ public class VolunteerController {
     public void handleIssueCertificate(Volunteer volunteer, CertificateType type) {
         run(() -> {
             if (volunteer == null) throw new IllegalArgumentException("Choose a volunteer first.");
-            VolunteerCertificate c = service.issueCertificate(volunteer.getUserId(), type);
+            VolunteerCertificate c = service.issueCertificate(volunteer.getUserId(), type, currentUser);
             view.showCertificate(c.generate());
         });
     }
@@ -211,7 +291,6 @@ public class VolunteerController {
         try {
             view.clearStatus();
             action.run();
-            view.refresh();
         } catch (RuntimeException ex) {
             view.showError(ex.getMessage());
         }

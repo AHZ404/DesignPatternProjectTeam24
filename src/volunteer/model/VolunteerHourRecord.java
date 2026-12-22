@@ -27,7 +27,7 @@ public class VolunteerHourRecord implements Serializable {
     }
 
     public VolunteerHourRecord(int recordId, int assignmentId, int volunteerId, LocalDate date, double hours) {
-        if (hours <= 0 || hours > 24) {
+        if (!Double.isFinite(hours) || hours <= 0 || hours > 24) {
             throw new IllegalArgumentException("Hours must be more than 0 and at most 24.");
         }
         if (date == null) {
@@ -47,7 +47,7 @@ public class VolunteerHourRecord implements Serializable {
     public void reject(User approver) {
         decide(approver, ApprovalStatus.REJECTED);
     }
-
+    //preventing double approval
     private void decide(User approver, ApprovalStatus result) {
         if (approvalStatus != ApprovalStatus.PENDING) {
             throw new IllegalStateException("This record is already " + approvalStatus + ".");
@@ -60,6 +60,14 @@ public class VolunteerHourRecord implements Serializable {
         }
         approvalStatus = result;
         approvedById = approver.getUserId();
+    }
+
+    // Only pending records can be decided, so their previous approver is always empty.
+    public void reopen(ApprovalStatus expected, User actor) {
+        if (approvalStatus != expected || approvedById == null || approvedById != actor.getUserId())
+            throw new IllegalStateException("This decision has changed.");
+        approvalStatus = ApprovalStatus.PENDING;
+        approvedById = null;
     }
 
     public int getRecordId() { return recordId; }

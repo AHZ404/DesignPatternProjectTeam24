@@ -43,6 +43,8 @@ public class Database implements Serializable {
 
     // Communication Module
     public Map<Integer, Message> messages = new LinkedHashMap<>();
+    public List<volunteer.model.DecisionRequest> pendingDecisions = new ArrayList<>();
+    public List<String> decisionLog = new ArrayList<>();
 
     public Database() { }
 }

@@ -29,9 +29,16 @@ public class WorkshopTask extends VolunteerTask {
     }
 
     @Override
-    public void execute() {
-        status = TaskStatus.IN_PROGRESS;
-        System.out.println("Workshop '" + title + "' started on topic: " + topic + " (materials: " + materials + ")");
+    protected void announceStart() {
+        System.out.println("Workshop '" + title + "' started on topic: " + topic);
+    }
+
+    /** Uses the hook: only a workshop prints a materials checklist. */
+    @Override
+    protected void afterStart() {
+        if (!materials.isEmpty()) {
+            System.out.println("Materials to prepare: " + materials);
+        }
     }
 
     @Override
@@ -43,4 +50,8 @@ public class WorkshopTask extends VolunteerTask {
     public void setTopic(String topic) { this.topic = topic; }
     public List<String> getMaterials() { return materials; }
     public void setMaterials(List<String> materials) { this.materials = new ArrayList<>(materials); }
+    @Override
+    public void configureDetail(String extra) {
+        setTopic(extra);
+    }
 }

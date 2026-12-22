@@ -1,6 +1,7 @@
 package volunteer.service;
 
 import user.model.User;
+import volunteer.model.ApprovalStatus;
 import volunteer.model.AssignmentStatus;
 import volunteer.model.AvailabilitySlot;
 import volunteer.model.CertificateType;
@@ -62,7 +63,13 @@ public class VolunteerService {
         repository.save(v);
     }
 
-    public void activateVolunteer(int volunteerId) {
+    private static void requireCoordinator(User actor) {
+        if (!(actor instanceof user.model.EventCoordinator))
+            throw new IllegalArgumentException("Coordinator access required.");
+    }
+
+    public void activateVolunteer(int volunteerId, User actor) {
+        requireCoordinator(actor);
         Volunteer v = getVolunteer(volunteerId);
         v.activate();
         repository.save(v);
@@ -117,14 +124,15 @@ public class VolunteerService {
         repository.save(v);
     }
 
-    public VolunteerTask createTask(TaskType type, String title, LocalDateTime start, LocalDateTime end) {
+    public VolunteerTask prepareTask(TaskType type, String title, LocalDateTime start, LocalDateTime end, User actor) {
+        requireCoordinator(actor);
         VolunteerTask task = taskFactory.createTask(type, title, start, end);
         task.setTaskId(repository.nextId("task"));
-        repository.saveTask(task);
         return task;
     }
 
-    public void saveTask(VolunteerTask task) {
+    public void saveTask(VolunteerTask task, User actor) {
+        requireCoordinator(actor);
         repository.saveTask(task);
     }
 
@@ -137,7 +145,8 @@ public class VolunteerService {
         return repository.findAllTasks();
     }
 
-    public void cancelTask(int taskId) {
+    public void cancelTask(int taskId, User actor) {
+        requireCoordinator(actor);
         VolunteerTask task = getTask(taskId);
         for (VolunteerAssignment a : repository.findAssignmentsByTask(taskId)) {
             if (a.getStatus().isActive()) {
@@ -187,6 +196,9 @@ public class VolunteerService {
         VolunteerTask t = getTask(taskId);
         return repository.findAll().stream()
                 .filter(v -> isEligible(v, t) && !hasConflict(v, t) && !isAssigned(v, t))
+                .sorted(Comparator.comparing((Volunteer v) -> v.getPreferences().stream()
+                        .anyMatch(pref -> pref.equalsIgnoreCase(t.getType().name())
+                                || pref.equalsIgnoreCase(t.getTitle()))).reversed())
                 .collect(Collectors.toList());
     }
 
@@ -199,7 +211,7 @@ public class VolunteerService {
         Volunteer v = getVolunteer(volunteerId);
         VolunteerTask t = getTask(taskId);
 
-        if (assignedBy == null) {
+        if (!(assignedBy instanceof user.model.EventCoordinator)) {
             throw new IllegalArgumentException("Only a coordinator can assign volunteers.");
         }
         if (assignedBy.getUserId() == volunteerId) {
@@ -247,13 +259,15 @@ public class VolunteerService {
         repository.saveAssignment(a);
     }
 
-    public void completeAssignment(int assignmentId) {
+    public void completeAssignment(int assignmentId, User actor) {
+        requireCoordinator(actor);
         VolunteerAssignment a = getAssignment(assignmentId);
         a.complete();
         repository.saveAssignment(a);
     }
 
-    public void cancelAssignment(int assignmentId) {
+    public void cancelAssignment(int assignmentId, User actor) {
+        requireCoordinator(actor);
         VolunteerAssignment a = getAssignment(assignmentId);
         a.cancel();
         freePlace(a);
@@ -290,19 +304,41 @@ public class VolunteerService {
         return r;
     }
 
-    public void approveHours(int recordId, User approver) {
-        VolunteerHourRecord r = getHourRecord(recordId);
-        r.approve(approver);
-        Volunteer v = getVolunteer(r.getVolunteerId());
-        v.addApprovedHours(r.getHours());
-        repository.saveHourRecord(r);
-        repository.save(v);
+    public double approveHours(int recordId, User approver) {
+        requireCoordinator(approver);
+        VolunteerHourRecord record = getHourRecord(recordId);
+        Volunteer volunteer = getVolunteer(record.getVolunteerId());
+        double previous = volunteer.getApprovedHours();
+        record.approve(approver);
+        volunteer.addApprovedHours(record.getHours());
+        repository.saveApproval(record, volunteer);
+        return previous;
     }
 
-    public void rejectHours(int recordId, User approver) {
-        VolunteerHourRecord r = getHourRecord(recordId);
-        r.reject(approver);
-        repository.saveHourRecord(r);
+    public double rejectHours(int recordId, User approver) {
+        requireCoordinator(approver);
+        VolunteerHourRecord record = getHourRecord(recordId);
+        double previous = getVolunteer(record.getVolunteerId()).getApprovedHours();
+        record.reject(approver);
+        repository.saveHourRecord(record);
+        return previous;
+    }
+
+    public void undoDecision(int id, User actor, ApprovalStatus expected, double previous) {
+        requireCoordinator(actor);
+        VolunteerHourRecord record = getHourRecord(id);
+        Volunteer volunteer = getVolunteer(record.getVolunteerId());
+        if (expected == ApprovalStatus.APPROVED) {
+            if (previous < 0 || previous + record.getHours() != volunteer.getApprovedHours())
+                throw new IllegalStateException("Hours have changed since this decision.");
+            for (VolunteerCertificate certificate : getCertificates(volunteer.getUserId())) {
+                if (certificate.getTotalHours() > previous)
+                    throw new IllegalStateException("Undo would invalidate an issued certificate.");
+            }
+        }
+        record.reopen(expected, actor);
+        if (expected == ApprovalStatus.APPROVED) volunteer.restoreApprovedHours(previous);
+        repository.saveApproval(record, volunteer);
     }
 
     public VolunteerHourRecord getHourRecord(int recordId) {
@@ -325,7 +361,8 @@ public class VolunteerService {
                 .collect(Collectors.toList());
     }
 
-    public VolunteerCertificate issueCertificate(int volunteerId, CertificateType type) {
+    public VolunteerCertificate issueCertificate(int volunteerId, CertificateType type, User actor) {
+        requireCoordinator(actor);
         Volunteer v = getVolunteer(volunteerId);
         long completed = repository.findAssignmentsByVolunteer(volunteerId).stream()
                 .filter(a -> a.getStatus() == AssignmentStatus.COMPLETED).count();
