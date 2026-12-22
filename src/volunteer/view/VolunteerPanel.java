@@ -197,7 +197,10 @@ public class VolunteerPanel extends JPanel implements DatabaseObserver {
                 button("Create task", e -> controller.handleCreateTask((TaskType) taskTypeBox.getSelectedItem(),
                         taskTitleField.getText(), taskDateField.getText(), taskStartField.getText(), taskEndField.getText(),
                         taskLocationField.getText(), taskSkillsField.getText(), (Integer) taskMaxSpinner.getValue(),
-                        selectedEventId(), typeSpecificField.getText(), taskDescField.getText())),
+                        selectedEventId(), typeSpecificField.getText(), taskDescField.getText()))));
+        form.add(row(
+                button("Start task", e -> controller.handleStartTask(selectedId(taskTable))),
+                button("Finish task", e -> controller.handleFinishTask(selectedId(taskTable))),
                 button("Cancel selected task", e -> controller.handleCancelTask(selectedId(taskTable))),
                 button("Find suitable volunteers", e -> controller.handleShowSuitable(selectedId(taskTable)))));
 
@@ -368,6 +371,7 @@ public class VolunteerPanel extends JPanel implements DatabaseObserver {
             }
             reselect(volunteerTable, me != null ? me : selectedVolunteer);
 
+            Integer selectedTask = selectedId(taskTable);
             taskModel.setRowCount(0);
             for (VolunteerTask t : controller.getTasks()) {
                 taskModel.addRow(new Object[]{t.getTaskId(), t.getType(), t.getTitle(), DT.format(t.getStartTime()),
@@ -376,6 +380,7 @@ public class VolunteerPanel extends JPanel implements DatabaseObserver {
                         t.getEventId() == null ? "" : t.getEventId()});
             }
 
+            reselect(taskTable, selectedTask);
             Integer selectedAssignment = selectedId(assignmentTable);
             assignmentModel.setRowCount(0);
             for (VolunteerAssignment a : controller.getAssignments()) {
@@ -399,8 +404,7 @@ public class VolunteerPanel extends JPanel implements DatabaseObserver {
             reloadCombo(historyVolunteerBox, me == null ? all
                     : all.stream().filter(v -> v.getUserId() == me).collect(Collectors.toList()));
             reloadCombo(assignTaskBox, controller.getTasks().stream()
-                    .filter(t -> t.getStatus() != volunteer.model.TaskStatus.CANCELLED
-                            && t.getStatus() != volunteer.model.TaskStatus.COMPLETED)
+                    .filter(t -> t.getStatus() == volunteer.model.TaskStatus.OPEN)
                     .collect(Collectors.toList()));
 
             loadSelectedVolunteerLists();

@@ -20,8 +20,8 @@ public final class CommunicationController {
                                RecipientRole recipientRole,
                                ChannelType channelType,
                                String subject,
-                               String body) {
-        return service.sendMessage(senderName, recipientName, recipientContact, recipientRole, channelType, subject, body);
+                               String body, String inboxKey) {
+        return service.sendMessage(senderName, recipientName, recipientContact, recipientRole, channelType, subject, body, inboxKey);
     }
 
     public List<Message> broadcastToRole(String senderName,
@@ -48,8 +48,8 @@ public final class CommunicationController {
         return service.listMessagesFiltered(roleFilter, channelFilter, keyword);
     }
 
-    public List<Message> listMessagesForUser(RecipientRole role, String userName, String userContact) {
-        return service.listMessagesForUser(role, userName, userContact);
+    public List<Message> listMessagesForUser(RecipientRole role, int userId, String userContact) {
+        return service.listMessagesForUser(role, userId, userContact);
     }
 
     public void deleteMessage(int messageId) {

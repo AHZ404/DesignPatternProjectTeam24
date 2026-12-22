@@ -44,7 +44,8 @@ public final class EventController {
     }
 
     public void withdraw(EventRegistration ticket) { service.withdraw(ticket.id()); }
-    public void toggleAttendance(EventRegistration ticket) { service.attendance(ticket.id(), !ticket.attended()); }
+    public void checkIn(EventRegistration ticket) { service.checkIn(ticket.id()); }
+    public void undoCheckIn(EventRegistration ticket) { service.undoCheckIn(ticket.id()); }
     public String remind(Event event) { return service.remind(event.id()); }
     public String cancel(Event event) { return service.cancel(event.id()); }
     public void delete(Event event) { service.delete(event.id()); }

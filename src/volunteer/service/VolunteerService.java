@@ -156,12 +156,36 @@ public class VolunteerService {
         return repository.findAllTasks();
     }
 
+    public void startTask(int taskId, User actor) {
+        requireCoordinator(actor);
+        VolunteerTask task = getTask(taskId);
+        checkEvent(task);
+        task.execute(); // Template Method: the subclass supplies the announcement and optional hook.
+        repository.saveTask(task);
+    }
+
+    public void finishTask(int taskId, User actor) {
+        requireCoordinator(actor);
+        VolunteerTask task = getTask(taskId);
+        if (task.getStatus() != TaskStatus.IN_PROGRESS)
+            throw new IllegalStateException("Start the task before finishing it.");
+        for (VolunteerAssignment assignment : repository.findAssignmentsByTask(taskId)) {
+            if (assignment.getStatus().isActive())
+                throw new IllegalStateException("Complete or cancel assignment #" + assignment.getAssignmentId() + " first.");
+        }
+        task.setStatus(TaskStatus.COMPLETED);
+        repository.saveTask(task);
+    }
+
     public void cancelTask(int taskId, User actor) {
         requireCoordinator(actor);
         VolunteerTask task = getTask(taskId);
+        if (task.getStatus() == TaskStatus.CANCELLED || task.getStatus() == TaskStatus.COMPLETED)
+            throw new IllegalStateException("This task is already closed.");
         for (VolunteerAssignment a : repository.findAssignmentsByTask(taskId)) {
             if (a.getStatus().isActive()) {
                 a.cancel();
+                task.placeFreed();
                 repository.saveAssignment(a);
                 notifier.notify(getVolunteer(a.getVolunteerId()), "Task cancelled",
                         "The task '" + task.getTitle() + "' has been cancelled.");
@@ -229,7 +253,7 @@ public class VolunteerService {
         if (assignedBy.getUserId() == volunteerId) {
             throw new IllegalStateException("Volunteers cannot assign themselves.");
         }
-        if (t.getStatus() == TaskStatus.CANCELLED || t.getStatus() == TaskStatus.COMPLETED) {
+        if (t.getStatus() != TaskStatus.OPEN && t.getStatus() != TaskStatus.FULL) {
             throw new IllegalStateException("Task '" + t.getTitle() + "' is " + t.getStatus() + ".");
         }
         if (t.isFull()) {
@@ -275,6 +299,7 @@ public class VolunteerService {
         requireCoordinator(actor);
         VolunteerAssignment a = getAssignment(assignmentId);
         a.complete();
+        freePlace(a);
         repository.saveAssignment(a);
     }
 

@@ -125,6 +125,14 @@ public class VolunteerController {
         });
     }
 
+    public void handleStartTask(Integer taskId) {
+        run(() -> service.startTask(require(taskId, "Select a task first."), currentUser));
+    }
+
+    public void handleFinishTask(Integer taskId) {
+        run(() -> service.finishTask(require(taskId, "Select a task first."), currentUser));
+    }
+
     public void handleCancelTask(Integer taskId) {
         run(() -> service.cancelTask(require(taskId, "Select a task first."), currentUser));
     }

@@ -8,6 +8,7 @@ import database.JsonRepository;
 import event.model.Event;
 import event.model.EventRegistration;
 
+import java.beans.PropertyChangeSupport;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -18,6 +19,8 @@ public final class EventService {
     private final CommunicationService communication;
     private final RecipientRole role;
     private final int userId;
+    private final EventNotifications notifications;
+    private final PropertyChangeSupport changes = new PropertyChangeSupport(this);
 
     // Main supplies the signed-in account once per window.
     public EventService(JsonRepository repository, CommunicationService communication,
@@ -26,6 +29,8 @@ public final class EventService {
         this.communication = communication;
         this.role = Objects.requireNonNull(role);
         this.userId = userId;
+        notifications = new EventNotifications(repository, communication);
+        changes.addPropertyChangeListener("event", notifications);
     }
 
     public boolean admin() { return role == RecipientRole.ORGANIZATION; }
@@ -56,7 +61,8 @@ public final class EventService {
     // ID zero means a new event. Editing retains the original ID and tickets.
     public Event save(Event input) {
         requireAdmin();
-        return repository.update(db -> {
+        Event previous = repository.read(db -> db.events.get(input.id()));
+        Event result = repository.update(db -> {
             if (!input.open()) throw new IllegalArgumentException("Choose a future end time.");
             int id = input.id();
             if (id == 0) id = db.nextId++;
@@ -70,6 +76,9 @@ public final class EventService {
             db.events.put(id, saved);
             return saved;
         });
+        // Fire only after persistence. Equal records produce no change notification.
+        if (previous != null) changes.firePropertyChange("event", previous, result);
+        return result;
     }
 
     public void delete(int id) {
@@ -84,12 +93,22 @@ public final class EventService {
         });
     }
 
+    private static void requireClosedTasks(Database db, int id) {
+        for (var task : db.volunteerTasks.values()) {
+            if (Objects.equals(task.getEventId(), id) && task.getStatus() != TaskStatus.CANCELLED
+                    && task.getStatus() != TaskStatus.COMPLETED)
+                throw new IllegalStateException("Finish or cancel task #" + task.getTaskId()
+                        + " in Volunteer Management first.");
+        }
+    }
+
     public void complete(int id) {
         requireAdmin();
         repository.update(db -> {
             Event event = scheduled(db, id);
             if (LocalDateTime.now().isBefore(event.start()))
                 throw new IllegalStateException("The event has not started yet.");
+            requireClosedTasks(db, id);
             return db.events.put(id, event.withStatus(Event.Status.COMPLETED));
         });
     }
@@ -149,7 +168,11 @@ public final class EventService {
         });
     }
 
-    public void attendance(int ticketId, boolean present) {
+    public void checkIn(int ticketId) { attendance(ticketId, true); }
+
+    public void undoCheckIn(int ticketId) { attendance(ticketId, false); }
+
+    private void attendance(int ticketId, boolean present) {
         requireAdmin();
         repository.update(db -> {
             EventRegistration r = db.registrations.get(ticketId);
@@ -157,6 +180,8 @@ public final class EventService {
             Event event = scheduled(db, r.eventId());
             if (LocalDateTime.now().isBefore(event.start()))
                 throw new IllegalStateException("The event has not started yet.");
+            if (r.attended() == present)
+                throw new IllegalStateException(present ? "This ticket has already been used." : "This ticket has not been used.");
             return db.registrations.put(ticketId, r.withAttendance(present));
         });
     }
@@ -165,42 +190,17 @@ public final class EventService {
         requireAdmin();
         Event cancelled = repository.update(db -> {
             Event event = scheduled(db, id).withStatus(Event.Status.CANCELLED);
-            for (var task : db.volunteerTasks.values()) {
-                if (Objects.equals(task.getEventId(), id) && task.getStatus() != TaskStatus.CANCELLED
-                        && task.getStatus() != TaskStatus.COMPLETED)
-                    throw new IllegalStateException("Cancel task #" + task.getTaskId()
-                            + " in Volunteer Management first, so assigned volunteers are notified.");
-            }
+            requireClosedTasks(db, id);
             db.events.put(id, event);
             return event;
         });
-        return "Event cancelled. " + notifyAttendees(cancelled, "Event cancelled");
+        return "Event cancelled. " + notifications.send(cancelled, "Event cancelled");
     }
 
     public String remind(int id) {
         requireAdmin();
         Event event = repository.read(db -> scheduled(db, id));
         if (!event.open()) throw new IllegalStateException("Event has ended.");
-        return notifyAttendees(event, "Event reminder");
-    }
-
-    // Send after saving, so a failed message cannot undo a cancellation.
-    private String notifyAttendees(Event event, String subject) {
-        int sent = 0;
-        List<EventRegistration> registrations = tickets(event.id());
-        for (EventRegistration r : registrations) {
-            try {
-                RecipientContact person = contact(r.role(), r.userId());
-                ChannelType channel = person.getEmail().isBlank() ? ChannelType.SMS : ChannelType.EMAIL;
-                String body = event.title() + " at " + event.location()
-                        + " on " + event.start().toString().replace('T', ' ') + ". Ticket " + r.ticket();
-                Message message = communication.sendMessage("Event coordinator", person.getName(),
-                        person.getContactFor(channel), r.role(), channel, subject, body);
-                if (message.getStatus() == MessageStatus.SENT) sent++;
-            } catch (RuntimeException error) {
-                System.err.println(r.ticket() + ": " + error.getMessage());
-            }
-        }
-        return "Sent: " + sent + "   Failed: " + (registrations.size() - sent);
+        return notifications.send(event, "Event reminder");
     }
 }
