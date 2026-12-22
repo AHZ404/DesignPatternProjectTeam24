@@ -56,6 +56,7 @@ public final class JsonRepository {
                 com.fasterxml.jackson.databind.jsontype.BasicPolymorphicTypeValidator.builder()
                         .allowIfSubType("database.").allowIfSubType("donation.model.")
                         .allowIfSubType("volunteer.model.").allowIfSubType("beneficiary.model.")
+                        .allowIfSubType(communication.model.Message.class)
                         .allowIfSubType(java.util.LinkedHashMap.class)
                         .allowIfSubType(java.util.ArrayList.class)
                         .allowIfSubType(java.util.Date.class).build(),

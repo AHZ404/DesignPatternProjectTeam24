@@ -131,8 +131,19 @@ public class VolunteerService {
         return task;
     }
 
+    public List<event.model.Event> openEvents() {
+        return repository.openEvents();
+    }
+
+    private void checkEvent(VolunteerTask task) {
+        Integer id = task.getEventId();
+        if (id != null && openEvents().stream().noneMatch(e -> e.id() == id))
+            throw new IllegalStateException("The linked event is unavailable or has ended.");
+    }
+
     public void saveTask(VolunteerTask task, User actor) {
         requireCoordinator(actor);
+        checkEvent(task);
         repository.saveTask(task);
     }
 
@@ -214,6 +225,7 @@ public class VolunteerService {
         if (!(assignedBy instanceof user.model.EventCoordinator)) {
             throw new IllegalArgumentException("Only a coordinator can assign volunteers.");
         }
+        checkEvent(t);
         if (assignedBy.getUserId() == volunteerId) {
             throw new IllegalStateException("Volunteers cannot assign themselves.");
         }

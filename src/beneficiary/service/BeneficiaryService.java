@@ -66,6 +66,9 @@ public final class BeneficiaryService {
                     || db.services.values().stream().anyMatch(s -> s.getBeneficiaryId() == id)
                     || db.impacts.values().stream().anyMatch(i -> i.getBeneficiaryId() == id))
                 throw new IllegalStateException("This beneficiary has recorded history and cannot be deleted.");
+            if (db.registrations.values().stream().anyMatch(r ->
+                    r.belongsTo(communication.model.RecipientRole.BENEFICIARY, id)))
+                throw new IllegalStateException("This account has event tickets. Keep it for attendance history.");
             db.beneficiaries.remove(id);
             return null;
         });

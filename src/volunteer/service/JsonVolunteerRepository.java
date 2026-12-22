@@ -41,6 +41,11 @@ public class JsonVolunteerRepository implements VolunteerRepository {
     }
 
     @Override
+    public List<event.model.Event> openEvents() {
+        return db.read(d -> d.events.values().stream().filter(event.model.Event::open).toList());
+    }
+
+    @Override
     public void saveTask(VolunteerTask t) {
         db.update(d -> d.volunteerTasks.put(t.getTaskId(), t));
     }

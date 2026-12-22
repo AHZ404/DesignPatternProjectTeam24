@@ -9,6 +9,10 @@ import communication.model.RecipientRole;
 import communication.service.CommunicationService;
 import communication.view.CommunicationPanel;
 
+import event.controller.EventController;
+import event.service.EventService;
+import event.view.EventPanel;
+import facade.AdminDashboardFacade;
 import database.DatabaseObserver;
 import database.JsonRepository;
 
@@ -154,22 +158,37 @@ public class Main {
     private static void openWindow(String role, int id, String who) {
         JFrame window = new JFrame("Non-Profit Organization Management System  |  " + who);
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        JComponent content;
+        RecipientRole accountRole = switch (role) {
+            case ADMIN -> RecipientRole.ORGANIZATION;
+            case DONOR -> RecipientRole.DONOR;
+            case VOLUNTEER -> RecipientRole.VOLUNTEER;
+            case BENEFICIARY -> RecipientRole.BENEFICIARY;
+            default -> throw new IllegalArgumentException("Unknown role");
+        };
+        EventService eventService = new EventService(JsonRepository.getInstance(), communicationService, accountRole, id);
+        EventPanel eventPanel = new EventPanel(new EventController(eventService));
+        JTabbedPane tabs = new JTabbedPane();
+        JPanel top = new JPanel(new FlowLayout(FlowLayout.RIGHT));
 
         if (ADMIN.equals(role)) {
             EventCoordinator coordinator = new EventCoordinator(0, "Administrator", "admin@ngo.org", "");
             DonationProxy adminProxy = DonationProxy.forAdmin(donationService);
+            AdminDashboardFacade dashboard = new AdminDashboardFacade(
+                    adminProxy, beneficiaryService, volunteerService, communicationService, eventService);
+            JButton summary = new JButton("Admin summary");
+            summary.addActionListener(e -> JOptionPane.showMessageDialog(
+                    window, dashboard.getSummary(), "Admin summary", JOptionPane.INFORMATION_MESSAGE));
+            top.add(summary);
+
             DonationPanel donationPanel = new DonationPanel(new DonationController(adminProxy));
             BeneficiaryPanel beneficiaryPanel = new BeneficiaryPanel(new BeneficiaryController(beneficiaryService));
             VolunteerPanel volunteerPanel = new VolunteerPanel(new VolunteerController(volunteerService, coordinator));
             CommunicationPanel communicationPanel = new CommunicationPanel(new CommunicationController(communicationService));
-            JTabbedPane tabs = new JTabbedPane();
             tabs.addTab("Donation Management", donationPanel);
             tabs.addTab("Beneficiary Management", beneficiaryPanel);
             tabs.addTab("Volunteer Management", volunteerPanel);
             tabs.addTab("Communication Module", communicationPanel);
-            content = tabs;
-            observe(window, donationPanel, beneficiaryPanel, volunteerPanel, communicationPanel);
+            observe(window, donationPanel, beneficiaryPanel, volunteerPanel, communicationPanel, eventPanel);
         } else if (DONOR.equals(role)) {
             DonationProxy donorProxy = DonationProxy.forDonor(donationService, id);
             DonationPanel panel = new DonationPanel(new DonationController(donorProxy), id);
@@ -179,22 +198,18 @@ public class Main {
             String myContact = me != null ? me.getEmail() : "";
             CommunicationPanel comms = new CommunicationPanel(
                     new CommunicationController(communicationService), RecipientRole.DONOR, myName, myContact);
-            JTabbedPane tabs = new JTabbedPane();
             tabs.addTab("My Donor Account", panel);
             tabs.addTab("Messages", comms);
-            content = tabs;
-            observe(window, panel, comms);
+            observe(window, panel, comms, eventPanel);
         } else if (VOLUNTEER.equals(role)) {
             Volunteer me = volunteerService.getVolunteer(id);
             VolunteerPanel panel = new VolunteerPanel(new VolunteerController(volunteerService, me), id);
             CommunicationPanel comms = new CommunicationPanel(
                     new CommunicationController(communicationService), RecipientRole.VOLUNTEER,
                     me != null ? me.getName() : who, me != null ? me.getEmail() : "");
-            JTabbedPane tabs = new JTabbedPane();
             tabs.addTab("My Volunteer Account", panel);
             tabs.addTab("Messages", comms);
-            content = tabs;
-            observe(window, panel, comms);
+            observe(window, panel, comms, eventPanel);
         } else {
             BeneficiaryPanel panel = new BeneficiaryPanel(new BeneficiaryController(beneficiaryService), id);
             Beneficiary me = beneficiaryService.listBeneficiaries("").stream()
@@ -203,11 +218,9 @@ public class Main {
             String myContact = me != null ? me.getContact() : "";
             CommunicationPanel comms = new CommunicationPanel(
                     new CommunicationController(communicationService), RecipientRole.BENEFICIARY, myName, myContact);
-            JTabbedPane tabs = new JTabbedPane();
             tabs.addTab("My Beneficiary Account", panel);
             tabs.addTab("Messages", comms);
-            content = tabs;
-            observe(window, panel, comms);
+            observe(window, panel, comms, eventPanel);
         }
 
         JButton logout = new JButton("Log out");
@@ -218,12 +231,12 @@ public class Main {
                 SwingUtilities.invokeLater(Main::showLogin);
             }
         });
-        JPanel top = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         top.add(new JLabel("Logged in as " + who + "   "));
         top.add(logout);
 
         window.add(top, BorderLayout.NORTH);
-        window.add(content, BorderLayout.CENTER);
+        tabs.addTab(ADMIN.equals(role) ? "Event Management" : "Events", eventPanel);
+        window.add(tabs, BorderLayout.CENTER);
         window.setSize(1200, 780);
         window.setLocationRelativeTo(null);
         window.setVisible(true);
