@@ -16,6 +16,7 @@ public interface VolunteerRepository {
     Optional<Volunteer> findById(int volunteerId);
     List<Volunteer> findAll();
 
+    List<event.model.Event> openEvents();
     void saveTask(VolunteerTask task);
     Optional<VolunteerTask> findTaskById(int taskId);
     List<VolunteerTask> findAllTasks();

@@ -98,14 +98,17 @@ public class VolunteerController {
         });
     }
 
+    public List<event.model.Event> openEvents() {
+        return service.openEvents();
+    }
+
     public void handleCreateTask(TaskType type, String title, String date, String start, String end,
                                  String location, String requiredSkills, int maxVolunteers,
-                                 String eventId, String typeSpecificValue, String description) {
+                                 Integer eventId, String typeSpecificValue, String description) {
         run(() -> {
             LocalDate d = parseDate(date);
             LocalDateTime s = LocalDateTime.of(d, parseTime(start, "start time"));
             LocalDateTime e = LocalDateTime.of(d, parseTime(end, "end time"));
-            Integer event = (eventId == null || eventId.isBlank()) ? null : parseInt(eventId, "Event ID");
             String extra = typeSpecificValue == null ? "" : typeSpecificValue.trim();
             if (type == TaskType.FUNDRAISER && !extra.isEmpty()) parseDouble(extra, "Target amount");
             if (maxVolunteers < 1) throw new IllegalArgumentException("A task needs at least 1 volunteer place.");
@@ -115,7 +118,7 @@ public class VolunteerController {
             task.setDescription(description == null ? "" : description.trim());
             task.setRequiredSkills(splitList(requiredSkills));
             task.setMaxVolunteers(maxVolunteers);
-            task.setEventId(event);
+            task.setEventId(eventId);
             task.configureDetail(extra);
             service.saveTask(task, currentUser);
             view.showMessage("Created " + task.getType() + " task #" + task.getTaskId() + ".");

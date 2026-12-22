@@ -41,6 +41,10 @@ public class Database implements Serializable {
     public Map<Integer, VolunteerHourRecord> volunteerHours = new LinkedHashMap<>();
     public Map<Integer, VolunteerCertificate> volunteerCertificates = new LinkedHashMap<>();
 
+    // Event Management
+    public Map<Integer, event.model.Event> events = new LinkedHashMap<>();
+    public Map<Integer, event.model.EventRegistration> registrations = new LinkedHashMap<>();
+
     // Communication Module
     public Map<Integer, Message> messages = new LinkedHashMap<>();
     public List<volunteer.model.DecisionRequest> pendingDecisions = new ArrayList<>();

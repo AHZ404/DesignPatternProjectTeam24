@@ -76,7 +76,7 @@ public class VolunteerPanel extends JPanel implements DatabaseObserver {
     private final JTextField taskLocationField = new JTextField(12);
     private final JTextField taskSkillsField = new JTextField(14);
     private final JSpinner taskMaxSpinner = new JSpinner(new SpinnerNumberModel(3, 1, 500, 1));
-    private final JTextField taskEventField = new JTextField(4);
+    private final JComboBox<Object> eventBox = new JComboBox<>();
     private final JLabel typeSpecificLabel = new JLabel();
     private final JTextField typeSpecificField = new JTextField(12);
     private final JTextField taskDescField = new JTextField(30);
@@ -182,6 +182,7 @@ public class VolunteerPanel extends JPanel implements DatabaseObserver {
     }
 
     private JComponent buildTasksTab() {
+        eventBox.setPreferredSize(new Dimension(160, 25));
         taskTypeBox.addActionListener(e -> updateTypeSpecificLabel());
         updateTypeSpecificLabel();
 
@@ -190,13 +191,13 @@ public class VolunteerPanel extends JPanel implements DatabaseObserver {
                 new JLabel("Date (yyyy-MM-dd)"), taskDateField, new JLabel("From"), taskStartField,
                 new JLabel("To"), taskEndField, new JLabel("Location"), taskLocationField));
         form.add(row(new JLabel("Required skills (comma separated)"), taskSkillsField,
-                new JLabel("Places"), taskMaxSpinner, new JLabel("Event ID (optional)"), taskEventField,
+                new JLabel("Places"), taskMaxSpinner, new JLabel("Event (optional)"), eventBox,
                 typeSpecificLabel, typeSpecificField));
         form.add(row(new JLabel("Description"), taskDescField,
                 button("Create task", e -> controller.handleCreateTask((TaskType) taskTypeBox.getSelectedItem(),
                         taskTitleField.getText(), taskDateField.getText(), taskStartField.getText(), taskEndField.getText(),
                         taskLocationField.getText(), taskSkillsField.getText(), (Integer) taskMaxSpinner.getValue(),
-                        taskEventField.getText(), typeSpecificField.getText(), taskDescField.getText())),
+                        selectedEventId(), typeSpecificField.getText(), taskDescField.getText())),
                 button("Cancel selected task", e -> controller.handleCancelTask(selectedId(taskTable))),
                 button("Find suitable volunteers", e -> controller.handleShowSuitable(selectedId(taskTable)))));
 
@@ -339,9 +340,24 @@ public class VolunteerPanel extends JPanel implements DatabaseObserver {
     @Override
     public void databaseChanged() { refresh(); }
 
+    private Integer selectedEventId() {
+        return eventBox.getSelectedItem() instanceof event.model.Event choice ? choice.id() : null;
+    }
+
+    private void refreshEvents() {
+        Integer previous = selectedEventId();
+        eventBox.removeAllItems();
+        eventBox.addItem("No event"); // A task can be independent of an event.
+        for (event.model.Event event : controller.openEvents()) {
+            eventBox.addItem(event);
+            if (previous != null && previous == event.id()) eventBox.setSelectedItem(event);
+        }
+    }
+
     public void refresh() {
         refreshing = true;
         try {
+            if (me == null) refreshEvents();
             Integer selectedVolunteer = selectedId(volunteerTable);
 
             volunteerModel.setRowCount(0);

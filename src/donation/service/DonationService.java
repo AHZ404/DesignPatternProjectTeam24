@@ -97,6 +97,9 @@ public class DonationService implements DonationAccess {
                 );
             }
 
+            if (db.registrations.values().stream().anyMatch(r ->
+                    r.belongsTo(communication.model.RecipientRole.DONOR, donorId)))
+                throw new IllegalStateException("This account has event tickets. Keep it for attendance history.");
             db.donors.remove(donorId);
 
             return null;
