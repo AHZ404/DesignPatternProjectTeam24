@@ -26,13 +26,9 @@ public class FundraiserTask extends VolunteerTask {
     }
 
     @Override
-    public void execute() {
-        status = TaskStatus.IN_PROGRESS;
+    protected void announceStart() {
         System.out.println("Fundraiser '" + title + "' started: collecting donations toward EGP " + targetAmount);
     }
-
-    @Override
-    public void configureDetail(String value) { setTargetAmount(value.isBlank() ? 0 : Double.parseDouble(value)); }
 
     @Override
     public String getTypeDetails() {
@@ -41,7 +37,11 @@ public class FundraiserTask extends VolunteerTask {
 
     public double getTargetAmount() { return targetAmount; }
     public void setTargetAmount(double targetAmount) {
-        if (!Double.isFinite(targetAmount) || targetAmount < 0) throw new IllegalArgumentException("Target amount cannot be negative.");
+        if (targetAmount < 0) throw new IllegalArgumentException("Target amount cannot be negative.");
         this.targetAmount = targetAmount;
+    }
+    @Override
+    public void configureDetail(String extra) {
+        setTargetAmount(extra.isEmpty() ? 0 : Double.parseDouble(extra));
     }
 }
