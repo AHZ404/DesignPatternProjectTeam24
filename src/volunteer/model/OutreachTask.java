@@ -27,13 +27,9 @@ public class OutreachTask extends VolunteerTask {
     }
 
     @Override
-    public void execute() {
-        status = TaskStatus.IN_PROGRESS;
+    protected void announceStart() {
         System.out.println("Outreach '" + title + "' started in " + targetArea + " for " + communityGroup);
     }
-
-    @Override
-    public void configureDetail(String value) { setTargetArea(value); }
 
     @Override
     public String getTypeDetails() {
@@ -44,4 +40,8 @@ public class OutreachTask extends VolunteerTask {
     public void setTargetArea(String targetArea) { this.targetArea = targetArea; }
     public String getCommunityGroup() { return communityGroup; }
     public void setCommunityGroup(String communityGroup) { this.communityGroup = communityGroup; }
+    @Override
+    public void configureDetail(String extra) {
+        setTargetArea(extra);
+    }
 }
