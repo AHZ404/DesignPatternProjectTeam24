@@ -9,6 +9,7 @@ import communication.model.RecipientRole;
 import communication.service.CommunicationService;
 import communication.view.CommunicationPanel;
 
+import facade.AdminDashboardFacade;
 import database.DatabaseObserver;
 import database.JsonRepository;
 
@@ -155,10 +156,18 @@ public class Main {
         JFrame window = new JFrame("Non-Profit Organization Management System  |  " + who);
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         JComponent content;
+        JPanel top = new JPanel(new FlowLayout(FlowLayout.RIGHT));
 
         if (ADMIN.equals(role)) {
             EventCoordinator coordinator = new EventCoordinator(0, "Administrator", "admin@ngo.org", "");
             DonationProxy adminProxy = DonationProxy.forAdmin(donationService);
+            AdminDashboardFacade dashboard = new AdminDashboardFacade(
+                    adminProxy, beneficiaryService, volunteerService, communicationService);
+            JButton summary = new JButton("Admin summary");
+            summary.addActionListener(e -> JOptionPane.showMessageDialog(
+                    window, dashboard.getSummary(), "Admin summary", JOptionPane.INFORMATION_MESSAGE));
+            top.add(summary);
+
             DonationPanel donationPanel = new DonationPanel(new DonationController(adminProxy));
             BeneficiaryPanel beneficiaryPanel = new BeneficiaryPanel(new BeneficiaryController(beneficiaryService));
             VolunteerPanel volunteerPanel = new VolunteerPanel(new VolunteerController(volunteerService, coordinator));
@@ -218,7 +227,6 @@ public class Main {
                 SwingUtilities.invokeLater(Main::showLogin);
             }
         });
-        JPanel top = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         top.add(new JLabel("Logged in as " + who + "   "));
         top.add(logout);
 
