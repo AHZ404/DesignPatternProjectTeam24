@@ -3,6 +3,12 @@ import beneficiary.model.Beneficiary;
 import beneficiary.service.BeneficiaryService;
 import beneficiary.view.BeneficiaryPanel;
 
+import communication.adapter.VolunteerNotifierAdapter;
+import communication.controller.CommunicationController;
+import communication.model.RecipientRole;
+import communication.service.CommunicationService;
+import communication.view.CommunicationPanel;
+
 import database.DatabaseObserver;
 import database.JsonRepository;
 
@@ -15,7 +21,6 @@ import user.model.EventCoordinator;
 
 import volunteer.controller.VolunteerController;
 import volunteer.model.Volunteer;
-import volunteer.service.ConsoleVolunteerNotifier;
 import volunteer.service.JsonVolunteerRepository;
 import volunteer.service.VolunteerService;
 import volunteer.service.VolunteerTaskFactory;
@@ -36,6 +41,7 @@ public class Main {
     private static BeneficiaryService beneficiaryService;
     private static DonationService donationService;
     private static VolunteerService volunteerService;
+    private static CommunicationService communicationService;
 
     public static void main(String[] args) {
         if (args.length > 0 && "--donation-demo".equals(args[0])) {
@@ -61,8 +67,11 @@ public class Main {
                 JsonRepository jsonDb = JsonRepository.getInstance();
                 beneficiaryService = new BeneficiaryService(jsonDb);
                 donationService = new DonationService(jsonDb);
+                communicationService = new CommunicationService(jsonDb);
                 volunteerService = new VolunteerService(
-                        new JsonVolunteerRepository(jsonDb), new VolunteerTaskFactory(), new ConsoleVolunteerNotifier());
+                        new JsonVolunteerRepository(jsonDb),
+                        new VolunteerTaskFactory(),
+                        new VolunteerNotifierAdapter(communicationService));
             } catch (RuntimeException ex) {
                 JOptionPane.showMessageDialog(null, "Cannot load JSON database: " + ex.getMessage(),
                         "Database Storage Error", JOptionPane.ERROR_MESSAGE);
@@ -151,25 +160,51 @@ public class Main {
             DonationPanel donationPanel = new DonationPanel(new DonationController(donationService));
             BeneficiaryPanel beneficiaryPanel = new BeneficiaryPanel(new BeneficiaryController(beneficiaryService));
             VolunteerPanel volunteerPanel = new VolunteerPanel(new VolunteerController(volunteerService, coordinator));
+            CommunicationPanel communicationPanel = new CommunicationPanel(new CommunicationController(communicationService));
             JTabbedPane tabs = new JTabbedPane();
             tabs.addTab("Donation Management", donationPanel);
             tabs.addTab("Beneficiary Management", beneficiaryPanel);
             tabs.addTab("Volunteer Management", volunteerPanel);
+            tabs.addTab("Communication Module", communicationPanel);
             content = tabs;
-            observe(window, donationPanel, beneficiaryPanel, volunteerPanel);
+            observe(window, donationPanel, beneficiaryPanel, volunteerPanel, communicationPanel);
         } else if (DONOR.equals(role)) {
             DonationPanel panel = new DonationPanel(new DonationController(donationService), id);
-            content = panel;
-            observe(window, panel);
+            Donor me = donationService.listDonors().stream()
+                    .filter(d -> d.getDonorId() == id).findFirst().orElse(null);
+            String myName = me != null ? me.getName() : who;
+            String myContact = me != null ? me.getEmail() : "";
+            CommunicationPanel comms = new CommunicationPanel(
+                    new CommunicationController(communicationService), RecipientRole.DONOR, myName, myContact);
+            JTabbedPane tabs = new JTabbedPane();
+            tabs.addTab("My Donor Account", panel);
+            tabs.addTab("Messages", comms);
+            content = tabs;
+            observe(window, panel, comms);
         } else if (VOLUNTEER.equals(role)) {
             Volunteer me = volunteerService.getVolunteer(id);
             VolunteerPanel panel = new VolunteerPanel(new VolunteerController(volunteerService, me), id);
-            content = panel;
-            observe(window, panel);
+            CommunicationPanel comms = new CommunicationPanel(
+                    new CommunicationController(communicationService), RecipientRole.VOLUNTEER,
+                    me != null ? me.getName() : who, me != null ? me.getEmail() : "");
+            JTabbedPane tabs = new JTabbedPane();
+            tabs.addTab("My Volunteer Account", panel);
+            tabs.addTab("Messages", comms);
+            content = tabs;
+            observe(window, panel, comms);
         } else {
             BeneficiaryPanel panel = new BeneficiaryPanel(new BeneficiaryController(beneficiaryService), id);
-            content = panel;
-            observe(window, panel);
+            Beneficiary me = beneficiaryService.listBeneficiaries("").stream()
+                    .filter(b -> b.getId() == id).findFirst().orElse(null);
+            String myName = me != null ? me.getName() : who;
+            String myContact = me != null ? me.getContact() : "";
+            CommunicationPanel comms = new CommunicationPanel(
+                    new CommunicationController(communicationService), RecipientRole.BENEFICIARY, myName, myContact);
+            JTabbedPane tabs = new JTabbedPane();
+            tabs.addTab("My Beneficiary Account", panel);
+            tabs.addTab("Messages", comms);
+            content = tabs;
+            observe(window, panel, comms);
         }
 
         JButton logout = new JButton("Log out");

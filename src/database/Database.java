@@ -1,6 +1,7 @@
 package database;
 
 import beneficiary.model.*;
+import communication.model.Message;
 import donation.model.*;
 import volunteer.model.Volunteer;
 import volunteer.model.VolunteerAssignment;
@@ -19,6 +20,7 @@ public class Database implements Serializable {
     // Counter for transaction & inventory records
     public int nextId = 1;
     public int nextDonationId = 1;
+    public int nextMessageId = 1;
 
     // Beneficiary Module
     public Map<Integer, Beneficiary> beneficiaries = new LinkedHashMap<>();
@@ -39,6 +41,8 @@ public class Database implements Serializable {
     public Map<Integer, VolunteerHourRecord> volunteerHours = new LinkedHashMap<>();
     public Map<Integer, VolunteerCertificate> volunteerCertificates = new LinkedHashMap<>();
 
+    // Communication Module
+    public Map<Integer, Message> messages = new LinkedHashMap<>();
     public List<volunteer.model.DecisionRequest> pendingDecisions = new ArrayList<>();
     public List<String> decisionLog = new ArrayList<>();
 
