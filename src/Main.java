@@ -15,6 +15,7 @@ import database.JsonRepository;
 import donation.controller.DonationController;
 import donation.model.*;
 import donation.service.DonationService;
+import donation.service.DonationProxy;
 import donation.view.DonationPanel;
 
 import user.model.EventCoordinator;
@@ -157,7 +158,8 @@ public class Main {
 
         if (ADMIN.equals(role)) {
             EventCoordinator coordinator = new EventCoordinator(0, "Administrator", "admin@ngo.org", "");
-            DonationPanel donationPanel = new DonationPanel(new DonationController(donationService));
+            DonationProxy adminProxy = DonationProxy.forAdmin(donationService);
+            DonationPanel donationPanel = new DonationPanel(new DonationController(adminProxy));
             BeneficiaryPanel beneficiaryPanel = new BeneficiaryPanel(new BeneficiaryController(beneficiaryService));
             VolunteerPanel volunteerPanel = new VolunteerPanel(new VolunteerController(volunteerService, coordinator));
             CommunicationPanel communicationPanel = new CommunicationPanel(new CommunicationController(communicationService));
@@ -169,7 +171,8 @@ public class Main {
             content = tabs;
             observe(window, donationPanel, beneficiaryPanel, volunteerPanel, communicationPanel);
         } else if (DONOR.equals(role)) {
-            DonationPanel panel = new DonationPanel(new DonationController(donationService), id);
+            DonationProxy donorProxy = DonationProxy.forDonor(donationService, id);
+            DonationPanel panel = new DonationPanel(new DonationController(donorProxy), id);
             Donor me = donationService.listDonors().stream()
                     .filter(d -> d.getDonorId() == id).findFirst().orElse(null);
             String myName = me != null ? me.getName() : who;
