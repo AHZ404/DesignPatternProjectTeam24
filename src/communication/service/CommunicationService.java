@@ -2,43 +2,28 @@ package communication.service;
 
 import beneficiary.model.Beneficiary;
 import communication.adapter.CommunicationChannel;
-import communication.model.*;
+import communication.factory.CommunicationChannelFactory;
+import communication.model.ChannelType;
+import communication.model.Message;
+import communication.model.MessageStatus;
+import communication.model.RecipientContact;
+import communication.model.RecipientRole;
 import database.JsonRepository;
 import donation.model.Donor;
 import volunteer.model.Volunteer;
 
 import java.util.*;
 
-/**
- * Facade & Service layer for the Communication Module.
- * Coordinates CommunicationChannelFactory, Adapter implementations, and JsonRepository persistence
- * behind a simple unified API for the MVC controller and other modules.
- */
+/** Sends messages through the channel adapters and keeps the message log. */
 public class CommunicationService {
     private final JsonRepository repository;
-    private final CommunicationChannelFactory channelFactory;
+    private final CommunicationChannelFactory channelFactory = new CommunicationChannelFactory();
 
     public CommunicationService(JsonRepository repository) {
-        this(repository, new CommunicationChannelFactory());
-    }
-
-    public CommunicationService(JsonRepository repository, CommunicationChannelFactory channelFactory) {
         this.repository = Objects.requireNonNull(repository);
-        this.channelFactory = Objects.requireNonNull(channelFactory);
     }
 
-    /** Sends a single message through the adapted channel and persists the log entry. */
-    public Message sendMessage(String senderName,
-                               String recipientName,
-                               String recipientContact,
-                               RecipientRole recipientRole,
-                               ChannelType channelType,
-                               String subject,
-                               String body) {
-        return sendMessage(senderName, recipientName, recipientContact, recipientRole,
-                channelType, subject, body, null);
-    }
-
+    /** Sends one message through the adapter of the chosen channel, then saves it in the log. */
     public Message sendMessage(String senderName, String recipientName, String recipientContact,
                                RecipientRole recipientRole, ChannelType channelType,
                                String subject, String body, String inboxKey) {
@@ -46,7 +31,7 @@ public class CommunicationService {
             throw new IllegalArgumentException("Message body cannot be empty.");
         }
         if (recipientContact == null || recipientContact.isBlank()) {
-            throw new IllegalArgumentException("Recipient contact/handle is required.");
+            throw new IllegalArgumentException("This recipient has no contact for the selected channel.");
         }
 
         String safeSender = (senderName == null || senderName.isBlank()) ? "Organization Admin" : senderName.trim();
@@ -111,7 +96,8 @@ public class CommunicationService {
                 RecipientRole.PUBLIC,
                 ChannelType.SOCIAL_MEDIA,
                 title,
-                content
+                content,
+                null
         );
     }
 
@@ -151,30 +137,12 @@ public class CommunicationService {
         });
     }
 
-    public List<Message> listMessagesFiltered(RecipientRole roleFilter, ChannelType channelFilter, String keyword) {
-        String q = keyword == null ? "" : keyword.trim().toLowerCase();
-        return repository.read(db -> {
-            List<Message> result = new ArrayList<>();
-            for (Message m : db.messages.values()) {
-                if (roleFilter != null && m.getRecipientRole() != roleFilter) continue;
-                if (channelFilter != null && m.getChannel() != channelFilter) continue;
-                if (!q.isEmpty()) {
-                    String hay = (m.getSenderName() + " " + m.getRecipientName() + " " + m.getRecipientContact()
-                            + " " + m.getSubject() + " " + m.getBody()).toLowerCase();
-                    if (!hay.contains(q)) continue;
-                }
-                result.add(m);
-            }
-            Collections.reverse(result);
-            return result;
-        });
-    }
-
     public List<Message> listMessagesForUser(RecipientRole role, int userId, String userContact) {
         String key = role.accountKey(userId);
         return repository.read(db -> {
             List<Message> result = new ArrayList<>();
             for (Message message : db.messages.values()) {
+                if (message.getStatus() == MessageStatus.FAILED) continue;
                 // Older records have no account ID. Never infer ownership from a display name.
                 boolean legacyMatch = message.getInboxKey() == null && message.getRecipientRole() == role
                         && userContact != null && !userContact.isBlank()

@@ -1,28 +1,26 @@
 package event.service;
 
-import communication.model.*;
+import communication.model.ChannelType;
+import communication.model.Message;
+import communication.model.MessageStatus;
+import communication.model.RecipientContact;
+import communication.model.RecipientRole;
 import communication.service.CommunicationService;
 import database.JsonRepository;
 import event.model.Event;
 
-import java.beans.PropertyChangeEvent;
-import java.beans.PropertyChangeListener;
 import java.time.format.DateTimeFormatter;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-// Observer for saved event edits. Sending a message does not trigger another event edit.
-final class EventNotifications implements PropertyChangeListener {
+/** Tells ticket holders and assigned volunteers when an event is changed, cancelled or about to start. */
+final class EventNotifications {
     private final JsonRepository repository;
     private final CommunicationService communication;
 
     EventNotifications(JsonRepository repository, CommunicationService communication) {
         this.repository = repository;
         this.communication = communication;
-    }
-
-    @Override public void propertyChange(PropertyChangeEvent change) {
-        send((Event) change.getNewValue(), "Event updated");
     }
 
     // One entry per account, even if the same person has a ticket and several tasks.

@@ -1,6 +1,7 @@
 package event.model;
 
 import communication.model.RecipientRole;
+
 import java.time.LocalDateTime;
 
 public record EventRegistration(int id, int eventId, RecipientRole role, int userId,

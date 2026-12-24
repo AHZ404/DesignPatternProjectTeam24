@@ -1,14 +1,13 @@
 package donation.model;
 
+import donation.strategy.IPaymentStrategy;
+
 import java.io.Serializable;
 import java.util.Date;
 
+/** DESIGN PATTERN: Strategy (Context). processDonation() lets the chosen payment strategy do the work. */
 public class Donation implements Serializable {
     private static final long serialVersionUID = 1L;
-
-    private int resourceId; // Zero for older records without a verified inventory link.
-    public int getResourceId() { return resourceId; }
-    public void setResourceId(int id) { resourceId = id; }
 
     private int donationId;
     private int donorId;
@@ -16,6 +15,7 @@ public class Donation implements Serializable {
     private Date donationDate;
     private String status;
     private IPaymentStrategy paymentStrategy;
+    private int resourceId; // the inventory record created by this donation
 
     private Donation() { } // for Jackson
 
@@ -28,60 +28,18 @@ public class Donation implements Serializable {
         this.paymentStrategy = paymentStrategy;
     }
 
-    public int getDonationId() {
-        return donationId;
-    }
-
-    public void setDonationId(int donationId) {
-        this.donationId = donationId;
-    }
-
-    public int getDonorId() {
-        return donorId;
-    }
-
-    public void setDonorId(int donorId) {
-        this.donorId = donorId;
-    }
-
-    public double getAmount() {
-        return amount;
-    }
-
-    public void setAmount(double amount) {
-        this.amount = amount;
-    }
-
-    public Date getDonationDate() {
-        return donationDate;
-    }
-
-    public void setDonationDate(Date donationDate) {
-        this.donationDate = donationDate;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
-    }
-
-    public IPaymentStrategy getPaymentStrategy() {
-        return paymentStrategy;
-    }
-
-    public void setPaymentStrategy(IPaymentStrategy paymentStrategy) {
-        this.paymentStrategy = paymentStrategy;
-    }
+    public int getDonationId() { return donationId; }
+    public int getDonorId() { return donorId; }
+    public double getAmount() { return amount; }
+    public Date getDonationDate() { return donationDate; }
+    public String getStatus() { return status; }
+    public IPaymentStrategy getPaymentStrategy() { return paymentStrategy; }
+    public void setPaymentStrategy(IPaymentStrategy paymentStrategy) { this.paymentStrategy = paymentStrategy; }
+    public int getResourceId() { return resourceId; }
+    public void setResourceId(int id) { resourceId = id; }
 
     public boolean processDonation() {
-        if (paymentStrategy == null) {
-            System.out.println("No payment strategy selected!");
-            return false;
-        }
-        boolean success = paymentStrategy.ProcessPayment(amount);
+        boolean success = paymentStrategy.processPayment(amount);
         status = success ? "COMPLETED" : "FAILED";
         return success;
     }

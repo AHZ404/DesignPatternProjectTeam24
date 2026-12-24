@@ -9,7 +9,7 @@ else
     java -m jdk.compiler/com.sun.tools.javac.Main -encoding UTF-8 -cp "$(printf '%s:' lib/*.jar)" -d out @out/sources.txt
 fi
 if [ "${1:-}" = test ]; then
-    for suite in ProjectTest DonationProxyTest EventFlowTest; do
+    for suite in ProjectTest DonationProxyTest EventFlowTest Phase2Test; do
         java -Djava.awt.headless=true -cp "out:lib/*" "$suite"
     done
     exit 0

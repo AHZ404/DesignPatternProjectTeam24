@@ -1,25 +1,29 @@
 import beneficiary.service.BeneficiaryService;
-import communication.adapter.VolunteerNotifierAdapter;
 import communication.controller.CommunicationController;
 import communication.model.*;
 import communication.service.CommunicationService;
-import communication.view.CommunicationPanel;
+import communication.view.InboxPage;
+import communication.view.MessagesPage;
 import database.JsonRepository;
-import donation.service.*;
+import donation.proxy.DonationProxy;
+import donation.service.DonationService;
 import event.controller.EventController;
 import event.model.Event;
 import event.service.EventService;
-import event.view.EventPanel;
+import event.view.EventsPage;
+import event.view.TicketsPage;
 import facade.AdminDashboardFacade;
 import user.model.EventCoordinator;
-import volunteer.model.*;
+import volunteer.factory.VolunteerTaskFactory;
 import volunteer.service.*;
+import volunteer.template.*;
 
 import javax.swing.SwingUtilities;
 import java.nio.file.*;
 import java.time.*;
 import java.util.List;
 
+/** The whole life of an event: sign-up, reminder, check-in, linked volunteer tasks, completion and cancellation. */
 public class EventFlowTest {
     private static void check(boolean condition, String label) {
         if (!condition) throw new AssertionError(label);
@@ -57,17 +61,17 @@ public class EventFlowTest {
         var messages = new CommunicationService(db);
         var admin = new EventService(db, messages, RecipientRole.ORGANIZATION, 0);
         var controller = new EventController(admin);
-        db.registerObserver(new EventPanel(controller));
-        var volunteers = new VolunteerService(new JsonVolunteerRepository(db),
-                new VolunteerTaskFactory(), new VolunteerNotifierAdapter(messages));
+        db.registerObserver(new EventsPage(controller, true));
+        var volunteers = new VolunteerService(new VolunteerRepository(db),
+                new VolunteerTaskFactory(), messages);
         var donations = new DonationService(db);
         var beneficiaries = new BeneficiaryService(db);
         var summary = new AdminDashboardFacade(DonationProxy.forAdmin(donations), beneficiaries,
-                volunteers, messages, admin);
+                volunteers, admin, messages);
         if (reload) {
             var first = admin.events().get(0);
             check(first.status() == Event.Status.COMPLETED, "Completed event persisted");
-            check(admin.tickets(first.id()).get(0).attended(), "Check-in persisted");
+            check(admin.tickets().get(0).attended(), "Check-in persisted");
             check(admin.events().get(1).status() == Event.Status.CANCELLED, "Cancellation persisted");
             check(messages.listMessages().stream().anyMatch(m -> "Event updated".equals(m.getSubject())
                     && m.getInboxKey() != null), "Notification ownership persisted");
@@ -84,23 +88,24 @@ public class EventFlowTest {
         var person = volunteers.registerVolunteer("Mona", "mona@example.org", "123", List.of());
         int volunteer = person.getUserId();
         var user = new EventService(db, messages, RecipientRole.DONOR, donor);
-        db.registerObserver(new EventPanel(new EventController(user)));
+        db.registerObserver(new EventsPage(new EventController(user), false));
+        db.registerObserver(new TicketsPage(new EventController(user), false));
         var communication = new CommunicationController(messages);
-        db.registerObserver(new CommunicationPanel(communication));
-        db.registerObserver(new CommunicationPanel(communication, RecipientRole.DONOR, "Sam", "sam@example.org", donor));
+        db.registerObserver(new MessagesPage(communication));
+        db.registerObserver(new InboxPage(communication, RecipientRole.DONOR, donor));
 
         LocalDateTime now = LocalDateTime.now().withSecond(0).withNano(0);
         var event = admin.save(new Event(0, "Fundraiser", "Outreach", "Hall A", "",
                 now.minusHours(1), now.plusHours(5), 2, Event.Status.SCHEDULED));
         int id = event.id();
-        check(summary.getSummary().endsWith("sign-up: 1"), "Facade counts available events");
+        check(summary.eventsOpenForSignUp() == 1, "Facade counts available events");
         blocked(() -> user.cancel(id), "Only admin can cancel");
         var ticket = user.registerSelf(id);
         blocked(() -> user.registerSelf(id), "Duplicate registration rejected");
         var second = admin.register(id, RecipientRole.BENEFICIARY, beneficiary);
         blocked(() -> user.withdraw(second.id()), "Cannot withdraw another ticket");
         blocked(() -> admin.register(id, RecipientRole.VOLUNTEER, volunteer), "Capacity enforced");
-        check(user.tickets(id).size() == 1, "Own ticket only");
+        check(user.tickets().size() == 1, "Own ticket only");
         check(admin.remind(id).equals("Sent: 2   Failed: 0"), "Email and SMS reminders");
         check(messages.listMessagesForUser(RecipientRole.DONOR, other, "other@example.org").isEmpty(),
                 "Same name does not expose another inbox");
@@ -151,7 +156,7 @@ public class EventFlowTest {
                 now.plusDays(1), now.plusDays(2), 3, Event.Status.SCHEDULED));
         user.registerSelf(next.id());
         check(admin.cancel(next.id()).contains("Sent: 1"), "Cancellation reaches attendee");
-        check(summary.getSummary().endsWith("sign-up: 0"), "Facade excludes closed events");
+        check(summary.eventsOpenForSignUp() == 0, "Facade excludes closed events");
         check(messages.postOutreach("Admin", "@ngo", "News", "Welcome").getStatus() == MessageStatus.SENT,
                 "Simulated social outreach");
     }

@@ -1,0 +1,1670 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="team24" name="Class diagram">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3162" pageHeight="3661" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="c45" value="Donation module" style="html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;rounded=0;fillColor=#FAFBFB;strokeColor=#5F6F6B;strokeWidth=2;fontSize=22;fontStyle=1;fontColor=#1F2F2B;" vertex="1" parent="1">
+          <mxGeometry x="40" y="130" width="1552" height="1168" as="geometry"/>
+        </mxCell>
+        <mxCell id="c46" value="Communication module" style="html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;rounded=0;fillColor=#FAFBFB;strokeColor=#5F6F6B;strokeWidth=2;fontSize=22;fontStyle=1;fontColor=#1F2F2B;" vertex="1" parent="1">
+          <mxGeometry x="1642" y="130" width="816" height="1168" as="geometry"/>
+        </mxCell>
+        <mxCell id="c47" value="Event module" style="html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;rounded=0;fillColor=#FAFBFB;strokeColor=#5F6F6B;strokeWidth=2;fontSize=22;fontStyle=1;fontColor=#1F2F2B;" vertex="1" parent="1">
+          <mxGeometry x="2518" y="130" width="604" height="1168" as="geometry"/>
+        </mxCell>
+        <mxCell id="c48" value="Dashboard, database and screens" style="html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;rounded=0;fillColor=#FAFBFB;strokeColor=#5F6F6B;strokeWidth=2;fontSize=22;fontStyle=1;fontColor=#1F2F2B;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1376" width="3082" height="342" as="geometry"/>
+        </mxCell>
+        <mxCell id="c98" value="Volunteer module" style="html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;rounded=0;fillColor=#FAFBFB;strokeColor=#5F6F6B;strokeWidth=2;fontSize=22;fontStyle=1;fontColor=#1F2F2B;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1868" width="2176" height="1753" as="geometry"/>
+        </mxCell>
+        <mxCell id="c108" value="Beneficiary module" style="html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;rounded=0;fillColor=#FAFBFB;strokeColor=#5F6F6B;strokeWidth=2;fontSize=22;fontStyle=1;fontColor=#1F2F2B;" vertex="1" parent="1">
+          <mxGeometry x="2266" y="1868" width="856" height="1035" as="geometry"/>
+        </mxCell>
+        <mxCell id="c21" value="Strategy (blue) and Decorator (teal)" style="html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;rounded=1;arcSize=2;fillColor=none;strokeColor=#6C8EBF;dashed=1;strokeWidth=2;fontSize=15;fontStyle=1;fontColor=#6C8EBF;" vertex="1" parent="1">
+          <mxGeometry x="60" y="174" width="1526" height="548" as="geometry"/>
+        </mxCell>
+        <mxCell id="c27" value="Proxy" style="html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;rounded=1;arcSize=2;fillColor=none;strokeColor=#B85450;dashed=1;strokeWidth=2;fontSize=15;fontStyle=1;fontColor=#B85450;" vertex="1" parent="1">
+          <mxGeometry x="450.0" y="744" width="930.0" height="534" as="geometry"/>
+        </mxCell>
+        <mxCell id="c34" value="Adapter" style="html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;rounded=1;arcSize=2;fillColor=none;strokeColor=#D79B00;dashed=1;strokeWidth=2;fontSize=15;fontStyle=1;fontColor=#D79B00;" vertex="1" parent="1">
+          <mxGeometry x="1662" y="174" width="770" height="480" as="geometry"/>
+        </mxCell>
+        <mxCell id="c36" value="Factory" style="html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;rounded=1;arcSize=2;fillColor=none;strokeColor=#D6B656;dashed=1;strokeWidth=2;fontSize=15;fontStyle=1;fontColor=#D6B656;" vertex="1" parent="1">
+          <mxGeometry x="1922" y="686" width="250" height="156" as="geometry"/>
+        </mxCell>
+        <mxCell id="c74" value="Command" style="html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;rounded=1;arcSize=2;fillColor=none;strokeColor=#82B366;dashed=1;strokeWidth=2;fontSize=15;fontStyle=1;fontColor=#82B366;" vertex="1" parent="1">
+          <mxGeometry x="56" y="2349" width="1280" height="713" as="geometry"/>
+        </mxCell>
+        <mxCell id="c79" value="Factory" style="html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;rounded=1;arcSize=2;fillColor=none;strokeColor=#D6B656;dashed=1;strokeWidth=2;fontSize=15;fontStyle=1;fontColor=#D6B656;" vertex="1" parent="1">
+          <mxGeometry x="1412" y="2353" width="254" height="117" as="geometry"/>
+        </mxCell>
+        <mxCell id="c80" value="Template Method (red) and Factory (yellow)" style="html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;rounded=1;arcSize=2;fillColor=none;strokeColor=#AE4132;dashed=1;strokeWidth=2;fontSize=15;fontStyle=1;fontColor=#AE4132;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="2323" width="782" height="560" as="geometry"/>
+        </mxCell>
+        <mxCell id="c87" value="State" style="html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingLeft=12;spacingTop=4;rounded=1;arcSize=2;fillColor=none;strokeColor=#9673A6;dashed=1;strokeWidth=2;fontSize=15;fontStyle=1;fontColor=#9673A6;" vertex="1" parent="1">
+          <mxGeometry x="56" y="3102" width="1280" height="489" as="geometry"/>
+        </mxCell>
+        <mxCell id="c11" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=0;endSize=12;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_CashPayment" target="k_IPaymentStrategy">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="193" y="420"/>
+              <mxPoint x="969" y="420"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c12" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=0;endSize=12;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_CheckPayment" target="k_IPaymentStrategy">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="445" y="420"/>
+              <mxPoint x="969" y="420"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c13" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=0;endSize=12;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_CreditCardPayment" target="k_IPaymentStrategy">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="697" y="420"/>
+              <mxPoint x="969" y="420"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c14" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=0;endSize=12;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_DebitCardPayment" target="k_IPaymentStrategy">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="949" y="420"/>
+              <mxPoint x="969" y="420"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c15" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=0;endSize=12;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_InKindPayment" target="k_IPaymentStrategy">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1201" y="420"/>
+              <mxPoint x="969" y="420"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c16" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=0;endSize=12;dashed=1;exitX=0.4;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_PaymentDecorator" target="k_IPaymentStrategy">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1430.4" y="420"/>
+              <mxPoint x="969" y="420"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c17" value="wraps" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;startArrow=diamondThin;startFill=0;startSize=14;endArrow=open;endSize=9;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_PaymentDecorator" target="k_IPaymentStrategy">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1509.5" y="253"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c18" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=0;endSize=12;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_FeeCoveredPayment" target="k_PaymentDecorator">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c19" value="gives *" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.332386;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_Donor" target="k_Donation">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c20" value="pays with" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;startArrow=diamondThin;startFill=0;startSize=14;endArrow=open;endSize=9;exitX=1;exitY=0.244318;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_Donation" target="k_IPaymentStrategy">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c22" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=0;endSize=12;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_DonationProxy" target="k_DonationAccess">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="677" y="1005"/>
+              <mxPoint x="583" y="1005"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c23" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=0;endSize=12;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_DonationService" target="k_DonationAccess">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1211" y="1005"/>
+              <mxPoint x="583" y="1005"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c24" value="checks, then calls" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=1;exitY=0.364253;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_DonationProxy" target="k_DonationService">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c25" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.342932;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_DonationController" target="k_DonationAccess">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c26" value="manages *" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_DonationAccess" target="k_Donation">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c28" value="calls" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_EmailChannelAdapter" target="k_SmtpEmailClient">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c29" value="calls" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_SmsChannelAdapter" target="k_SmsGatewayApi">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c30" value="calls" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_SocialMediaChannelAdapter" target="k_SocialMediaApi">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c31" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=0;endSize=12;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_EmailChannelAdapter" target="k_CommunicationChannel">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1795" y="526"/>
+              <mxPoint x="2047" y="526"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c32" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=0;endSize=12;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_SmsChannelAdapter" target="k_CommunicationChannel">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c33" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=0;endSize=12;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_SocialMediaChannelAdapter" target="k_CommunicationChannel">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2299" y="526"/>
+              <mxPoint x="2047" y="526"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c35" value="creates" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_CommunicationChannelFactory" target="k_CommunicationChannel">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c37" value="finds" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0.8;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.939394;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_CommunicationService" target="k_RecipientContact">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2114.8" y="982"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c38" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_CommunicationService" target="k_CommunicationChannelFactory">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c39" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.627841;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_CommunicationController" target="k_CommunicationService">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c40" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;startArrow=diamondThin;startFill=0;startSize=14;endArrow=open;endSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.614583;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_CommunicationService" target="k_Message">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c41" value="*" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;startArrow=diamondThin;startFill=1;startSize=14;endArrow=open;endSize=9;exitX=1;exitY=0.421875;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_Event" target="k_EventRegistration">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c42" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.686833;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_EventController" target="k_EventService">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c43" value="*" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;startArrow=diamondThin;startFill=0;startSize=14;endArrow=open;endSize=9;exitX=0.35;exitY=0;exitDx=0;exitDy=0;entryX=0.35;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_EventService" target="k_Event">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c44" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;startArrow=diamondThin;startFill=1;startSize=14;endArrow=open;endSize=9;exitX=0.8;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_EventService" target="k_EventNotifications">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2738.8" y="818"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c49" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.17233;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_DashboardPage" target="k_AdminDashboardFacade">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c50" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;startArrow=diamondThin;startFill=1;startSize=14;endArrow=open;endSize=9;exitX=0;exitY=0.219925;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_JsonRepository" target="k_Database">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c51" value="notifies *" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;startArrow=diamondThin;startFill=0;startSize=14;endArrow=open;endSize=9;exitX=1;exitY=0.133459;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_JsonRepository" target="k_DatabaseObserver">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c52" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=0;endSize=12;dashed=1;exitX=0;exitY=0.270992;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_Page" target="k_DatabaseObserver">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c53" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=0;endSize=12;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.385496;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_ListPage" target="k_Page">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c54" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=0;endSize=12;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.85;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_ProfilePage" target="k_Page">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2073.5" y="1600.5"/>
+              <mxPoint x="2073.5" y="1539.35"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c55" value="opens" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;dashed=1;exitX=0;exitY=0.263021;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_App" target="k_MainWindow">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c56" value="shows *" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;startArrow=diamondThin;startFill=0;startSize=14;endArrow=open;endSize=9;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_MainWindow" target="k_Page">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2629.5" y="1414"/>
+              <mxPoint x="1930.5" y="1414"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c58" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=0;endSize=12;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_EventCoordinator" target="k_User">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c59" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=1;exitY=0.390029;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_VolunteerController" target="k_VolunteerService">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c60" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=1;exitY=0.330827;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_VolunteerService" target="k_VolunteerRepository">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c61" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=0;endSize=12;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_ApproveHoursCommand" target="k_Command">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="445" y="2701"/>
+              <mxPoint x="823" y="2701"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c62" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=0;endSize=12;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_RejectHoursCommand" target="k_Command">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="697" y="2701"/>
+              <mxPoint x="823" y="2701"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c63" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=0;endSize=12;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_NoCommand" target="k_Command">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1201" y="2701"/>
+              <mxPoint x="823" y="2701"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c64" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=0;endSize=12;dashed=1;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_MacroCommand" target="k_Command">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="903.8" y="2701"/>
+              <mxPoint x="823" y="2701"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c65" value="runs *" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;startArrow=diamondThin;startFill=0;startSize=14;endArrow=open;endSize=9;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_MacroCommand" target="k_Command">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1016.8" y="2783"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c66" value="slots, undo and redo" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;startArrow=diamondThin;startFill=0;startSize=14;endArrow=open;endSize=9;exitX=0.9;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_CommandInvoker" target="k_Command">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="283.4" y="2665"/>
+              <mxPoint x="319" y="2665"/>
+              <mxPoint x="319" y="2765.6"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c67" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0.35;exitY=1;exitDx=0;exitDy=0;entryX=0.35;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_CommandInvoker" target="k_CommandQueue">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c68" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0.35;exitY=1;exitDx=0;exitDy=0;entryX=0.35;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_CommandQueue" target="k_CommandLog">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c69" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0;exitY=0.6;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_CommandInvoker" target="k_CommandLog">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="66" y="2544.6"/>
+              <mxPoint x="66" y="2972.5"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c70" value="*" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;startArrow=diamondThin;startFill=0;startSize=14;endArrow=open;endSize=9;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_CommandQueue" target="k_DecisionRequest">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="475" y="2831.8"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c71" value="uses" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;startArrow=diamondThin;startFill=1;startSize=14;endArrow=open;endSize=9;exitX=0.466942;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_VolunteerController" target="k_CommandInvoker">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c72" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_ApproveHoursCommand" target="k_VolunteerService">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="445" y="2327"/>
+              <mxPoint x="1303.5" y="2327"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c73" value="receiver" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_RejectHoursCommand" target="k_VolunteerService">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="697" y="2327"/>
+              <mxPoint x="1303.5" y="2327"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c75" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=0;endSize=12;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_FundraiserTask" target="k_VolunteerTask">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1539" y="2700"/>
+              <mxPoint x="1865" y="2700"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c76" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=0;endSize=12;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_WorkshopTask" target="k_VolunteerTask">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1791" y="2700"/>
+              <mxPoint x="1865" y="2700"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c77" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=0;endSize=12;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_OutreachTask" target="k_VolunteerTask">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2043" y="2700"/>
+              <mxPoint x="1865" y="2700"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c78" value="creates" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.126335;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_VolunteerTaskFactory" target="k_VolunteerTask">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c81" value="current state" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;startArrow=diamondThin;startFill=0;startSize=14;endArrow=open;endSize=9;exitX=0;exitY=0.320717;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_VolunteerAssignment" target="k_AssignmentState">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c82" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=0;endSize=12;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_PendingState" target="k_AssignmentState">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="193" y="3423"/>
+              <mxPoint x="697" y="3423"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c83" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=0;endSize=12;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_AcceptedState" target="k_AssignmentState">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="445" y="3423"/>
+              <mxPoint x="697" y="3423"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c84" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=0;endSize=12;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_DeclinedState" target="k_AssignmentState">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c85" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=0;endSize=12;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_CompletedState" target="k_AssignmentState">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="949" y="3423"/>
+              <mxPoint x="697" y="3423"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c86" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=0;endSize=12;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_CancelledState" target="k_AssignmentState">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1201" y="3423"/>
+              <mxPoint x="697" y="3423"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c88" value="*" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;startArrow=diamondThin;startFill=1;startSize=14;endArrow=open;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_Volunteer" target="k_Skill">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1791" y="3333"/>
+              <mxPoint x="1539" y="3333"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c89" value="*" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;startArrow=diamondThin;startFill=1;startSize=14;endArrow=open;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_Volunteer" target="k_AvailabilitySlot">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c90" value="*" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_Volunteer" target="k_VolunteerCertificate">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1791" y="3333"/>
+              <mxPoint x="2043" y="3333"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c91" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.397959;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_Volunteer" target="k_VolunteerHourRecord">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c92" value="of" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=1;exitY=0.396215;exitDx=0;exitDy=0;entryX=0;entryY=0.85;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_VolunteerAssignment" target="k_Volunteer">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c93" value="signed-in user" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_VolunteerController" target="k_User">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="201" y="1910"/>
+              <mxPoint x="2043" y="1910"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c94" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0.537594;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_VolunteerService" target="k_VolunteerTaskFactory">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1380" y="2420.5"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c95" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;startArrow=diamondThin;startFill=0;startSize=14;endArrow=open;endSize=9;exitX=0.537594;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_VolunteerService" target="k_VolunteerAssignment">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1380" y="3213.3"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c96" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;startArrow=diamondThin;startFill=0;startSize=14;endArrow=open;endSize=9;exitX=0.537594;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.64359;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_VolunteerService" target="k_Volunteer">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1380" y="3213.3"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c97" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=block;endFill=0;endSize=12;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_Volunteer" target="k_User">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1791" y="3118"/>
+              <mxPoint x="2194" y="3118"/>
+              <mxPoint x="2194" y="1982"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c99" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.364253;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_BeneficiaryController" target="k_BeneficiaryService">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c100" value="*" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;startArrow=diamondThin;startFill=0;startSize=14;endArrow=open;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_BeneficiaryService" target="k_Beneficiary">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c101" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_Beneficiary" target="k_ImpactRecord">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c102" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.443182;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_Beneficiary" target="k_ServiceRecord">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c103" value="*" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_Beneficiary" target="k_NeedAssessment">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2694" y="2396"/>
+              <mxPoint x="2409" y="2396"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c104" value="*" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_Beneficiary" target="k_AssistanceRequest">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c105" value="*" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_Beneficiary" target="k_ResourceDistribution">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2694" y="2396"/>
+              <mxPoint x="2979" y="2396"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c106" value="asks for" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_AssistanceRequest" target="k_Resource">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="c107" value="gives" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#333333;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_ResourceDistribution" target="k_Resource">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2979" y="2808"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c109" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#56517E;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0.4;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_AdminDashboardFacade" target="k_DonationService">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="509.9" y="1340"/>
+              <mxPoint x="1149.5" y="1340"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c110" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#0E8088;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_DonationService" target="k_JsonRepository">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1211" y="1360"/>
+              <mxPoint x="1246.5" y="1360"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c111" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#56517E;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0.4;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_AdminDashboardFacade" target="k_CommunicationService">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="509.9" y="1340"/>
+              <mxPoint x="1990.5" y="1340"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c112" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#0E8088;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_CommunicationService" target="k_JsonRepository">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2047" y="1360"/>
+              <mxPoint x="1246.5" y="1360"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c113" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#56517E;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0.4;exitY=0;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_AdminDashboardFacade" target="k_EventService">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="509.9" y="1340"/>
+              <mxPoint x="2614.5" y="1340"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c114" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#0E8088;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_EventService" target="k_JsonRepository">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2671" y="1360"/>
+              <mxPoint x="1246.5" y="1360"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c115" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#56517E;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0.4;exitY=1;exitDx=0;exitDy=0;entryX=0.35;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_AdminDashboardFacade" target="k_VolunteerService">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="509.9" y="1776"/>
+              <mxPoint x="1330.1" y="1776"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c116" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#56517E;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0.4;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_AdminDashboardFacade" target="k_BeneficiaryService">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="509.9" y="1776"/>
+              <mxPoint x="2648.8" y="1776"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c117" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#0E8088;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0.7;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_BeneficiaryService" target="k_JsonRepository">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2739.2" y="1752"/>
+              <mxPoint x="1246.5" y="1752"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c118" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#0E8088;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_VolunteerRepository" target="k_JsonRepository">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1731" y="1752"/>
+              <mxPoint x="1246.5" y="1752"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c119" value="sends messages" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#B26A00;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0.8;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_EventService" target="k_CommunicationService">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2738.8" y="1320"/>
+              <mxPoint x="2114.8" y="1320"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c120" value="" style="edgeStyle=none;rounded=0;html=1;jumpStyle=arc;jumpSize=8;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#B26A00;strokeWidth=1.3;endArrow=open;endSize=9;exitX=0.85;exitY=0;exitDx=0;exitDy=0;entryX=0.8;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="k_VolunteerService" target="k_CommunicationService">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1463.1" y="1800"/>
+              <mxPoint x="667.5" y="1800"/>
+              <mxPoint x="667.5" y="1320"/>
+              <mxPoint x="2114.8" y="1320"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="k_Donor" value="&lt;b&gt;Donor&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=26;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="210" width="226" height="117" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Donor_a" value="- donorId: int&lt;br&gt;- name: String&lt;br&gt;- email: String&lt;br&gt;- phone: String&lt;br&gt;- taxId: String" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_Donor">
+          <mxGeometry y="26" width="226" height="83" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Donor_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_Donor">
+          <mxGeometry y="107" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Donor_m" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_Donor">
+          <mxGeometry y="109" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Donation" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Strategy: Context»&lt;/span&gt;&lt;br&gt;&lt;b&gt;Donation&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#DAE8FC;strokeColor=#6C8EBF;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="470.0" y="210" width="226" height="176" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Donation_a" value="- donationId: int&lt;br&gt;- donorId: int&lt;br&gt;- amount: double&lt;br&gt;- donationDate: Date&lt;br&gt;- status: String&lt;br&gt;- paymentStrategy: IPaymentStrategy&lt;br&gt;- resourceId: int" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_Donation">
+          <mxGeometry y="40" width="226" height="113" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Donation_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#6C8EBF;html=1;" vertex="1" parent="k_Donation">
+          <mxGeometry y="151" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Donation_m" value="+ processDonation(): boolean" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_Donation">
+          <mxGeometry y="153" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_IPaymentStrategy" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«interface» «Strategy»&lt;/span&gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;IPaymentStrategy&lt;/i&gt;&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#DAE8FC;strokeColor=#6C8EBF;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="856" y="210" width="226" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_IPaymentStrategy_a" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_IPaymentStrategy">
+          <mxGeometry y="40" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_IPaymentStrategy_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#6C8EBF;html=1;" vertex="1" parent="k_IPaymentStrategy">
+          <mxGeometry y="46" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_IPaymentStrategy_m" value="&lt;i&gt;+ processPayment(double): boolean&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ getMethodName(): String&lt;/i&gt;" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_IPaymentStrategy">
+          <mxGeometry y="48" width="226" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CashPayment" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Concrete Strategy»&lt;/span&gt;&lt;br&gt;&lt;b&gt;CashPayment&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#DAE8FC;strokeColor=#6C8EBF;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="448" width="226" height="71" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CashPayment_a" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_CashPayment">
+          <mxGeometry y="40" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CashPayment_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#6C8EBF;html=1;" vertex="1" parent="k_CashPayment">
+          <mxGeometry y="46" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CashPayment_m" value="+ processPayment(double): boolean" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_CashPayment">
+          <mxGeometry y="48" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CheckPayment" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Concrete Strategy»&lt;/span&gt;&lt;br&gt;&lt;b&gt;CheckPayment&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#DAE8FC;strokeColor=#6C8EBF;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="332" y="448" width="226" height="101" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CheckPayment_a" value="- checkNumber: String&lt;br&gt;- bankName: String" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_CheckPayment">
+          <mxGeometry y="40" width="226" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CheckPayment_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#6C8EBF;html=1;" vertex="1" parent="k_CheckPayment">
+          <mxGeometry y="76" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CheckPayment_m" value="+ processPayment(double): boolean" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_CheckPayment">
+          <mxGeometry y="78" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CreditCardPayment" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Concrete Strategy»&lt;/span&gt;&lt;br&gt;&lt;b&gt;CreditCardPayment&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#DAE8FC;strokeColor=#6C8EBF;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="584" y="448" width="226" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CreditCardPayment_a" value="- transactionId: String" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_CreditCardPayment">
+          <mxGeometry y="40" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CreditCardPayment_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#6C8EBF;html=1;" vertex="1" parent="k_CreditCardPayment">
+          <mxGeometry y="61" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CreditCardPayment_m" value="+ processPayment(double): boolean" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_CreditCardPayment">
+          <mxGeometry y="63" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DebitCardPayment" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Concrete Strategy»&lt;/span&gt;&lt;br&gt;&lt;b&gt;DebitCardPayment&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#DAE8FC;strokeColor=#6C8EBF;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="836" y="448" width="226" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DebitCardPayment_a" value="- transactionId: String" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_DebitCardPayment">
+          <mxGeometry y="40" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DebitCardPayment_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#6C8EBF;html=1;" vertex="1" parent="k_DebitCardPayment">
+          <mxGeometry y="61" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DebitCardPayment_m" value="+ processPayment(double): boolean" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_DebitCardPayment">
+          <mxGeometry y="63" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_InKindPayment" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Concrete Strategy»&lt;/span&gt;&lt;br&gt;&lt;b&gt;InKindPayment&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#DAE8FC;strokeColor=#6C8EBF;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1088" y="448" width="226" height="116" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_InKindPayment_a" value="- itemName: String&lt;br&gt;- itemCategory: String&lt;br&gt;- unitQuantity: int" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_InKindPayment">
+          <mxGeometry y="40" width="226" height="53" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_InKindPayment_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#6C8EBF;html=1;" vertex="1" parent="k_InKindPayment">
+          <mxGeometry y="91" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_InKindPayment_m" value="+ processPayment(double): boolean" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_InKindPayment">
+          <mxGeometry y="93" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_PaymentDecorator" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«abstract» «Decorator»&lt;/span&gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;PaymentDecorator&lt;/i&gt;&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#D5E8F0;strokeColor=#4A90A4;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="448" width="226" height="101" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_PaymentDecorator_a" value="# wrapped: IPaymentStrategy" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_PaymentDecorator">
+          <mxGeometry y="40" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_PaymentDecorator_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#4A90A4;html=1;" vertex="1" parent="k_PaymentDecorator">
+          <mxGeometry y="61" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_PaymentDecorator_m" value="+ processPayment(double): boolean&lt;br&gt;+ getMethodName(): String" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_PaymentDecorator">
+          <mxGeometry y="63" width="226" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_FeeCoveredPayment" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Concrete Decorator»&lt;/span&gt;&lt;br&gt;&lt;b&gt;FeeCoveredPayment&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#D5E8F0;strokeColor=#4A90A4;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1340" y="614" width="226" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_FeeCoveredPayment_a" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_FeeCoveredPayment">
+          <mxGeometry y="40" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_FeeCoveredPayment_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#4A90A4;html=1;" vertex="1" parent="k_FeeCoveredPayment">
+          <mxGeometry y="46" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_FeeCoveredPayment_m" value="+ processPayment(double): boolean&lt;br&gt;+ getMethodName(): String" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_FeeCoveredPayment">
+          <mxGeometry y="48" width="226" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DonationAccess" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«interface» «Proxy: Subject»&lt;/span&gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;DonationAccess&lt;/i&gt;&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#F8CECC;strokeColor=#B85450;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="470.0" y="780" width="226" height="191" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DonationAccess_a" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_DonationAccess">
+          <mxGeometry y="40" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DonationAccess_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#B85450;html=1;" vertex="1" parent="k_DonationAccess">
+          <mxGeometry y="46" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DonationAccess_m" value="&lt;i&gt;+ addDonor(String, String, String, …&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ listDonors(): List&amp;lt;Donor&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ updateDonor(int, String, String, …&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ deleteDonor(int)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ recordDonation(int, double, IPaym…&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ listDonations(): List&amp;lt;Donation&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ deleteDonation(int)&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ generateReceipt(int): String&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ generateTaxSummary(int, int): Str…&lt;/i&gt;" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_DonationAccess">
+          <mxGeometry y="48" width="226" height="143" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DonationController" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Controller»&lt;/span&gt;&lt;br&gt;&lt;b&gt;DonationController&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="780" width="226" height="131" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DonationController_a" value="- donations: DonationAccess" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_DonationController">
+          <mxGeometry y="40" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DonationController_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_DonationController">
+          <mxGeometry y="61" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DonationController_m" value="+ submitDonation(int, double, Strin…&lt;br&gt;+ listDonations(): List&amp;lt;Donation&amp;gt;&lt;br&gt;+ deleteDonation(int)&lt;br&gt;+ donationSummary(from, to): String" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_DonationController">
+          <mxGeometry y="63" width="226" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DonationProxy" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Protection Proxy»&lt;/span&gt;&lt;br&gt;&lt;b&gt;DonationProxy&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#F8CECC;strokeColor=#B85450;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="554" y="1033" width="246" height="221" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DonationProxy_a" value="- realService: DonationService&lt;br&gt;- admin: boolean&lt;br&gt;- currentDonorId: int" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_DonationProxy">
+          <mxGeometry y="40" width="246" height="53" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DonationProxy_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#B85450;html=1;" vertex="1" parent="k_DonationProxy">
+          <mxGeometry y="91" width="246" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DonationProxy_m" value="&lt;u&gt;+ forAdmin(DonationService): Donati…&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ forDonor(DonationService, int): D…&lt;/u&gt;&lt;br&gt;+ listDonations(): List&amp;lt;Donation&amp;gt;&lt;br&gt;+ recordDonation(int, double, IPaym…&lt;br&gt;+ deleteDonation(int)&lt;br&gt;+ generateReceipt(int): String&lt;br&gt;- requireAdmin()&lt;br&gt;- requireOwner(int)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_DonationProxy">
+          <mxGeometry y="93" width="246" height="128" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DonationService" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Proxy: Real Subject»&lt;/span&gt;&lt;br&gt;&lt;b&gt;DonationService&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#F8CECC;strokeColor=#B85450;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1088" y="1033" width="246" height="161" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DonationService_a" value="- repository: JsonRepository" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_DonationService">
+          <mxGeometry y="40" width="246" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DonationService_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#B85450;html=1;" vertex="1" parent="k_DonationService">
+          <mxGeometry y="61" width="246" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DonationService_m" value="+ listDonations(): List&amp;lt;Donation&amp;gt;&lt;br&gt;+ recordDonation(int, double, IPaym…&lt;br&gt;+ deleteDonation(int)&lt;br&gt;+ generateReceipt(int): String&lt;br&gt;+ generateTaxSummary(int, int): Str…&lt;br&gt;+ addDonor(String, String, String, …" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_DonationService">
+          <mxGeometry y="63" width="246" height="98" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_SmtpEmailClient" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Adaptee»&lt;/span&gt;&lt;br&gt;&lt;b&gt;SmtpEmailClient&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#FFE6CC;strokeColor=#D79B00;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1682" y="240" width="226" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_SmtpEmailClient_a" value="- smtpServer: String" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_SmtpEmailClient">
+          <mxGeometry y="40" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_SmtpEmailClient_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#D79B00;html=1;" vertex="1" parent="k_SmtpEmailClient">
+          <mxGeometry y="61" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_SmtpEmailClient_m" value="+ dispatchMail(String, String, Stri…" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_SmtpEmailClient">
+          <mxGeometry y="63" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_SmsGatewayApi" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Adaptee»&lt;/span&gt;&lt;br&gt;&lt;b&gt;SmsGatewayApi&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#FFE6CC;strokeColor=#D79B00;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1934" y="225" width="226" height="101" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_SmsGatewayApi_a" value="- providerName: String" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_SmsGatewayApi">
+          <mxGeometry y="40" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_SmsGatewayApi_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#D79B00;html=1;" vertex="1" parent="k_SmsGatewayApi">
+          <mxGeometry y="61" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_SmsGatewayApi_m" value="+ pushTextMessage(String, String): …&lt;br&gt;+ getProviderName(): String" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_SmsGatewayApi">
+          <mxGeometry y="63" width="226" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_SocialMediaApi" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Adaptee»&lt;/span&gt;&lt;br&gt;&lt;b&gt;SocialMediaApi&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#FFE6CC;strokeColor=#D79B00;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="2186" y="210" width="226" height="116" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_SocialMediaApi_a" value="- platformName: String&lt;br&gt;- postCounter: int" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_SocialMediaApi">
+          <mxGeometry y="40" width="226" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_SocialMediaApi_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#D79B00;html=1;" vertex="1" parent="k_SocialMediaApi">
+          <mxGeometry y="76" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_SocialMediaApi_m" value="+ publishPost(String, String, List&amp;lt;…&lt;br&gt;+ getPlatformName(): String" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_SocialMediaApi">
+          <mxGeometry y="78" width="226" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_EmailChannelAdapter" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Adapter»&lt;/span&gt;&lt;br&gt;&lt;b&gt;EmailChannelAdapter&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#FFE6CC;strokeColor=#D79B00;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1682" y="372" width="226" height="116" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_EmailChannelAdapter_a" value="- smtpClient: SmtpEmailClient&lt;br&gt;- lastResponse: String" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_EmailChannelAdapter">
+          <mxGeometry y="40" width="226" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_EmailChannelAdapter_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#D79B00;html=1;" vertex="1" parent="k_EmailChannelAdapter">
+          <mxGeometry y="76" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_EmailChannelAdapter_m" value="+ send(String, String, String): boo…&lt;br&gt;+ getLastResponse(): String" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_EmailChannelAdapter">
+          <mxGeometry y="78" width="226" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_SmsChannelAdapter" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Adapter»&lt;/span&gt;&lt;br&gt;&lt;b&gt;SmsChannelAdapter&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#FFE6CC;strokeColor=#D79B00;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1934" y="372" width="226" height="116" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_SmsChannelAdapter_a" value="- smsGateway: SmsGatewayApi&lt;br&gt;- lastResponse: String" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_SmsChannelAdapter">
+          <mxGeometry y="40" width="226" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_SmsChannelAdapter_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#D79B00;html=1;" vertex="1" parent="k_SmsChannelAdapter">
+          <mxGeometry y="76" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_SmsChannelAdapter_m" value="+ send(String, String, String): boo…&lt;br&gt;+ getLastResponse(): String" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_SmsChannelAdapter">
+          <mxGeometry y="78" width="226" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_SocialMediaChannelAdapter" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Adapter»&lt;/span&gt;&lt;br&gt;&lt;b&gt;SocialMediaChannelAdapter&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#FFE6CC;strokeColor=#D79B00;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="2186" y="372" width="226" height="116" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_SocialMediaChannelAdapter_a" value="- socialApi: SocialMediaApi&lt;br&gt;- lastResponse: String" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_SocialMediaChannelAdapter">
+          <mxGeometry y="40" width="226" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_SocialMediaChannelAdapter_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#D79B00;html=1;" vertex="1" parent="k_SocialMediaChannelAdapter">
+          <mxGeometry y="76" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_SocialMediaChannelAdapter_m" value="+ send(String, String, String): boo…&lt;br&gt;+ getLastResponse(): String" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_SocialMediaChannelAdapter">
+          <mxGeometry y="78" width="226" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CommunicationChannel" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«interface» «Adapter: Target»&lt;/span&gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;CommunicationChannel&lt;/i&gt;&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#FFE6CC;strokeColor=#D79B00;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1934" y="550" width="226" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CommunicationChannel_a" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_CommunicationChannel">
+          <mxGeometry y="40" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CommunicationChannel_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#D79B00;html=1;" vertex="1" parent="k_CommunicationChannel">
+          <mxGeometry y="46" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CommunicationChannel_m" value="&lt;i&gt;+ send(String, String, String): boo…&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ getLastResponse(): String&lt;/i&gt;" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_CommunicationChannel">
+          <mxGeometry y="48" width="226" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CommunicationChannelFactory" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Factory»&lt;/span&gt;&lt;br&gt;&lt;b&gt;CommunicationChannelFactory&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#FFF2CC;strokeColor=#D6B656;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1934" y="714" width="226" height="116" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CommunicationChannelFactory_a" value="- emailClient: SmtpEmailClient&lt;br&gt;- smsGateway: SmsGatewayApi&lt;br&gt;- socialMedia: SocialMediaApi" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_CommunicationChannelFactory">
+          <mxGeometry y="40" width="226" height="53" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CommunicationChannelFactory_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#D6B656;html=1;" vertex="1" parent="k_CommunicationChannelFactory">
+          <mxGeometry y="91" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CommunicationChannelFactory_m" value="+ createChannel(ChannelType): Commu…" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_CommunicationChannelFactory">
+          <mxGeometry y="93" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CommunicationService" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Service»&lt;/span&gt;&lt;br&gt;&lt;b&gt;CommunicationService&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1934" y="1078" width="226" height="176" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CommunicationService_a" value="- repository: JsonRepository&lt;br&gt;- channelFactory: CommunicationChan…" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_CommunicationService">
+          <mxGeometry y="40" width="226" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CommunicationService_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_CommunicationService">
+          <mxGeometry y="76" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CommunicationService_m" value="+ sendMessage(String, String, Strin…&lt;br&gt;+ broadcastToRole(String, Recipient…&lt;br&gt;+ postOutreach(String, String, Stri…&lt;br&gt;+ listRecipients(RecipientRole): Li…&lt;br&gt;+ listMessages(): List&amp;lt;Message&amp;gt;&lt;br&gt;+ deleteMessage(int)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_CommunicationService">
+          <mxGeometry y="78" width="226" height="98" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CommunicationController" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Controller»&lt;/span&gt;&lt;br&gt;&lt;b&gt;CommunicationController&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1682" y="1123" width="226" height="131" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CommunicationController_a" value="- service: CommunicationService" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_CommunicationController">
+          <mxGeometry y="40" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CommunicationController_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_CommunicationController">
+          <mxGeometry y="61" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CommunicationController_m" value="+ sendMessage(String, String, Strin…&lt;br&gt;+ broadcastToRole(String, Recipient…&lt;br&gt;+ postOutreach(String, String, Stri…&lt;br&gt;+ listMessages(): List&amp;lt;Message&amp;gt;" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_CommunicationController">
+          <mxGeometry y="63" width="226" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Message" value="&lt;b&gt;Message&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=26;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="2186" y="1048" width="226" height="192" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Message_a" value="- messageId: int&lt;br&gt;- inboxKey: String&lt;br&gt;- senderName: String&lt;br&gt;- recipientName: String&lt;br&gt;- recipientContact: String&lt;br&gt;- recipientRole: RecipientRole&lt;br&gt;- channel: ChannelType&lt;br&gt;- subject: String&lt;br&gt;- body: String&lt;br&gt;…" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_Message">
+          <mxGeometry y="26" width="226" height="158" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Message_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_Message">
+          <mxGeometry y="182" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Message_m" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_Message">
+          <mxGeometry y="184" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_RecipientContact" value="&lt;b&gt;RecipientContact&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=26;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="2186" y="858" width="226" height="132" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_RecipientContact_a" value="- id: int&lt;br&gt;- name: String&lt;br&gt;- email: String&lt;br&gt;- phone: String&lt;br&gt;- role: RecipientRole" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_RecipientContact">
+          <mxGeometry y="26" width="226" height="83" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_RecipientContact_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_RecipientContact">
+          <mxGeometry y="107" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_RecipientContact_m" value="+ getContactFor(ChannelType): String" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_RecipientContact">
+          <mxGeometry y="109" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Event" value="&lt;b&gt;Event&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=26;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="2558" y="210" width="226" height="192" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Event_a" value="- id: int&lt;br&gt;- title: String&lt;br&gt;- type: String&lt;br&gt;- location: String&lt;br&gt;- description: String&lt;br&gt;- start: LocalDateTime&lt;br&gt;- end: LocalDateTime&lt;br&gt;- capacity: int&lt;br&gt;- status: Status" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_Event">
+          <mxGeometry y="26" width="226" height="143" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Event_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_Event">
+          <mxGeometry y="167" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Event_m" value="+ open(): boolean" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_Event">
+          <mxGeometry y="169" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_EventRegistration" value="&lt;b&gt;EventRegistration&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=26;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="2850" y="210" width="226" height="162" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_EventRegistration_a" value="- id: int&lt;br&gt;- eventId: int&lt;br&gt;- role: RecipientRole&lt;br&gt;- userId: int&lt;br&gt;- name: String&lt;br&gt;- registeredAt: LocalDateTime&lt;br&gt;- attended: boolean" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_EventRegistration">
+          <mxGeometry y="26" width="226" height="113" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_EventRegistration_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_EventRegistration">
+          <mxGeometry y="137" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_EventRegistration_m" value="+ ticket(): String" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_EventRegistration">
+          <mxGeometry y="139" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_EventService" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Service»&lt;/span&gt;&lt;br&gt;&lt;b&gt;EventService&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="2558" y="973" width="226" height="281" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_EventService_a" value="- repository: JsonRepository&lt;br&gt;- communication: CommunicationServi…&lt;br&gt;- role: RecipientRole&lt;br&gt;- userId: int&lt;br&gt;- notifications: EventNotifications" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_EventService">
+          <mxGeometry y="40" width="226" height="83" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_EventService_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_EventService">
+          <mxGeometry y="121" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_EventService_m" value="+ events(): List&amp;lt;Event&amp;gt;&lt;br&gt;+ save(Event): Event&lt;br&gt;+ register(int, RecipientRole, int)…&lt;br&gt;+ registerSelf(int): EventRegistrat…&lt;br&gt;+ withdraw(int)&lt;br&gt;+ checkIn(int)&lt;br&gt;+ undoCheckIn(int)&lt;br&gt;+ remind(int): String&lt;br&gt;+ cancel(int): String&lt;br&gt;+ complete(int)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_EventService">
+          <mxGeometry y="123" width="226" height="158" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_EventController" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Controller»&lt;/span&gt;&lt;br&gt;&lt;b&gt;EventController&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="2850" y="1078" width="226" height="176" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_EventController_a" value="- service: EventService" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_EventController">
+          <mxGeometry y="40" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_EventController_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_EventController">
+          <mxGeometry y="61" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_EventController_m" value="+ save(int, String, String, String,…&lt;br&gt;+ register(Event, RecipientContact)…&lt;br&gt;+ registerSelf(Event): EventRegistr…&lt;br&gt;+ checkIn(EventRegistration)&lt;br&gt;+ remind(Event): String&lt;br&gt;+ cancel(Event): String&lt;br&gt;+ attendanceReport(Event): String" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_EventController">
+          <mxGeometry y="63" width="226" height="113" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_EventNotifications" value="&lt;b&gt;EventNotifications&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=26;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="2850" y="767" width="226" height="102" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_EventNotifications_a" value="- repository: JsonRepository&lt;br&gt;- communication: CommunicationServi…" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_EventNotifications">
+          <mxGeometry y="26" width="226" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_EventNotifications_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_EventNotifications">
+          <mxGeometry y="62" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_EventNotifications_m" value="- recipients(int): Map&amp;lt;String, Stri…&lt;br&gt;~ send(Event, String): String" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_EventNotifications">
+          <mxGeometry y="64" width="226" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DashboardPage" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«View»&lt;/span&gt;&lt;br&gt;&lt;b&gt;DashboardPage&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="70.0" y="1428" width="226" height="71" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DashboardPage_a" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_DashboardPage">
+          <mxGeometry y="40" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DashboardPage_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_DashboardPage">
+          <mxGeometry y="46" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DashboardPage_m" value="+ refresh()" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_DashboardPage">
+          <mxGeometry y="48" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_AdminDashboardFacade" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Facade»&lt;/span&gt;&lt;br&gt;&lt;b&gt;AdminDashboardFacade&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#D0CEE2;strokeColor=#56517E;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="419.5" y="1428" width="226" height="206" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_AdminDashboardFacade_a" value="- donations: DonationAccess&lt;br&gt;- beneficiaries: BeneficiaryService&lt;br&gt;- volunteers: VolunteerService&lt;br&gt;- events: EventService&lt;br&gt;- communication: CommunicationServi…" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_AdminDashboardFacade">
+          <mxGeometry y="40" width="226" height="83" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_AdminDashboardFacade_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#56517E;html=1;" vertex="1" parent="k_AdminDashboardFacade">
+          <mxGeometry y="121" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_AdminDashboardFacade_m" value="+ completedDonations(): long&lt;br&gt;+ openRequests(): long&lt;br&gt;+ hoursWaitingForApproval(): long&lt;br&gt;+ eventsOpenForSignUp(): long&lt;br&gt;+ failedMessages(): long" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_AdminDashboardFacade">
+          <mxGeometry y="123" width="226" height="83" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Database" value="&lt;b&gt;Database&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=26;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="769.0" y="1428" width="226" height="117" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Database_a" value="+ nextUserId: int&lt;br&gt;+ nextId: int&lt;br&gt;+ nextDonationId: int&lt;br&gt;+ nextMessageId: int&lt;br&gt;… one map per kind of record" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_Database">
+          <mxGeometry y="26" width="226" height="83" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Database_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_Database">
+          <mxGeometry y="107" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Database_m" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_Database">
+          <mxGeometry y="109" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_JsonRepository" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Singleton, Observer: Subject»&lt;/span&gt;&lt;br&gt;&lt;b&gt;JsonRepository&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#B0E3E6;strokeColor=#0E8088;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1118.5" y="1428" width="256" height="266" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_JsonRepository_a" value="&lt;u&gt;- instance: JsonRepository&lt;/u&gt;&lt;br&gt;- observers: List&amp;lt;DatabaseObserver&amp;gt;&lt;br&gt;- filePath: Path&lt;br&gt;- mapper: ObjectMapper&lt;br&gt;- database: Database&lt;br&gt;- inTransaction: boolean" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_JsonRepository">
+          <mxGeometry y="40" width="256" height="98" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_JsonRepository_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#0E8088;html=1;" vertex="1" parent="k_JsonRepository">
+          <mxGeometry y="136" width="256" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_JsonRepository_m" value="- JsonRepository(Path)&lt;br&gt;&lt;u&gt;+ getInstance(): JsonRepository&lt;/u&gt;&lt;br&gt;+ read(Function&amp;lt;Database, T&amp;gt;): T&lt;br&gt;+ update(Function&amp;lt;Database, T&amp;gt;): T&lt;br&gt;+ transaction(Consumer&amp;lt;Database&amp;gt;)&lt;br&gt;+ registerObserver(DatabaseObserver)&lt;br&gt;+ removeObserver(DatabaseObserver)&lt;br&gt;+ notifyObservers()" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_JsonRepository">
+          <mxGeometry y="138" width="256" height="128" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DatabaseObserver" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«interface» «Observer»&lt;/span&gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;DatabaseObserver&lt;/i&gt;&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#CDEBF0;strokeColor=#3A8A9A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1468.0" y="1428" width="226" height="71" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DatabaseObserver_a" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_DatabaseObserver">
+          <mxGeometry y="40" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DatabaseObserver_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#3A8A9A;html=1;" vertex="1" parent="k_DatabaseObserver">
+          <mxGeometry y="46" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DatabaseObserver_m" value="&lt;i&gt;+ databaseChanged()&lt;/i&gt;" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_DatabaseObserver">
+          <mxGeometry y="48" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Page" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«abstract» «Concrete Observer»&lt;/span&gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;Page&lt;/i&gt;&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#CDEBF0;strokeColor=#3A8A9A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1817.5" y="1428" width="226" height="131" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Page_a" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_Page">
+          <mxGeometry y="40" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Page_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#3A8A9A;html=1;" vertex="1" parent="k_Page">
+          <mxGeometry y="46" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Page_m" value="&lt;i&gt;+ refresh()&lt;/i&gt;&lt;br&gt;+ databaseChanged()&lt;br&gt;# run(String, Runnable)&lt;br&gt;# showSuccess(String)&lt;br&gt;# showError(String)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_Page">
+          <mxGeometry y="48" width="226" height="83" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_ListPage" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«abstract» «View»&lt;/span&gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;ListPage&lt;/i&gt;&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="2167.0" y="1428" width="226" height="101" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_ListPage_a" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_ListPage">
+          <mxGeometry y="40" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_ListPage_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_ListPage">
+          <mxGeometry y="46" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_ListPage_m" value="&lt;i&gt;# items(): List&amp;lt;T&amp;gt;&lt;/i&gt;&lt;br&gt;&lt;i&gt;# row(T): Object[]&lt;/i&gt;&lt;br&gt;# rowButton(String, String, Predica…" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_ListPage">
+          <mxGeometry y="48" width="226" height="53" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_MainWindow" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«View»&lt;/span&gt;&lt;br&gt;&lt;b&gt;MainWindow&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="2516.5" y="1428" width="226" height="101" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_MainWindow_a" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_MainWindow">
+          <mxGeometry y="40" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_MainWindow_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_MainWindow">
+          <mxGeometry y="46" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_MainWindow_m" value="+ page(Page): MainWindow&lt;br&gt;+ open(String)&lt;br&gt;+ logOut()" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_MainWindow">
+          <mxGeometry y="48" width="226" height="53" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_App" value="&lt;b&gt;App&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=26;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="2866.0" y="1428" width="226" height="192" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_App_a" value="- db: JsonRepository&lt;br&gt;- donations: DonationService&lt;br&gt;- beneficiaries: BeneficiaryService&lt;br&gt;- communication: CommunicationServi…&lt;br&gt;- volunteers: VolunteerService" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_App">
+          <mxGeometry y="26" width="226" height="83" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_App_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_App">
+          <mxGeometry y="107" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_App_m" value="+ showLogin()&lt;br&gt;~ openAdmin(String): MainWindow&lt;br&gt;~ openDonor(int, String): MainWindow&lt;br&gt;~ openVolunteer(Volunteer): MainWin…&lt;br&gt;~ openBeneficiary(int, String): Mai…" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_App">
+          <mxGeometry y="109" width="226" height="83" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_ProfilePage" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«abstract» «View»&lt;/span&gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;ProfilePage&lt;/i&gt;&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="2167.0" y="1565" width="226" height="71" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_ProfilePage_a" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_ProfilePage">
+          <mxGeometry y="40" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_ProfilePage_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_ProfilePage">
+          <mxGeometry y="46" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_ProfilePage_m" value="&lt;i&gt;# details(): Map&amp;lt;String, String&amp;gt;&lt;/i&gt;" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_ProfilePage">
+          <mxGeometry y="48" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="c57" value="The other screens are in the view package of each module, such as DonationsPage and HoursPage. They extend ListPage or ProfilePage, and call the controller of their module." style="shape=note;size=14;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=8;fontSize=12;fillColor=#FFFFFF;strokeColor=#7A7A7A;" vertex="1" parent="1">
+          <mxGeometry x="2516.5" y="1568" width="325.5" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerController" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Controller, Command: Client»&lt;/span&gt;&lt;br&gt;&lt;b&gt;VolunteerController&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#D5E8D4;strokeColor=#82B366;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1924" width="242" height="341" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerController_a" value="- service: VolunteerService&lt;br&gt;- currentUser: User&lt;br&gt;- log: CommandLog&lt;br&gt;- queue: CommandQueue&lt;br&gt;- invoker: CommandInvoker&lt;br&gt;- pinned: List&amp;lt;Integer&amp;gt;" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_VolunteerController">
+          <mxGeometry y="40" width="242" height="98" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerController_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#82B366;html=1;" vertex="1" parent="k_VolunteerController">
+          <mxGeometry y="136" width="242" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerController_m" value="+ approveHours(List&amp;lt;Integer&amp;gt;)&lt;br&gt;+ rejectHours(List&amp;lt;Integer&amp;gt;)&lt;br&gt;+ undo()&lt;br&gt;+ redo()&lt;br&gt;+ decisionLog(): List&amp;lt;String&amp;gt;&lt;br&gt;+ pinHours(List&amp;lt;Integer&amp;gt;)&lt;br&gt;+ approvePinned()&lt;br&gt;+ rejectPinned()&lt;br&gt;+ queueHours(List&amp;lt;Integer&amp;gt;, boolean)&lt;br&gt;+ runNextQueued()&lt;br&gt;+ runAllQueued()&lt;br&gt;+ startTask(int): String&lt;br&gt;+ issueCertificate(int, Certificate…" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_VolunteerController">
+          <mxGeometry y="138" width="242" height="203" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerService" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Service, Command: Receiver»&lt;/span&gt;&lt;br&gt;&lt;b&gt;VolunteerService&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#D5E8D4;strokeColor=#82B366;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1237.0" y="1924" width="266" height="266" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerService_a" value="- repository: VolunteerRepository&lt;br&gt;- taskFactory: VolunteerTaskFactory&lt;br&gt;- communication: CommunicationServi…" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_VolunteerService">
+          <mxGeometry y="40" width="266" height="53" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerService_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#82B366;html=1;" vertex="1" parent="k_VolunteerService">
+          <mxGeometry y="91" width="266" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerService_m" value="+ approveHours(int, User): double&lt;br&gt;+ rejectHours(int, User): double&lt;br&gt;+ undoDecision(int, User, ApprovalS…&lt;br&gt;+ registerVolunteer(String, String,…&lt;br&gt;+ saveTask(VolunteerTask, User)&lt;br&gt;+ startTask(int, User): String&lt;br&gt;+ finishTask(int, User)&lt;br&gt;+ assignTask(int, int, String, User…&lt;br&gt;+ acceptAssignment(int)&lt;br&gt;+ recordHours(int, LocalDate, doubl…&lt;br&gt;+ issueCertificate(int, Certificate…" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_VolunteerService">
+          <mxGeometry y="93" width="266" height="173" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerRepository" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Repository»&lt;/span&gt;&lt;br&gt;&lt;b&gt;VolunteerRepository&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1618" y="1924" width="226" height="176" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerRepository_a" value="- db: JsonRepository" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_VolunteerRepository">
+          <mxGeometry y="40" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerRepository_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_VolunteerRepository">
+          <mxGeometry y="61" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerRepository_m" value="+ save(Volunteer)&lt;br&gt;+ findById(int): Optional&amp;lt;Volunteer&amp;gt;&lt;br&gt;+ findAll(): List&amp;lt;Volunteer&amp;gt;&lt;br&gt;+ saveTask(VolunteerTask)&lt;br&gt;+ findTaskById(int): Optional&amp;lt;Volun…&lt;br&gt;+ saveAssignment(VolunteerAssignmen…&lt;br&gt;+ isQueued(int): boolean" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_VolunteerRepository">
+          <mxGeometry y="63" width="226" height="113" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_User" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«abstract» &lt;/span&gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;User&lt;/i&gt;&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1930" y="1924" width="226" height="116" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_User_a" value="# userId: int&lt;br&gt;# name: String&lt;br&gt;# email: String&lt;br&gt;# phone: String" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_User">
+          <mxGeometry y="40" width="226" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_User_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_User">
+          <mxGeometry y="106" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_User_m" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_User">
+          <mxGeometry y="108" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_EventCoordinator" value="&lt;b&gt;EventCoordinator&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=26;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1930" y="2096" width="226" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_EventCoordinator_a" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_EventCoordinator">
+          <mxGeometry y="26" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_EventCoordinator_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_EventCoordinator">
+          <mxGeometry y="32" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_EventCoordinator_m" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_EventCoordinator">
+          <mxGeometry y="34" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CommandInvoker" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Invoker»&lt;/span&gt;&lt;br&gt;&lt;b&gt;CommandInvoker&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#D5E8D4;strokeColor=#82B366;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="2385" width="226" height="266" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CommandInvoker_a" value="- onCommands: Command[]&lt;br&gt;- offCommands: Command[]&lt;br&gt;- undoStack: Deque&amp;lt;Command&amp;gt;&lt;br&gt;- redoStack: Deque&amp;lt;Command&amp;gt;&lt;br&gt;- log: CommandLog&lt;br&gt;- queue: CommandQueue" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_CommandInvoker">
+          <mxGeometry y="40" width="226" height="98" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CommandInvoker_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#82B366;html=1;" vertex="1" parent="k_CommandInvoker">
+          <mxGeometry y="136" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CommandInvoker_m" value="+ setCommand(int, Command, Command)&lt;br&gt;+ pressOn(int)&lt;br&gt;+ pressOff(int)&lt;br&gt;- run(Command)&lt;br&gt;+ runQueued(Command)&lt;br&gt;- remember(Command)&lt;br&gt;+ undo()&lt;br&gt;+ redo()" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_CommandInvoker">
+          <mxGeometry y="138" width="226" height="128" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_ApproveHoursCommand" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Concrete Command»&lt;/span&gt;&lt;br&gt;&lt;b&gt;ApproveHoursCommand&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#D5E8D4;strokeColor=#82B366;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="332" y="2385" width="226" height="146" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_ApproveHoursCommand_a" value="- receiver: VolunteerService&lt;br&gt;- recordId: int&lt;br&gt;- actor: User&lt;br&gt;- previousHours: double" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_ApproveHoursCommand">
+          <mxGeometry y="40" width="226" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_ApproveHoursCommand_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#82B366;html=1;" vertex="1" parent="k_ApproveHoursCommand">
+          <mxGeometry y="106" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_ApproveHoursCommand_m" value="+ execute()&lt;br&gt;+ undo()" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_ApproveHoursCommand">
+          <mxGeometry y="108" width="226" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_RejectHoursCommand" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Concrete Command»&lt;/span&gt;&lt;br&gt;&lt;b&gt;RejectHoursCommand&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#D5E8D4;strokeColor=#82B366;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="584" y="2385" width="226" height="146" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_RejectHoursCommand_a" value="- receiver: VolunteerService&lt;br&gt;- recordId: int&lt;br&gt;- actor: User&lt;br&gt;- previousHours: double" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_RejectHoursCommand">
+          <mxGeometry y="40" width="226" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_RejectHoursCommand_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#82B366;html=1;" vertex="1" parent="k_RejectHoursCommand">
+          <mxGeometry y="106" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_RejectHoursCommand_m" value="+ execute()&lt;br&gt;+ undo()" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_RejectHoursCommand">
+          <mxGeometry y="108" width="226" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_MacroCommand" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Macro Command»&lt;/span&gt;&lt;br&gt;&lt;b&gt;MacroCommand&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#D5E8D4;strokeColor=#82B366;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="836" y="2385" width="226" height="101" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_MacroCommand_a" value="- commands: List&amp;lt;Command&amp;gt;" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_MacroCommand">
+          <mxGeometry y="40" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_MacroCommand_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#82B366;html=1;" vertex="1" parent="k_MacroCommand">
+          <mxGeometry y="61" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_MacroCommand_m" value="+ execute()&lt;br&gt;+ undo()" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_MacroCommand">
+          <mxGeometry y="63" width="226" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_NoCommand" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Null Object»&lt;/span&gt;&lt;br&gt;&lt;b&gt;NoCommand&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#D5E8D4;strokeColor=#82B366;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1088" y="2385" width="226" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_NoCommand_a" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_NoCommand">
+          <mxGeometry y="40" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_NoCommand_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#82B366;html=1;" vertex="1" parent="k_NoCommand">
+          <mxGeometry y="46" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_NoCommand_m" value="+ execute()&lt;br&gt;+ undo()" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_NoCommand">
+          <mxGeometry y="48" width="226" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Command" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«interface» «Command»&lt;/span&gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;Command&lt;/i&gt;&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#D5E8D4;strokeColor=#82B366;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="710.0" y="2725" width="226" height="116" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Command_a" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_Command">
+          <mxGeometry y="40" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Command_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#82B366;html=1;" vertex="1" parent="k_Command">
+          <mxGeometry y="46" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Command_m" value="&lt;i&gt;+ execute()&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ undo()&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ description(): String&lt;/i&gt;&lt;br&gt;+ logEntries(): List&amp;lt;String&amp;gt;" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_Command">
+          <mxGeometry y="48" width="226" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CommandQueue" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Queue»&lt;/span&gt;&lt;br&gt;&lt;b&gt;CommandQueue&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#D5E8D4;strokeColor=#82B366;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="2715" width="226" height="146" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CommandQueue_a" value="- db: JsonRepository&lt;br&gt;- log: CommandLog" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_CommandQueue">
+          <mxGeometry y="40" width="226" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CommandQueue_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#82B366;html=1;" vertex="1" parent="k_CommandQueue">
+          <mxGeometry y="76" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CommandQueue_m" value="+ add(DecisionRequest)&lt;br&gt;+ waiting(): List&amp;lt;DecisionRequest&amp;gt;&lt;br&gt;+ discardFirst()&lt;br&gt;~ removeFirst(): DecisionRequest" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_CommandQueue">
+          <mxGeometry y="78" width="226" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CommandLog" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Logging»&lt;/span&gt;&lt;br&gt;&lt;b&gt;CommandLog&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#D5E8D4;strokeColor=#82B366;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="2907" width="226" height="131" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CommandLog_a" value="- db: JsonRepository" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_CommandLog">
+          <mxGeometry y="40" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CommandLog_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#82B366;html=1;" vertex="1" parent="k_CommandLog">
+          <mxGeometry y="61" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CommandLog_m" value="~ record(String, Command, Runnable)&lt;br&gt;~ note(String, String)&lt;br&gt;+ entries(): List&amp;lt;String&amp;gt;&lt;br&gt;&lt;u&gt;- line(String, String): String&lt;/u&gt;" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_CommandLog">
+          <mxGeometry y="63" width="226" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DecisionRequest" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Queued request»&lt;/span&gt;&lt;br&gt;&lt;b&gt;DecisionRequest&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#D5E8D4;strokeColor=#82B366;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="362" y="2912" width="226" height="101" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DecisionRequest_a" value="+ actorId: int&lt;br&gt;+ approve: boolean&lt;br&gt;+ ids: List&amp;lt;Integer&amp;gt;" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_DecisionRequest">
+          <mxGeometry y="40" width="226" height="53" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DecisionRequest_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#82B366;html=1;" vertex="1" parent="k_DecisionRequest">
+          <mxGeometry y="91" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DecisionRequest_m" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_DecisionRequest">
+          <mxGeometry y="93" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerTaskFactory" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Factory»&lt;/span&gt;&lt;br&gt;&lt;b&gt;VolunteerTaskFactory&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#FFF2CC;strokeColor=#D6B656;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1426" y="2385" width="226" height="71" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerTaskFactory_a" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_VolunteerTaskFactory">
+          <mxGeometry y="40" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerTaskFactory_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#D6B656;html=1;" vertex="1" parent="k_VolunteerTaskFactory">
+          <mxGeometry y="46" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerTaskFactory_m" value="+ createTask(TaskType, String, Loca…" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_VolunteerTaskFactory">
+          <mxGeometry y="48" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerTask" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«abstract» «Template Method: Abstract Class»&lt;/span&gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;VolunteerTask&lt;/i&gt;&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#FAD9D5;strokeColor=#AE4132;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1734" y="2385" width="262" height="281" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerTask_a" value="# taskId: int&lt;br&gt;# title: String&lt;br&gt;# description: String&lt;br&gt;# startTime: LocalDateTime&lt;br&gt;# endTime: LocalDateTime&lt;br&gt;# location: String&lt;br&gt;# requiredSkills: List&amp;lt;String&amp;gt;&lt;br&gt;# maxVolunteers: int&lt;br&gt;# status: TaskStatus&lt;br&gt;…" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_VolunteerTask">
+          <mxGeometry y="40" width="262" height="158" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerTask_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#AE4132;html=1;" vertex="1" parent="k_VolunteerTask">
+          <mxGeometry y="196" width="262" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerTask_m" value="+ startTask(): String&lt;br&gt;- checkCanStart()&lt;br&gt;&lt;i&gt;# startInstructions(): String&lt;/i&gt;&lt;br&gt;# extraInstructions(): String&lt;br&gt;&lt;i&gt;+ getType(): TaskType&lt;/i&gt;" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_VolunteerTask">
+          <mxGeometry y="198" width="262" height="83" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_FundraiserTask" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Concrete Class»&lt;/span&gt;&lt;br&gt;&lt;b&gt;FundraiserTask&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#FAD9D5;strokeColor=#AE4132;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1426" y="2728" width="226" height="101" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_FundraiserTask_a" value="- targetAmount: double" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_FundraiserTask">
+          <mxGeometry y="40" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_FundraiserTask_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#AE4132;html=1;" vertex="1" parent="k_FundraiserTask">
+          <mxGeometry y="61" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_FundraiserTask_m" value="# startInstructions(): String&lt;br&gt;+ getType(): TaskType" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_FundraiserTask">
+          <mxGeometry y="63" width="226" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_WorkshopTask" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Concrete Class»&lt;/span&gt;&lt;br&gt;&lt;b&gt;WorkshopTask&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#FAD9D5;strokeColor=#AE4132;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1678" y="2728" width="226" height="131" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_WorkshopTask_a" value="- topic: String&lt;br&gt;- materials: List&amp;lt;String&amp;gt;" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_WorkshopTask">
+          <mxGeometry y="40" width="226" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_WorkshopTask_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#AE4132;html=1;" vertex="1" parent="k_WorkshopTask">
+          <mxGeometry y="76" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_WorkshopTask_m" value="# startInstructions(): String&lt;br&gt;# extraInstructions(): String&lt;br&gt;+ getType(): TaskType" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_WorkshopTask">
+          <mxGeometry y="78" width="226" height="53" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_OutreachTask" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Concrete Class»&lt;/span&gt;&lt;br&gt;&lt;b&gt;OutreachTask&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#FAD9D5;strokeColor=#AE4132;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1930" y="2728" width="226" height="116" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_OutreachTask_a" value="- targetArea: String&lt;br&gt;- communityGroup: String" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_OutreachTask">
+          <mxGeometry y="40" width="226" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_OutreachTask_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#AE4132;html=1;" vertex="1" parent="k_OutreachTask">
+          <mxGeometry y="76" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_OutreachTask_m" value="# startInstructions(): String&lt;br&gt;+ getType(): TaskType" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_OutreachTask">
+          <mxGeometry y="78" width="226" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerAssignment" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«State: Context»&lt;/span&gt;&lt;br&gt;&lt;b&gt;VolunteerAssignment&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#E1D5E7;strokeColor=#9673A6;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1088" y="3138" width="226" height="251" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerAssignment_a" value="- assignmentId: int&lt;br&gt;- volunteerId: int&lt;br&gt;- taskId: int&lt;br&gt;- role: String&lt;br&gt;- status: AssignmentStatus&lt;br&gt;- assignedAt: LocalDateTime&lt;br&gt;- assignedById: int&lt;br&gt;- state: AssignmentState" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_VolunteerAssignment">
+          <mxGeometry y="40" width="226" height="128" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerAssignment_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#9673A6;html=1;" vertex="1" parent="k_VolunteerAssignment">
+          <mxGeometry y="166" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerAssignment_m" value="+ accept()&lt;br&gt;+ decline()&lt;br&gt;+ complete()&lt;br&gt;+ cancel()&lt;br&gt;~ setState(AssignmentState)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_VolunteerAssignment">
+          <mxGeometry y="168" width="226" height="83" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_AssignmentState" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«abstract» «State»&lt;/span&gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;AssignmentState&lt;/i&gt;&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#E1D5E7;strokeColor=#9673A6;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="584" y="3138" width="226" height="161" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_AssignmentState_a" value="# assignment: VolunteerAssignment" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_AssignmentState">
+          <mxGeometry y="40" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_AssignmentState_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#9673A6;html=1;" vertex="1" parent="k_AssignmentState">
+          <mxGeometry y="61" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_AssignmentState_m" value="&lt;i&gt;~ getStatus(): AssignmentStatus&lt;/i&gt;&lt;br&gt;~ accept()&lt;br&gt;~ decline()&lt;br&gt;~ complete()&lt;br&gt;~ cancel()&lt;br&gt;- notAllowed(String): IllegalStateE…" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_AssignmentState">
+          <mxGeometry y="63" width="226" height="98" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_PendingState" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Concrete State»&lt;/span&gt;&lt;br&gt;&lt;b&gt;PendingState&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#E1D5E7;strokeColor=#9673A6;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="80" y="3451" width="226" height="116" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_PendingState_a" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_PendingState">
+          <mxGeometry y="40" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_PendingState_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#9673A6;html=1;" vertex="1" parent="k_PendingState">
+          <mxGeometry y="46" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_PendingState_m" value="~ getStatus(): AssignmentStatus&lt;br&gt;~ accept()&lt;br&gt;~ decline()&lt;br&gt;~ cancel()" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_PendingState">
+          <mxGeometry y="48" width="226" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_AcceptedState" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Concrete State»&lt;/span&gt;&lt;br&gt;&lt;b&gt;AcceptedState&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#E1D5E7;strokeColor=#9673A6;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="332" y="3451" width="226" height="101" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_AcceptedState_a" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_AcceptedState">
+          <mxGeometry y="40" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_AcceptedState_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#9673A6;html=1;" vertex="1" parent="k_AcceptedState">
+          <mxGeometry y="46" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_AcceptedState_m" value="~ getStatus(): AssignmentStatus&lt;br&gt;~ complete()&lt;br&gt;~ cancel()" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_AcceptedState">
+          <mxGeometry y="48" width="226" height="53" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DeclinedState" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Concrete State»&lt;/span&gt;&lt;br&gt;&lt;b&gt;DeclinedState&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#E1D5E7;strokeColor=#9673A6;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="584" y="3451" width="226" height="71" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DeclinedState_a" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_DeclinedState">
+          <mxGeometry y="40" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DeclinedState_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#9673A6;html=1;" vertex="1" parent="k_DeclinedState">
+          <mxGeometry y="46" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_DeclinedState_m" value="~ getStatus(): AssignmentStatus" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_DeclinedState">
+          <mxGeometry y="48" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CompletedState" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Concrete State»&lt;/span&gt;&lt;br&gt;&lt;b&gt;CompletedState&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#E1D5E7;strokeColor=#9673A6;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="836" y="3451" width="226" height="71" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CompletedState_a" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_CompletedState">
+          <mxGeometry y="40" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CompletedState_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#9673A6;html=1;" vertex="1" parent="k_CompletedState">
+          <mxGeometry y="46" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CompletedState_m" value="~ getStatus(): AssignmentStatus" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_CompletedState">
+          <mxGeometry y="48" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CancelledState" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Concrete State»&lt;/span&gt;&lt;br&gt;&lt;b&gt;CancelledState&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#E1D5E7;strokeColor=#9673A6;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1088" y="3451" width="226" height="71" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CancelledState_a" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_CancelledState">
+          <mxGeometry y="40" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CancelledState_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#9673A6;html=1;" vertex="1" parent="k_CancelledState">
+          <mxGeometry y="46" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_CancelledState_m" value="~ getStatus(): AssignmentStatus" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_CancelledState">
+          <mxGeometry y="48" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Volunteer" value="&lt;b&gt;Volunteer&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=26;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1678" y="3138" width="226" height="117" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Volunteer_a" value="- preferences: List&amp;lt;String&amp;gt;&lt;br&gt;- status: VolunteerStatus&lt;br&gt;- skills: List&amp;lt;Skill&amp;gt;&lt;br&gt;- availability: List&amp;lt;AvailabilitySl…&lt;br&gt;- approvedHours: double" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_Volunteer">
+          <mxGeometry y="26" width="226" height="83" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Volunteer_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_Volunteer">
+          <mxGeometry y="107" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Volunteer_m" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_Volunteer">
+          <mxGeometry y="109" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerHourRecord" value="&lt;b&gt;VolunteerHourRecord&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=26;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1930" y="3138" width="226" height="147" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerHourRecord_a" value="- recordId: int&lt;br&gt;- assignmentId: int&lt;br&gt;- volunteerId: int&lt;br&gt;- date: LocalDate&lt;br&gt;- hours: double&lt;br&gt;- approvalStatus: ApprovalStatus&lt;br&gt;- approvedById: Integer" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_VolunteerHourRecord">
+          <mxGeometry y="26" width="226" height="113" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerHourRecord_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_VolunteerHourRecord">
+          <mxGeometry y="137" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerHourRecord_m" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_VolunteerHourRecord">
+          <mxGeometry y="139" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Skill" value="&lt;b&gt;Skill&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=26;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1426" y="3361" width="226" height="102" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Skill_a" value="- skillId: int&lt;br&gt;- name: String&lt;br&gt;- level: SkillLevel&lt;br&gt;- certified: boolean" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_Skill">
+          <mxGeometry y="26" width="226" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Skill_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_Skill">
+          <mxGeometry y="92" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Skill_m" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_Skill">
+          <mxGeometry y="94" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_AvailabilitySlot" value="&lt;b&gt;AvailabilitySlot&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=26;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1678" y="3361" width="226" height="102" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_AvailabilitySlot_a" value="- slotId: int&lt;br&gt;- day: DayOfWeek&lt;br&gt;- startTime: LocalTime&lt;br&gt;- endTime: LocalTime" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_AvailabilitySlot">
+          <mxGeometry y="26" width="226" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_AvailabilitySlot_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_AvailabilitySlot">
+          <mxGeometry y="92" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_AvailabilitySlot_m" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_AvailabilitySlot">
+          <mxGeometry y="94" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerCertificate" value="&lt;b&gt;VolunteerCertificate&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=26;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="1930" y="3361" width="226" height="162" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerCertificate_a" value="- certificateId: int&lt;br&gt;- volunteerId: int&lt;br&gt;- volunteerName: String&lt;br&gt;- type: CertificateType&lt;br&gt;- issueDate: LocalDate&lt;br&gt;- totalHours: double&lt;br&gt;- completedTasks: int" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_VolunteerCertificate">
+          <mxGeometry y="26" width="226" height="113" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerCertificate_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_VolunteerCertificate">
+          <mxGeometry y="137" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_VolunteerCertificate_m" value="+ generate(): String" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_VolunteerCertificate">
+          <mxGeometry y="139" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_BeneficiaryController" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Controller»&lt;/span&gt;&lt;br&gt;&lt;b&gt;BeneficiaryController&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="2296.0" y="1924" width="226" height="176" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_BeneficiaryController_a" value="- service: BeneficiaryService&lt;br&gt;- ownerId: Integer" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_BeneficiaryController">
+          <mxGeometry y="40" width="226" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_BeneficiaryController_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_BeneficiaryController">
+          <mxGeometry y="76" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_BeneficiaryController_m" value="+ register(String, String, String):…&lt;br&gt;+ addNeeds(int, String, String, Str…&lt;br&gt;+ requestResource(int, int, int, St…&lt;br&gt;+ distribute(int, int, int, int, St…&lt;br&gt;+ recordService(int, String, int, S…&lt;br&gt;+ recordImpact(int, String, String)…" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_BeneficiaryController">
+          <mxGeometry y="78" width="226" height="98" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_BeneficiaryService" value="&lt;span style=&quot;font-size:9px;font-weight:normal&quot;&gt;«Service»&lt;/span&gt;&lt;br&gt;&lt;b&gt;BeneficiaryService&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=40;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="2581.0" y="1924" width="226" height="221" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_BeneficiaryService_a" value="- repository: JsonRepository" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_BeneficiaryService">
+          <mxGeometry y="40" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_BeneficiaryService_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_BeneficiaryService">
+          <mxGeometry y="61" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_BeneficiaryService_m" value="+ register(String, String, String):…&lt;br&gt;+ update(int, String, String, Strin…&lt;br&gt;+ addNeeds(int, String, String, Str…&lt;br&gt;+ requestResource(int, int, int, St…&lt;br&gt;+ requestService(int, String): Assi…&lt;br&gt;+ cancelRequest(int)&lt;br&gt;+ distribute(int, int, int, int, St…&lt;br&gt;+ recordService(int, String, int, S…&lt;br&gt;+ recordImpact(int, String, String)…&lt;br&gt;+ restock(int, int)" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_BeneficiaryService">
+          <mxGeometry y="63" width="226" height="158" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_ImpactRecord" value="&lt;b&gt;ImpactRecord&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=26;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="2296.0" y="2235" width="226" height="117" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_ImpactRecord_a" value="- id: int&lt;br&gt;- beneficiaryId: int&lt;br&gt;- outcome: String&lt;br&gt;- notes: String&lt;br&gt;- createdAt: String" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_ImpactRecord">
+          <mxGeometry y="26" width="226" height="83" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_ImpactRecord_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_ImpactRecord">
+          <mxGeometry y="107" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_ImpactRecord_m" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_ImpactRecord">
+          <mxGeometry y="109" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Beneficiary" value="&lt;b&gt;Beneficiary&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=26;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="2581.0" y="2235" width="226" height="117" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Beneficiary_a" value="- id: int&lt;br&gt;- name: String&lt;br&gt;- contact: String&lt;br&gt;- address: String&lt;br&gt;- status: Status" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_Beneficiary">
+          <mxGeometry y="26" width="226" height="83" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Beneficiary_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_Beneficiary">
+          <mxGeometry y="107" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Beneficiary_m" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_Beneficiary">
+          <mxGeometry y="109" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_ServiceRecord" value="&lt;b&gt;ServiceRecord&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=26;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="2866.0" y="2235" width="226" height="132" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_ServiceRecord_a" value="- id: int&lt;br&gt;- beneficiaryId: int&lt;br&gt;- requestId: int&lt;br&gt;- serviceName: String&lt;br&gt;- notes: String&lt;br&gt;- createdAt: String" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_ServiceRecord">
+          <mxGeometry y="26" width="226" height="98" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_ServiceRecord_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_ServiceRecord">
+          <mxGeometry y="122" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_ServiceRecord_m" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_ServiceRecord">
+          <mxGeometry y="124" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_NeedAssessment" value="&lt;b&gt;NeedAssessment&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=26;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="2296.0" y="2471" width="226" height="132" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_NeedAssessment_a" value="- id: int&lt;br&gt;- beneficiaryId: int&lt;br&gt;- resourceNeeds: String&lt;br&gt;- serviceNeeds: String&lt;br&gt;- notes: String&lt;br&gt;- createdAt: String" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_NeedAssessment">
+          <mxGeometry y="26" width="226" height="98" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_NeedAssessment_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_NeedAssessment">
+          <mxGeometry y="122" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_NeedAssessment_m" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_NeedAssessment">
+          <mxGeometry y="124" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_AssistanceRequest" value="&lt;b&gt;AssistanceRequest&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=26;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="2581.0" y="2471" width="226" height="192" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_AssistanceRequest_a" value="- id: int&lt;br&gt;- beneficiaryId: int&lt;br&gt;- resourceId: int&lt;br&gt;- quantity: int&lt;br&gt;- fulfilledQuantity: int&lt;br&gt;- type: Type&lt;br&gt;- description: String&lt;br&gt;- createdAt: String&lt;br&gt;- status: Status" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_AssistanceRequest">
+          <mxGeometry y="26" width="226" height="143" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_AssistanceRequest_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_AssistanceRequest">
+          <mxGeometry y="167" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_AssistanceRequest_m" value="&lt;u&gt;+ isOpen(AssistanceRequest): boolean&lt;/u&gt;" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_AssistanceRequest">
+          <mxGeometry y="169" width="226" height="23" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_ResourceDistribution" value="&lt;b&gt;ResourceDistribution&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=26;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="2866.0" y="2471" width="226" height="147" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_ResourceDistribution_a" value="- id: int&lt;br&gt;- beneficiaryId: int&lt;br&gt;- resourceId: int&lt;br&gt;- quantity: int&lt;br&gt;- requestId: int&lt;br&gt;- notes: String&lt;br&gt;- createdAt: String" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_ResourceDistribution">
+          <mxGeometry y="26" width="226" height="113" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_ResourceDistribution_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_ResourceDistribution">
+          <mxGeometry y="137" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_ResourceDistribution_m" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_ResourceDistribution">
+          <mxGeometry y="139" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Resource" value="&lt;b&gt;Resource&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;startSize=26;horizontal=1;collapsible=0;fillColor=#F5F5F5;strokeColor=#7A7A7A;swimlaneFillColor=#FFFFFF;fontSize=13;container=1;marginBottom=0;" vertex="1" parent="1">
+          <mxGeometry x="2581.0" y="2757" width="226" height="102" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Resource_a" value="- id: int&lt;br&gt;- stock: int&lt;br&gt;- name: String&lt;br&gt;- category: String" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_Resource">
+          <mxGeometry y="26" width="226" height="68" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Resource_l" value="" style="line;strokeWidth=1;fillColor=none;strokeColor=#7A7A7A;html=1;" vertex="1" parent="k_Resource">
+          <mxGeometry y="92" width="226" height="4" as="geometry"/>
+        </mxCell>
+        <mxCell id="k_Resource_m" value="" style="text;html=1;align=left;verticalAlign=top;spacingLeft=5;spacingTop=1;fontSize=11;strokeColor=none;fillColor=none;overflow=hidden;whiteSpace=nowrap;" vertex="1" parent="k_Resource">
+          <mxGeometry y="94" width="226" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="c121" value="Non-Profit Organization Management System: class diagram" style="text;html=1;fontSize=34;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="30" width="1300" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="c122" value="Design Patterns, Team 24. Getters, setters and constants are left out. The colour of a class shows its design pattern." style="text;html=1;fontSize=15;align=left;verticalAlign=middle;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="40" y="76" width="1300" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="c123" value="Strategy" style="rounded=1;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1440" y="28" width="125" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="c124" value="Decorator" style="rounded=1;html=1;fillColor=#D5E8F0;strokeColor=#4A90A4;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1575" y="28" width="125" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="c125" value="Proxy" style="rounded=1;html=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1710" y="28" width="125" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="c126" value="Adapter" style="rounded=1;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1845" y="28" width="125" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="c127" value="Factory" style="rounded=1;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1980" y="28" width="125" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="c128" value="Command" style="rounded=1;html=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="2115" y="28" width="125" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="c129" value="State" style="rounded=1;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1440" y="64" width="125" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="c130" value="Template Method" style="rounded=1;html=1;fillColor=#FAD9D5;strokeColor=#AE4132;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1575" y="64" width="125" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="c131" value="Facade" style="rounded=1;html=1;fillColor=#D0CEE2;strokeColor=#56517E;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1710" y="64" width="125" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="c132" value="Singleton" style="rounded=1;html=1;fillColor=#B0E3E6;strokeColor=#0E8088;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1845" y="64" width="125" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="c133" value="Observer" style="rounded=1;html=1;fillColor=#CDEBF0;strokeColor=#3A8A9A;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1980" y="64" width="125" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="c134" value="" style="html=1;endArrow=block;endFill=0;endSize=12;strokeWidth=1.3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2280" y="40" as="sourcePoint"/>
+            <mxPoint x="2340" y="40" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c135" value="extends" style="text;html=1;fontSize=13;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2348" y="28" width="140" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="c136" value="" style="html=1;endArrow=block;endFill=0;endSize=12;dashed=1;strokeWidth=1.3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2280" y="76" as="sourcePoint"/>
+            <mxPoint x="2340" y="76" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c137" value="implements" style="text;html=1;fontSize=13;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2348" y="64" width="140" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="c138" value="" style="html=1;endArrow=open;endSize=9;strokeWidth=1.3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2495" y="40" as="sourcePoint"/>
+            <mxPoint x="2555" y="40" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c139" value="uses" style="text;html=1;fontSize=13;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2563" y="28" width="140" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="c140" value="" style="html=1;endArrow=open;endSize=9;dashed=1;strokeWidth=1.3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2495" y="76" as="sourcePoint"/>
+            <mxPoint x="2555" y="76" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c141" value="creates" style="text;html=1;fontSize=13;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2563" y="64" width="140" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="c142" value="" style="html=1;startArrow=diamondThin;startFill=0;startSize=14;endArrow=open;endSize=9;strokeWidth=1.3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2710" y="40" as="sourcePoint"/>
+            <mxPoint x="2770" y="40" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c143" value="has (aggregation)" style="text;html=1;fontSize=13;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2778" y="28" width="140" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="c144" value="" style="html=1;startArrow=diamondThin;startFill=1;startSize=14;endArrow=open;endSize=9;strokeWidth=1.3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2710" y="76" as="sourcePoint"/>
+            <mxPoint x="2770" y="76" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c145" value="owns (composition)" style="text;html=1;fontSize=13;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2778" y="64" width="140" height="24" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

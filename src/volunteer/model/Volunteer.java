@@ -1,7 +1,5 @@
 package volunteer.model;
 
-import com.fasterxml.jackson.annotation.JsonAutoDetect;
-
 import user.model.User;
 
 import java.time.LocalDateTime;
@@ -9,10 +7,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,
-        getterVisibility = JsonAutoDetect.Visibility.NONE,
-        isGetterVisibility = JsonAutoDetect.Visibility.NONE,
-        setterVisibility = JsonAutoDetect.Visibility.NONE)
 public class Volunteer extends User {
     private static final long serialVersionUID = 1L;
 
@@ -96,6 +90,6 @@ public class Volunteer extends User {
 
     @Override
     public String toString() {
-        return "#" + userId + " " + name;
+        return name;
     }
 }

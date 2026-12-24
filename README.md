@@ -1,227 +1,92 @@
 # Non-Profit Organization Management System
 
-A Java Swing desktop application designed for non-profit organizations to manage **Beneficiary Assistance**, **Donations**, **Volunteers**, and **Resource Inventory**. The system has a login screen with a separate interface for each user type (**Admin, Donor, Volunteer, Beneficiary**), full CRUD operations, automated inventory synchronization from donations, payment strategy implementations, and local persistence powered by a single, thread-safe JSON database.
+Design Patterns project, Team 24. A Java Swing desktop program to manage donations, beneficiaries, volunteers, events and messages.
 
----
+## How to run
 
-## 🛠️ Tech Stack & Key Concepts
+Use a full JDK with Swing. The project was tested with OpenJDK 21. The code targets Java 17 or newer.
 
-- **Language:** Java 17+
-- **GUI Framework:** Java Swing (`JFrame`, `JTabbedPane`, `JSplitPane`, `JTable`)
-- **Persistence:** Local JSON file storage via Jackson (`jackson-databind`)
-- **Architecture:** Model-View-Controller (MVC) Pattern
-- **Design Patterns:** Strategy, Decorator, Factory, Singleton, Observer, Repository and MVC (see the [Design Pattern Map](#-design-pattern-map))
-
----
-
-## 🧩 Design Pattern Map
-
-| Pattern | Module | Classes | What it does in the app |
-| :--- | :--- | :--- | :--- |
-| **Strategy** | Donation | `IPaymentStrategy` (strategy interface); `CashPayment`, `CreditCardPayment`, `DebitCardPayment`, `CheckPayment`, `InKindPayment` (concrete strategies); `Donation` (context, can swap via `setPaymentStrategy()`) | Each donation is processed by the payment method the donor picks in **+ Record Donation**. |
-| **Decorator** | Donation | `PaymentDecorator` (abstract decorator, wraps any `IPaymentStrategy`); `FeeCoveredPayment` (concrete decorator); applied in `DonationPanel` | For **card** donations the donor can choose to cover a 3% processing fee. The decorator adds the fee before calling the wrapped card payment and appends "(+3% fee covered)" to the method name, without changing any payment class. |
-| **Factory** | Volunteer | `VolunteerTaskFactory.createTask(type, ...)` builds `FundraiserTask`, `WorkshopTask` or `OutreachTask` (subclasses of abstract `VolunteerTask`); called by `VolunteerService` | Used when the admin creates a task in **Volunteer Management → Tasks**. |
-| **Singleton** | Database | `JsonRepository`: private constructor + `JsonRepository.getInstance()` | Exactly one database object is created (from `data/database.json`) and shared by every module and every login session. |
-| **Observer** | Database + all UI panels | Subject: `JsonRepository` (`registerObserver`, `removeObserver`, `notifyObservers`). Observer interface: `DatabaseObserver` (`databaseChanged()`). Concrete observers: `DonationPanel`, `BeneficiaryPanel`, `VolunteerPanel`. Wiring: `Main.observe(...)` | After every saved change the database notifies all open screens, which refresh themselves. Example: an in-kind donation appears immediately in **Beneficiary Management → Inventory & Aid**. Screens unregister when their window closes or the user logs out. |
-| **Repository** | Volunteer | `VolunteerRepository` (interface), `JsonVolunteerRepository` (implementation over `JsonRepository`) | Volunteer business logic does not depend on how data is stored. |
-| **MVC** | Donation, Beneficiary, Volunteer | `model/` classes, `view/*Panel`, `controller/*Controller`, `service/*Service` | Views only call controllers; controllers delegate to services; services read/write the database. |
-
-> The full class diagram of the project is in `UML.drawio` (editable in draw.io) and `UML Image.png`.
-
----
-
-## 👥 User Types & Interfaces
-
-On start-up a **Login** dialog asks which user type you are. Every window has a **Log out** button that returns to the login screen.
-
-| User type | How to log in | What they see | CRUD |
-| :--- | :--- | :--- | :--- |
-| **Admin** | Password `admin` (constant `ADMIN_PASSWORD` in `Main.java`) | All three management modules as tabs: Donation, Beneficiary, Volunteer | Full CRUD on donors, donations, beneficiaries, needs, requests, resources, distributions, services, impact, volunteers, tasks, assignments and hours |
-| **Donor** | Pick your donor account or **+ Create new account** | **My Donor Account**: own profile and own donations only | **C** record a donation · **R** own donations, receipts, tax statement · **U** edit profile · **D** delete account |
-| **Volunteer** | Pick your volunteer account or **+ Create new account** | **My Profile**, **My Assignments & Hours**, **History & Certificates** (own data only) | **C** add skills / availability, log hours · **R** own assignments & history · **U** edit profile, accept / decline assignments · **D** remove skills / slots, deactivate account |
-| **Beneficiary** | Pick your beneficiary account or **+ Create new account** | **My Profile** and **Needs & Requests** (own data only) | **C** needs assessments, resource / service requests · **R** own requests & assistance history · **U** edit profile · **D** cancel requests, delete account |
-
-Each personal interface reuses the same panel class as the admin view, with an optional user ID (`DonationPanel(controller, donorId)`, `VolunteerPanel(controller, volunteerId)`, `BeneficiaryPanel(controller, beneficiaryId)`) that filters the data and hides admin-only buttons.
-
----
-
-## 📁 Package & Directory Structure
-
-```text
-src/
-├── database/                   # Central Persistence Layer
-│   ├── Database.java           # In-memory data store containing all domain maps & ID counters
-│   ├── JsonRepository.java     # Singleton + Observer subject; thread-safe read/write of database.json
-│   ├── DatabaseObserver.java   # Observer interface implemented by the UI panels
-│   └── JavaTimeJsonModule.java # Saves LocalDate / LocalTime / LocalDateTime as text (no extra library)
-├── beneficiary/                # Beneficiary & Inventory Module
-│   ├── controller/
-│   │   └── BeneficiaryController.java
-│   ├── model/
-│   │   ├── Beneficiary.java
-│   │   ├── NeedAssessment.java
-│   │   ├── AssistanceRequest.java
-│   │   ├── Resource.java
-│   │   ├── ResourceDistribution.java
-│   │   ├── ServiceRecord.java
-│   │   ├── ImpactRecord.java
-│   │   └── CrudMatrix.java
-│   ├── repository/
-│   │   └── BeneficiaryRepository.java  # legacy storage, not used by the app
-│   ├── service/
-│   │   ├── BeneficiaryService.java
-│   │   └── InventoryManager.java       # legacy singleton, not used by the app
-│   └── view/
-│       └── BeneficiaryPanel.java       # Observer; admin view or a single beneficiary's view
-├── donation/                   # Donation & Payment Module
-│   ├── controller/
-│   │   └── DonationController.java
-│   ├── model/
-│   │   ├── Donor.java
-│   │   ├── Donation.java               # Strategy context
-│   │   ├── IPaymentStrategy.java       # Strategy interface
-│   │   ├── CashPayment.java
-│   │   ├── CreditCardPayment.java
-│   │   ├── DebitCardPayment.java
-│   │   ├── CheckPayment.java
-│   │   ├── InKindPayment.java
-│   │   ├── PaymentDecorator.java       # Decorator (abstract)
-│   │   └── FeeCoveredPayment.java      # Decorator (concrete): donor covers 3% card fee
-│   ├── service/
-│   │   └── DonationService.java
-│   └── view/
-│       └── DonationPanel.java          # Observer; admin view or a single donor's view
-├── volunteer/                  # Volunteer Module (Factory Pattern)
-│   ├── controller/
-│   │   └── VolunteerController.java
-│   ├── model/
-│   │   ├── Volunteer.java, Skill.java, AvailabilitySlot.java
-│   │   ├── VolunteerTask.java (abstract), FundraiserTask.java, WorkshopTask.java, OutreachTask.java
-│   │   ├── VolunteerAssignment.java, VolunteerHourRecord.java, VolunteerCertificate.java
-│   │   └── TaskType, TaskStatus, AssignmentStatus, ApprovalStatus, VolunteerStatus, SkillLevel, CertificateType
-│   ├── service/
-│   │   ├── VolunteerTaskFactory.java      # Factory Pattern
-│   │   ├── VolunteerService.java
-│   │   ├── VolunteerRepository.java       # Repository interface
-│   │   ├── JsonVolunteerRepository.java   # saves to data/database.json
-│   │   └── VolunteerNotifier.java, ConsoleVolunteerNotifier.java
-│   └── view/
-│       └── VolunteerPanel.java            # Observer; admin view or a single volunteer's view
-├── user/model/                 # User base class & EventCoordinator (used as the admin/coordinator user)
-└── Main.java                   # Entry point: login screen, one window per user type, Observer wiring
-```
-
----
-
-## 🗄️ Database & Persistence Model
-
-All application data is centralized inside a single file located at `data/database.json`, managed by the **Singleton** `JsonRepository.getInstance()`. Every change is saved to disk immediately and then broadcast to the open screens (**Observer**).
-
-### 1. Centralized ID Sequence
-Human user profiles share a unified sequential counter (`nextUserId`) to ensure clean sequential identification:
-- **Donors, Beneficiaries & Volunteers:** Shared `nextUserId` counter (IDs: 1, 2, 3, 4...).
-- **Volunteer records** (skills, availability slots, tasks, assignments, hours, certificates) use `nextId`.
-- **Transactions & Inventory:** `nextId` and `nextDonationId` manage internal inventory allocations and donation records.
-
-### 2. Automated Inventory Integration
-When an **In-Kind** or **Financial Donation** is processed:
-1. `DonationService` validates and processes the transaction via the selected `IPaymentStrategy` (possibly wrapped by `FeeCoveredPayment`).
-2. Upon success, the service automatically injects the contributed items or financial funds directly into the `Resource` inventory managed by `BeneficiaryService`.
-3. Inventory items immediately become available for distribution to beneficiaries, and the inventory screen refreshes automatically.
-
-### 3. Reliable Reloading
-All saved classes (donations, payment methods including decorated ones, needs assessments, requests, distributions, services and impact records) have a constructor Jackson can use, so `database.json` loads correctly on every start.
-
----
-
-## 💳 Payment Strategy & Decorator
-
-The `donation.model` package implements the **Strategy Pattern** for handling diverse payment methods:
-
-| Strategy Class | Description |
-| :--- | :--- |
-| `CashPayment` | Processes direct cash contributions. |
-| `CreditCardPayment` | Captures card transaction IDs. |
-| `DebitCardPayment` | Captures debit authorization IDs. |
-| `CheckPayment` | Stores check numbers and bank issuing details. |
-| `InKindPayment` | Accepts physical items (e.g., Clothing, Food, Supplies) with unit quantities and estimated valuations. |
-
-On top of these, the **Decorator Pattern** adds optional behaviour without changing the strategy classes:
-
-| Decorator Class | Wraps | Description |
+| | Start the program | Run the tests |
 | :--- | :--- | :--- |
-| `PaymentDecorator` | any `IPaymentStrategy` | Abstract base that forwards `ProcessPayment()` and `getMethodName()` to the wrapped payment. |
-| `FeeCoveredPayment` | `CreditCardPayment`, `DebitCardPayment` | Charges the donation amount **plus 3%** so the charity receives the full donation; shown as e.g. "Credit Card (+3% fee covered)" in the table and receipt. |
+| Windows | double-click `run.bat` | `.\run.bat test` |
+| Mac or Linux | `sh run.sh` | `sh run.sh test` |
+| IntelliJ | open this folder, then run `src/Main.java` | run a class in `tests/` |
 
----
+Always extract the zip into a new, empty place. Extracting over an older copy mixes old and new files, and the old ones do not compile.
 
-## 🚀 How to Run the Application
+In IntelliJ, select your installed JDK under File > Project Structure > Project. Run from the folder containing `data` and `lib`. Both test launchers run ProjectTest, DonationProxyTest, EventFlowTest and Phase2Test in separate processes using temporary data.
 
-### Prerequisites
-- JDK 17 or higher installed
-- Maven or Gradle (or IDE library importer for Jackson dependencies)
+## Users
 
-### Required Jackson Dependencies
-If using **Maven** (`pom.xml`), ensure `jackson-databind` is included:
-```xml
-<dependency>
-    <groupId>com.fasterxml.jackson.core</groupId>
-    <artifactId>jackson-databind</artifactId>
-    <version>2.17.0</version>
-</dependency>
-```
+| User | How to log in | What they can do |
+| :--- | :--- | :--- |
+| Admin | password `admin` | Manage everything |
+| Donor | choose or create an account | Donate, see own receipts, sign up for events |
+| Volunteer | choose or create an account | Accept tasks, log hours, see certificates, sign up for events |
+| Beneficiary | choose or create an account | Ask for help, follow requests, sign up for events |
 
-### Running the Application
+## Demonstration
 
-1. **Desktop GUI Mode (Default):** compile, then run.
-   ```bash
-   javac -cp "libs/*" -d out $(find src -name "*.java")
-   ```
-   ```bash
-   java -cp "out:libs/*" Main
-   ```
-   (On Windows use `;` instead of `:` in the classpath.)
+The bundled database contains fictional examples. Payments and external communication use local simulators. Email, SMS and public posts appear in the application and console. No live transaction, external delivery or social platform account is involved. The role picker and fixed administrator password are intended for a classroom demo.
 
-2. **Console Strategy Demo Mode:** runs the payment strategy demonstration in the terminal without launching the Swing GUI.
-   ```bash
-   java -cp "out:libs/*" Main --donation-demo
-   ```
+1. Open Dashboard as Admin. Two pending hour records belong to Mona Adel. Select both in Volunteer hours, approve together, then use Undo and Redo before issuing a certificate. A queued record must be run or discarded first. The decision log and queue survive a restart. Undo, redo and pinned selections belong to the current session.
+2. Choose Mona under Volunteer and accept Book collection. As Admin, start the task under Tasks to display the outreach instructions. Mark the accepted assignment as completed in Assignments, then finish the task. For a new example, use today’s date and add matching availability first.
+3. Under Requests, give Nour Ali the remaining six notebooks. The inventory and the request status update together. Open Impact to record an outcome.
+4. Open Donations > Summary and select a date range including December 2026. Compare each donor’s My donations list. Receipts, tax statements and attendance reports can be printed using the desktop print dialog.
+5. In Events, select Winter book drive and send a reminder. Open Tickets to check in a registered attendee, then use Events > Attendance. This example runs from 23 December 2026 to 23 January 2027. For a later demo create a current event with a start in the past and an end in the future.
 
----
+### Rules for hours
 
-## 🖥️ Feature Walkthrough
+Start the task before recording time or completing an assignment. Log the work date within the scheduled dates, up to today. Pending and approved hours together cannot exceed the assignment duration or 24 hours per volunteer per day. Rejected entries release their time. Undo protects previously issued certificates.
 
-### 0. Login & User Interfaces
-- **Login:** choose Admin (password `admin`), Donor, Volunteer or Beneficiary; non-admin users pick their account or create a new one.
-- **Per-user windows:** donors, volunteers and beneficiaries only see and edit their own data; the admin sees everything.
-- **Log out:** returns to the login screen; the window's screens stop observing the database.
+## Command in Volunteer hours
 
-### 1. Donor & Donation Management Tab
-- **Register Donors:** Capture donor name, contact details, and Tax ID/SSN.
-- **Record Donations:** Select a registered donor and choose a payment strategy (Cash, Credit Card, Debit Card, Check, In-Kind).
-- **Cover the Processing Fee (Decorator):** for card donations, optionally add a 3% fee paid by the donor.
-- **Print Official Receipts:** Generate structured receipt documents detailing payment method, donor info, and item breakdown for in-kind gifts.
-- **Annual Tax Deduction Statements:** Produce consolidated annual tax statements for individual donors showing total tax-deductible contributions for any selected tax year.
+The controller assigns Approve to the on button and Reject to the off button in each slot. SELECTED uses the current table selection. PINNED remembers the chosen records after the selection changes. NoCommand handles an empty slot without adding a log entry or undo step. A single record uses a concrete command. Multiple records use a MacroCommand that undoes in reverse order. The invoker keeps undo and redo stacks. CommandLog saves each completed decision and CommandQueue holds decisions for later execution.
 
-### 2. Beneficiary Management Tab
-- **Register & Search Beneficiaries:** Search by name, ID, or contact number. Change assistance status.
-- **Needs Assessments & Assistance Requests:** Log resource or service requests linked to specific beneficiaries.
-- **Inventory & Aid Distribution:** Deduct resources from inventory to fulfill active assistance requests.
-- **Services & Impact Tracking:** Record delivered program outcomes and generate historical impact summaries.
-- **CRUD Matrix View:** Inspect module requirements mapped against system entities.
+## Where each design pattern is
 
-### 3. Volunteer Management Tab
-- **Volunteers:** Register, update, search (name, email, phone, skill) and deactivate volunteers; manage skills and weekly availability.
-- **Tasks:** Create Fundraiser, Workshop and Outreach tasks through `VolunteerTaskFactory`, optionally linked to an event.
-- **Assignments & Hours:** Assign volunteers only when they have the required skills, are available and have no overlapping task; volunteers accept or decline; hours are logged and approved by a coordinator (never by the volunteer).
-- **History & Certificates:** View each volunteer's assignments and approved hours; issue participation or hours-milestone certificates.
+Search the source for `DESIGN PATTERN:` to find the main classes and their roles.
 
----
+| Pattern | Folder in `src/` | Classes and roles | Where to show it in the program |
+| :--- | :--- | :--- | :--- |
+| **Command** | `volunteer/command` | `Command` (interface), `ApproveHoursCommand` and `RejectHoursCommand` (concrete commands), `MacroCommand` (several commands as one), `NoCommand` (empty slot), `CommandInvoker` (on/off slots, undo and redo), `CommandLog` (logging), `CommandQueue` (run later). Receiver: `VolunteerService`. Client: `VolunteerController` | Admin > Volunteer hours. Select two pending rows and click Approve (macro), then Undo, Redo, Decision log |
+| **State** | `volunteer/state` | `VolunteerAssignment` (context), `AssignmentState` (state), `PendingState`, `AcceptedState`, `DeclinedState`, `CompletedState`, `CancelledState` | Volunteer > My assignments > Accept. Admin > Tasks > Start. Admin > Assignments > Mark as completed |
+| **Template Method** | `volunteer/template` | `VolunteerTask.startTask()` (template method), `startInstructions()` (abstract step), `extraInstructions()` (hook), `FundraiserTask`, `WorkshopTask`, `OutreachTask` | Admin > Tasks > Start. The report is different for each task type |
+| **Factory** | `volunteer/factory`, `communication/factory` | `VolunteerTaskFactory`, `CommunicationChannelFactory` | Admin > Tasks > Add task. Admin > Messages > New message |
+| **Adapter** | `communication/adapter` | `CommunicationChannel` (target), `EmailChannelAdapter`, `SmsChannelAdapter`, `SocialMediaChannelAdapter` (adapters), `SmtpEmailClient`, `SmsGatewayApi`, `SocialMediaApi` (adaptees) | Admin > Messages. Send by email, then by SMS |
+| **Facade** | `facade` | `AdminDashboardFacade` in front of the five services | Admin > Dashboard |
+| **Proxy** | `donation/proxy` | `DonationAccess` (subject), `DonationProxy` (protection proxy), `donation/service/DonationService` (real subject) | A donor sees only their own donations; the admin sees all |
+| **Strategy** | `donation/strategy` | `IPaymentStrategy`, `CashPayment`, `CreditCardPayment`, `DebitCardPayment`, `CheckPayment`, `InKindPayment`. Context: `donation/model/Donation` | Donations > Add donation > Payment method |
+| **Decorator** | `donation/decorator` | `PaymentDecorator`, `FeeCoveredPayment` | Add donation with a card, and tick "Donor also pays the 3% card fee" |
+| **Singleton** | `database` | `JsonRepository.getInstance()` | One database object for the whole program |
+| **Observer** | `database`, `ui` | `JsonRepository` (subject), `DatabaseObserver` (observer), `ui/Page` (concrete observer) | Record a donation, then open Inventory: it is already updated |
 
-## ✅ Testing the Patterns in the UI
+## Folders
 
-- **Observer:** log in as Admin, record an **In-Kind** donation in Donation Management, then open **Beneficiary Management → Inventory & Aid**. The new item is already listed; the screen was refreshed by `databaseChanged()`, not by clicking the tab.
-- **Singleton:** the console prints "Successfully loaded persistent database" only once, even after logging out and in as other users; data entered by one user type is visible to the others and survives a restart.
-- **Decorator:** record a **Credit Card** donation of 100 and answer **Yes** to the fee question. The Payment Method shows "Credit Card (+3% fee covered)" and the console shows a $103.00 charge. Cash, Check and In-Kind donations are not offered the fee.
-- **Strategy:** record donations with each payment method; each one is processed by its own strategy class.
-- **Factory:** create a Fundraiser, Workshop and Outreach task; the Type and Details columns show the class built by the factory.
+Each module (`donation`, `beneficiary`, `volunteer`, `event`, `communication`) follows MVC:
+`model` holds the data, `view` holds the screens, `controller` connects a screen to the service, and `service` holds the rules.
+
+| Folder | What is inside |
+| :--- | :--- |
+| `src/app` | Login, main window, and the menu of each user |
+| `src/ui` | Shared parts of all screens: list page, profile page, form |
+| `src/database` | Saves and loads `data/database.json` |
+| `tests` | Automatic tests. They use a temporary database, not yours |
+| `docs` | Open the editable class diagram `ClassDiagram.drawio` in diagrams.net |
+
+## CRUD table of the beneficiary module
+
+C = create, R = read, U = update, D = delete. Help records are history, so they are never deleted.
+
+| Requirement | Beneficiary | NeedAssessment | AssistanceRequest | Resource | ResourceDistribution | ServiceRecord | ImpactRecord |
+| :--- | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
+| BEN-01 Register beneficiary | C | | | | | | |
+| BEN-02 View, search, update, delete profile | RUD | | | | | | |
+| BEN-03 Record needs assessment | R | CR | | | | | |
+| BEN-04 Create, track and cancel requests | R | | CRU | R | | | |
+| BEN-05 Distribute resources | R | | RU | RU | CR | | |
+| BEN-06 Record delivered services | R | | RU | | | CR | |
+| BEN-07 View assistance history | R | R | R | R | R | R | R |
+| BEN-08 Manage inventory | | | | CRUD | | | |
+| BEN-09 Monitor program impact | R | R | R | | R | R | CR |
+| BEN-10 Change needs status | U | | | | | | |

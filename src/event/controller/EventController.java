@@ -4,46 +4,52 @@ import communication.model.RecipientContact;
 import event.model.Event;
 import event.model.EventRegistration;
 import event.service.EventService;
+
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeParseException;
-import java.time.format.ResolverStyle;
 import java.util.List;
 
+/** MVC Controller for events and tickets. */
 public final class EventController {
     private final EventService service;
-    public static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("uuuu-MM-dd HH:mm")
-            .withResolverStyle(ResolverStyle.STRICT);
 
     public EventController(EventService service) { this.service = service; }
 
-    public boolean admin() { return service.admin(); }
     public List<Event> events() { return service.events(); }
-    public List<EventRegistration> tickets(Event event) { return service.tickets(event.id()); }
+    public List<EventRegistration> tickets() { return service.tickets(); }
     public int remaining(Event event) { return service.remaining(event); }
     public List<RecipientContact> attendees() { return service.attendees(); }
 
-    public Event save(int id, String title, String type, String location, String description,
-                      String start, String end, String capacity) {
-        try {
-            return service.save(new Event(id, title.trim(), type.trim(), location.trim(), description.trim(),
-                    LocalDateTime.parse(start.trim(), TIME), LocalDateTime.parse(end.trim(), TIME),
-                    Integer.parseInt(capacity.trim()), Event.Status.SCHEDULED));
-        } catch (DateTimeParseException error) {
-            throw new IllegalArgumentException("Use a valid date and time, e.g. 2027-03-21 14:30.");
-        } catch (NumberFormatException error) {
-            throw new IllegalArgumentException("Capacity must be a whole number.");
-        }
+    public Event getEvent(int id) {
+        return events().stream().filter(e -> e.id() == id).findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Event not found."));
     }
 
-    public String register(Event event, RecipientContact person) {
-        EventRegistration ticket = admin()
-                ? service.register(event.id(), person.getRole(), person.getId())
-                : service.registerSelf(event.id());
-        return "Registered " + ticket.name() + ". Ticket " + ticket.ticket();
+    /** An ID of zero creates a new event. */
+    public Event save(int id, String title, String type, String location, String description,
+                      LocalDateTime start, LocalDateTime end, int capacity) {
+        return service.save(new Event(id, title, type, location, description, start, end,
+                capacity, Event.Status.SCHEDULED));
+    }
+
+    public EventRegistration registerSelf(Event event) { return service.registerSelf(event.id()); }
+
+    public EventRegistration register(Event event, RecipientContact person) {
+        return service.register(event.id(), person.getRole(), person.getId());
     }
 
     public void withdraw(EventRegistration ticket) { service.withdraw(ticket.id()); }
+    public String attendanceReport(Event event) {
+        if (!service.admin()) throw new SecurityException("Administrator access required.");
+        List<EventRegistration> registered = tickets().stream().filter(t -> t.eventId() == event.id()).toList();
+        long present = registered.stream().filter(EventRegistration::attended).count();
+        StringBuilder report = new StringBuilder(event.title() + "  " + event.start() + "\n");
+        report.append("Checked in ").append(present).append(" of ").append(registered.size()).append("\n\n");
+        for (EventRegistration ticket : registered)
+            report.append(ticket.ticket()).append("  ").append(ticket.name())
+                    .append(ticket.attended() ? "  Present" : "  No check-in").append("\n");
+        return report.toString();
+    }
+
     public void checkIn(EventRegistration ticket) { service.checkIn(ticket.id()); }
     public void undoCheckIn(EventRegistration ticket) { service.undoCheckIn(ticket.id()); }
     public String remind(Event event) { return service.remind(event.id()); }

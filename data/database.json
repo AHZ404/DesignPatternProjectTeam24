@@ -1,0 +1,298 @@
+[ "database.Database", {
+  "nextUserId" : 5,
+  "nextId" : 17,
+  "nextDonationId" : 3,
+  "nextMessageId" : 5,
+  "beneficiaries" : [ "java.util.LinkedHashMap", {
+    "3" : {
+      "id" : 3,
+      "name" : "Nour Ali",
+      "contact" : "01000000003",
+      "address" : "Cairo",
+      "status" : "IN_PROGRESS"
+    }
+  } ],
+  "needs" : [ "java.util.LinkedHashMap", {
+    "3" : {
+      "id" : 3,
+      "beneficiaryId" : 3,
+      "resourceNeeds" : "Writing supplies",
+      "serviceNeeds" : "Tutoring",
+      "notes" : "New school term",
+      "createdAt" : "2026-12-24 18:02:16"
+    }
+  } ],
+  "requests" : [ "java.util.LinkedHashMap", {
+    "4" : {
+      "id" : 4,
+      "beneficiaryId" : 3,
+      "resourceId" : 2,
+      "quantity" : 10,
+      "fulfilledQuantity" : 4,
+      "type" : "RESOURCE",
+      "description" : "Study group",
+      "createdAt" : "2026-12-24 18:02:16",
+      "status" : "IN_PROGRESS"
+    }
+  } ],
+  "resources" : [ "java.util.LinkedHashMap", {
+    "1" : {
+      "id" : 1,
+      "stock" : 12500,
+      "name" : "Funds (Credit Card (+3% fee covered))",
+      "category" : "FINANCIAL_CENTS"
+    },
+    "2" : {
+      "id" : 2,
+      "stock" : 36,
+      "name" : "Notebooks",
+      "category" : "School supplies"
+    }
+  } ],
+  "distributions" : [ "java.util.LinkedHashMap", {
+    "5" : {
+      "id" : 5,
+      "beneficiaryId" : 3,
+      "resourceId" : 2,
+      "quantity" : 4,
+      "requestId" : 4,
+      "notes" : "First delivery",
+      "createdAt" : "2026-12-24 18:02:16"
+    }
+  } ],
+  "services" : [ "java.util.LinkedHashMap", { } ],
+  "impacts" : [ "java.util.LinkedHashMap", { } ],
+  "donors" : [ "java.util.LinkedHashMap", {
+    "1" : [ "donation.model.Donor", {
+      "donorId" : 1,
+      "name" : "Salma Hassan",
+      "email" : "salma@example.org",
+      "phone" : "",
+      "taxId" : "DEMO-A"
+    } ],
+    "2" : [ "donation.model.Donor", {
+      "donorId" : 2,
+      "name" : "Omar Nabil",
+      "email" : "omar@example.org",
+      "phone" : "01000000002",
+      "taxId" : "DEMO-B"
+    } ]
+  } ],
+  "donations" : [ "java.util.LinkedHashMap", {
+    "1" : [ "donation.model.Donation", {
+      "donationId" : 1,
+      "donorId" : 1,
+      "amount" : 125.0,
+      "donationDate" : [ "java.util.Date", 1798128136717 ],
+      "status" : "COMPLETED",
+      "paymentStrategy" : [ "donation.decorator.FeeCoveredPayment", {
+        "wrapped" : [ "donation.strategy.CreditCardPayment", {
+          "transactionId" : "CARD-DEMO-01"
+        } ]
+      } ],
+      "resourceId" : 1
+    } ],
+    "2" : [ "donation.model.Donation", {
+      "donationId" : 2,
+      "donorId" : 2,
+      "amount" : 80.0,
+      "donationDate" : [ "java.util.Date", 1798128136741 ],
+      "status" : "COMPLETED",
+      "paymentStrategy" : [ "donation.strategy.InKindPayment", {
+        "itemName" : "Notebooks",
+        "itemCategory" : "School supplies",
+        "unitQuantity" : 40
+      } ],
+      "resourceId" : 2
+    } ]
+  } ],
+  "volunteers" : [ "java.util.LinkedHashMap", {
+    "4" : [ "volunteer.model.Volunteer", {
+      "userId" : 4,
+      "name" : "Mona Adel",
+      "email" : "mona@example.org",
+      "phone" : "01000000004",
+      "preferences" : [ "java.util.ArrayList", [ "Workshop" ] ],
+      "status" : "ACTIVE",
+      "skills" : [ "java.util.ArrayList", [ [ "volunteer.model.Skill", {
+        "skillId" : 6,
+        "name" : "Teaching",
+        "level" : "EXPERT",
+        "certified" : true
+      } ] ] ],
+      "availability" : [ "java.util.ArrayList", [ [ "volunteer.model.AvailabilitySlot", {
+        "slotId" : 7,
+        "day" : "WEDNESDAY",
+        "startTime" : "08:00",
+        "endTime" : "18:00"
+      } ] ] ],
+      "approvedHours" : 0.0
+    } ]
+  } ],
+  "volunteerTasks" : [ "java.util.LinkedHashMap", {
+    "8" : [ "volunteer.template.WorkshopTask", {
+      "taskId" : 8,
+      "title" : "Math tutoring",
+      "description" : "",
+      "startTime" : "2026-12-23T09:00",
+      "endTime" : "2026-12-23T12:00",
+      "location" : "",
+      "requiredSkills" : [ "java.util.ArrayList", [ "Teaching" ] ],
+      "maxVolunteers" : 1,
+      "status" : "IN_PROGRESS",
+      "eventId" : null,
+      "activeAssignments" : 1,
+      "topic" : "Fractions",
+      "materials" : [ "java.util.ArrayList", [ "Paper", "Markers" ] ]
+    } ],
+    "15" : [ "volunteer.template.OutreachTask", {
+      "taskId" : 15,
+      "title" : "Book collection",
+      "description" : "",
+      "startTime" : "2026-12-23T14:00",
+      "endTime" : "2026-12-23T16:00",
+      "location" : "",
+      "requiredSkills" : [ "java.util.ArrayList", [ ] ],
+      "maxVolunteers" : 1,
+      "status" : "FULL",
+      "eventId" : 12,
+      "activeAssignments" : 1,
+      "targetArea" : "Cairo",
+      "communityGroup" : "School partners"
+    } ]
+  } ],
+  "volunteerAssignments" : [ "java.util.LinkedHashMap", {
+    "9" : [ "volunteer.state.VolunteerAssignment", {
+      "assignmentId" : 9,
+      "volunteerId" : 4,
+      "taskId" : 8,
+      "role" : "Tutor",
+      "status" : "ACCEPTED",
+      "assignedAt" : "2026-12-24T18:02:16.816823917",
+      "assignedById" : 0
+    } ],
+    "16" : [ "volunteer.state.VolunteerAssignment", {
+      "assignmentId" : 16,
+      "volunteerId" : 4,
+      "taskId" : 15,
+      "role" : "Host",
+      "status" : "PENDING",
+      "assignedAt" : "2026-12-24T18:02:16.846342392",
+      "assignedById" : 0
+    } ]
+  } ],
+  "volunteerHours" : [ "java.util.LinkedHashMap", {
+    "10" : [ "volunteer.model.VolunteerHourRecord", {
+      "recordId" : 10,
+      "assignmentId" : 9,
+      "volunteerId" : 4,
+      "date" : "2026-12-23",
+      "hours" : 1.0,
+      "approvalStatus" : "PENDING",
+      "approvedById" : null
+    } ],
+    "11" : [ "volunteer.model.VolunteerHourRecord", {
+      "recordId" : 11,
+      "assignmentId" : 9,
+      "volunteerId" : 4,
+      "date" : "2026-12-23",
+      "hours" : 1.5,
+      "approvalStatus" : "PENDING",
+      "approvedById" : null
+    } ]
+  } ],
+  "volunteerCertificates" : [ "java.util.LinkedHashMap", { } ],
+  "events" : [ "java.util.LinkedHashMap", {
+    "12" : {
+      "id" : 12,
+      "title" : "Winter book drive",
+      "type" : "Outreach",
+      "location" : "Community centre",
+      "description" : "Collect and sort textbooks.",
+      "start" : "2026-12-23T00:00",
+      "end" : "2027-01-23T18:00",
+      "capacity" : 20,
+      "status" : "SCHEDULED"
+    }
+  } ],
+  "registrations" : [ "java.util.LinkedHashMap", {
+    "13" : {
+      "id" : 13,
+      "eventId" : 12,
+      "role" : "DONOR",
+      "userId" : 1,
+      "name" : "Salma Hassan",
+      "registeredAt" : "2026-12-24T18:02:16.838640951",
+      "attended" : false
+    },
+    "14" : {
+      "id" : 14,
+      "eventId" : 12,
+      "role" : "BENEFICIARY",
+      "userId" : 3,
+      "name" : "Nour Ali",
+      "registeredAt" : "2026-12-24T18:02:16.839878064",
+      "attended" : false
+    }
+  } ],
+  "messages" : [ "java.util.LinkedHashMap", {
+    "1" : [ "communication.model.Message", {
+      "messageId" : 1,
+      "inboxKey" : "VOLUNTEER:4",
+      "senderName" : "Volunteer team",
+      "recipientName" : "Mona Adel",
+      "recipientContact" : "mona@example.org",
+      "recipientRole" : "VOLUNTEER",
+      "channel" : "EMAIL",
+      "subject" : "Welcome",
+      "body" : "Your volunteer registration is confirmed. Your volunteer ID is 4.",
+      "status" : "SENT",
+      "sentAt" : [ "java.util.Date", 1798128136793 ],
+      "providerResponse" : "OK: Email queued via smtp.ngo-org.local to mona@example.org"
+    } ],
+    "2" : [ "communication.model.Message", {
+      "messageId" : 2,
+      "inboxKey" : "VOLUNTEER:4",
+      "senderName" : "Volunteer team",
+      "recipientName" : "Mona Adel",
+      "recipientContact" : "mona@example.org",
+      "recipientRole" : "VOLUNTEER",
+      "channel" : "EMAIL",
+      "subject" : "New assignment",
+      "body" : "You have been asked to join 'Math tutoring' on 2026-12-23T09:00 as Tutor. Please accept or decline.",
+      "status" : "SENT",
+      "sentAt" : [ "java.util.Date", 1798128136823 ],
+      "providerResponse" : "OK: Email queued via smtp.ngo-org.local to mona@example.org"
+    } ],
+    "3" : [ "communication.model.Message", {
+      "messageId" : 3,
+      "inboxKey" : "VOLUNTEER:4",
+      "senderName" : "Volunteer team",
+      "recipientName" : "Mona Adel",
+      "recipientContact" : "mona@example.org",
+      "recipientRole" : "VOLUNTEER",
+      "channel" : "EMAIL",
+      "subject" : "New assignment",
+      "body" : "You have been asked to join 'Book collection' on 2026-12-23T14:00 as Host. Please accept or decline.",
+      "status" : "SENT",
+      "sentAt" : [ "java.util.Date", 1798128136847 ],
+      "providerResponse" : "OK: Email queued via smtp.ngo-org.local to mona@example.org"
+    } ],
+    "4" : [ "communication.model.Message", {
+      "messageId" : 4,
+      "inboxKey" : null,
+      "senderName" : "Team 24",
+      "recipientName" : "Public Audience",
+      "recipientContact" : "@community",
+      "recipientRole" : "PUBLIC",
+      "channel" : "SOCIAL_MEDIA",
+      "subject" : "Winter book drive",
+      "body" : "Bring a book to the community centre.",
+      "status" : "SENT",
+      "sentAt" : [ "java.util.Date", 1798128136851 ],
+      "providerResponse" : "OK: Published COMMUNITYSOCIAL-POST-1000 on CommunitySocial"
+    } ]
+  } ],
+  "pendingDecisions" : [ "java.util.ArrayList", [ ] ],
+  "decisionLog" : [ "java.util.ArrayList", [ ] ]
+} ]

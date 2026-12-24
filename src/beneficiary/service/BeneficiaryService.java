@@ -1,12 +1,19 @@
 package beneficiary.service;
 
-import beneficiary.model.*;
+import beneficiary.model.AssistanceRequest;
+import beneficiary.model.Beneficiary;
+import beneficiary.model.ImpactRecord;
+import beneficiary.model.NeedAssessment;
+import beneficiary.model.Resource;
+import beneficiary.model.ResourceDistribution;
+import beneficiary.model.ServiceRecord;
 import database.JsonRepository;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
+/** Business rules for beneficiaries, needs, requests, inventory, aid and impact. */
 public final class BeneficiaryService {
     private final JsonRepository repository;
     private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
@@ -185,8 +192,7 @@ public final class BeneficiaryService {
     }
 
     private static void requireOpen(AssistanceRequest request) {
-        if (request.getStatus() != AssistanceRequest.Status.PENDING
-                && request.getStatus() != AssistanceRequest.Status.IN_PROGRESS)
+        if (!AssistanceRequest.isOpen(request))
             throw new IllegalStateException("This request is already " + request.getStatus());
     }
 
@@ -217,7 +223,7 @@ public final class BeneficiaryService {
             Resource r = db.resources.get(resourceId);
             if (r == null) throw new IllegalArgumentException("Resource not found");
 
-            if (r.getStock() < quantity) throw new IllegalArgumentException("Insufficient stock: only " + r.getStock() + " available");
+            if (r.getStock() < quantity) throw new IllegalArgumentException("Not enough stock: only " + r.format(r.getStock()) + " available.");
 
             fulfill(db, requestId, beneficiaryId, AssistanceRequest.Type.RESOURCE, resourceId, quantity);
             db.resources.put(resourceId, new Resource(resourceId, r.getName(), r.getCategory(), r.getStock() - quantity));
@@ -265,12 +271,13 @@ public final class BeneficiaryService {
 
     public String history(int beneficiaryId) {
         return repository.read(db -> {
-            StringBuilder sb = new StringBuilder("Assistance History for Beneficiary #" + beneficiaryId + "\n\n");
+            StringBuilder sb = new StringBuilder("Assistance history: " + db.beneficiaries.get(beneficiaryId).getName() + "\n\n");
             sb.append("DISTRIBUTIONS:\n");
             for (ResourceDistribution d : db.distributions.values()) {
                 if (d.getBeneficiaryId() == beneficiaryId) {
-                    sb.append("- ").append(d.getCreatedAt()).append(": Resource #").append(d.getResourceId())
-                            .append(" x").append(d.getQuantity()).append("\n");
+                    Resource r = db.resources.get(d.getResourceId());
+                    sb.append("- ").append(d.getCreatedAt()).append(": ").append(r.getName())
+                            .append(" x ").append(r.format(d.getQuantity())).append("\n");
                 }
             }
             sb.append("\nSERVICES:\n");
@@ -285,7 +292,7 @@ public final class BeneficiaryService {
 
     public String impactSummary(int beneficiaryId) {
         return repository.read(db -> {
-            StringBuilder sb = new StringBuilder("Impact Summary for Beneficiary #" + beneficiaryId + "\n\n");
+            StringBuilder sb = new StringBuilder("Impact summary: " + db.beneficiaries.get(beneficiaryId).getName() + "\n\n");
             for (ImpactRecord i : db.impacts.values()) {
                 if (i.getBeneficiaryId() == beneficiaryId) {
                     sb.append("- ").append(i.getCreatedAt()).append(": ").append(i.getOutcome()).append("\n");
@@ -293,9 +300,5 @@ public final class BeneficiaryService {
             }
             return sb.toString();
         });
-    }
-
-    public List<CrudMatrix.Row> crudMatrix() {
-        return CrudMatrix.rows();
     }
 }

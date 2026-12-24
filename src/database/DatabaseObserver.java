@@ -1,6 +1,6 @@
 package database;
 
-/** Observer pattern: UI screens implement this and register with JsonRepository (the subject). */
+/** DESIGN PATTERN: Observer (Observer interface). Every screen implements it and registers with JsonRepository. */
 public interface DatabaseObserver {
     /** Called after every change saved to the database, so the screen can refresh itself. */
     void databaseChanged();

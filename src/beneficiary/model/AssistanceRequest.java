@@ -26,5 +26,8 @@ public final class AssistanceRequest implements Serializable {
     public int getFulfilledQuantity() { return fulfilledQuantity; }
     public String getDescription() { return description; }
     public Status getStatus() { return status; }
+    public static boolean isOpen(AssistanceRequest r) {
+        return r.status == Status.PENDING || r.status == Status.IN_PROGRESS;
+    }
     public String getCreatedAt() { return createdAt; }
 }

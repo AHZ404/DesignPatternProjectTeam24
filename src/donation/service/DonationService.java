@@ -1,475 +1,192 @@
 package donation.service;
 
 import beneficiary.model.Resource;
+import communication.model.RecipientRole;
 import database.JsonRepository;
-import donation.model.*;
+import donation.model.Donation;
+import donation.model.Donor;
+import donation.proxy.DonationAccess;
+import donation.strategy.IPaymentStrategy;
+import donation.strategy.InKindPayment;
 
-import java.util.*;
+import java.math.BigDecimal;
+import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Objects;
 
+/** DESIGN PATTERN: Proxy (Real Subject). Does the real donation work; screens reach it through DonationProxy. */
 public class DonationService implements DonationAccess {
-
+    private static final String LINE = "=========================================\n";
     private final JsonRepository repository;
 
     public DonationService(JsonRepository repository) {
         this.repository = Objects.requireNonNull(repository);
     }
 
-    // DONOR MANAGEMENT
+    // ---- Donors ----
 
     @Override
-    public Donor addDonor(String name, String email,
-                          String phone, String taxId) {
-
-        if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Donor name required");
-        }
-
+    public Donor addDonor(String name, String email, String phone, String taxId) {
+        requireName(name);
         return repository.update(db -> {
-
-            Donor donor = new Donor(
-                    db.nextUserId++,
-                    name.trim(),
-                    email.trim(),
-                    phone.trim(),
-                    taxId.trim()
-            );
-
+            Donor donor = new Donor(db.nextUserId++, name.trim(), email.trim(), phone.trim(), taxId.trim());
             db.donors.put(donor.getDonorId(), donor);
-
             return donor;
         });
     }
 
     @Override
     public List<Donor> listDonors() {
-
-        return repository.read(db ->
-                new ArrayList<>(db.donors.values())
-        );
+        return repository.read(db -> new ArrayList<>(db.donors.values()));
     }
 
     @Override
-    public void updateDonor(int donorId, String name,
-                            String email, String phone,
-                            String taxId) {
-
-        if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException(
-                    "Donor name required."
-            );
-        }
-
+    public void updateDonor(int donorId, String name, String email, String phone, String taxId) {
+        requireName(name);
         repository.update(db -> {
-
             Donor donor = db.donors.get(donorId);
-
-            if (donor == null) {
-                throw new IllegalArgumentException(
-                        "Donor not found ID: " + donorId
-                );
-            }
-
+            if (donor == null) throw new IllegalArgumentException("Donor not found.");
             donor.setName(name);
             donor.setEmail(email);
             donor.setPhone(phone);
             donor.setTaxId(taxId);
-
             return null;
         });
     }
 
     @Override
     public void deleteDonor(int donorId) {
-
         repository.update(db -> {
-
-            if (!db.donors.containsKey(donorId)) {
-                throw new IllegalArgumentException(
-                        "Donor not found ID: " + donorId
-                );
-            }
-
-            if (db.donations.values().stream()
-                    .anyMatch(d -> d.getDonorId() == donorId)) {
-
-                throw new IllegalStateException(
-                        "Keep this donor for receipt and tax history."
-                );
-            }
-
-            if (db.registrations.values().stream().anyMatch(r ->
-                    r.belongsTo(communication.model.RecipientRole.DONOR, donorId)))
-                throw new IllegalStateException("This account has event tickets. Keep it for attendance history.");
-            db.donors.remove(donorId);
-
+            if (db.donations.values().stream().anyMatch(d -> d.getDonorId() == donorId))
+                throw new IllegalStateException("This donor has donations. Keep the account for receipts and tax history.");
+            if (db.registrations.values().stream().anyMatch(r -> r.belongsTo(RecipientRole.DONOR, donorId)))
+                throw new IllegalStateException("This donor has event tickets. Keep the account for attendance history.");
+            if (db.donors.remove(donorId) == null) throw new IllegalArgumentException("Donor not found.");
             return null;
         });
     }
 
-    // DONATION MANAGEMENT AND INVENTORY
-
-    // Physical inventory uses units.
-    // Financial inventory uses cents.
-
-    private static int units(double amount,
-                             IPaymentStrategy method) {
-
-        if (!Double.isFinite(amount)
-                || amount <= 0
-                || method == null) {
-
-            throw new IllegalArgumentException(
-                    "Choose a payment method and enter a positive amount."
-            );
-        }
-
-        try {
-
-            var cents = java.math.BigDecimal
-                    .valueOf(amount)
-                    .movePointRight(2)
-                    .toBigIntegerExact();
-
-            return method instanceof InKindPayment item
-                    ? item.getUnitQuantity()
-                    : cents.intValueExact();
-
-        } catch (ArithmeticException ex) {
-
-            throw new IllegalArgumentException(
-                    "Use at most two decimal places and a supported amount."
-            );
-        }
+    private static void requireName(String name) {
+        if (name == null || name.isBlank()) throw new IllegalArgumentException("Enter the donor's name.");
     }
 
+    // ---- Donations ----
+
+    /** Processes the payment, then adds the money or items to the inventory so they can be given to beneficiaries. */
     @Override
-    public Donation recordDonation(int donorId,
-                                   double amount,
-                                   IPaymentStrategy method) {
-
-        int quantity = units(amount, method);
-
+    public Donation recordDonation(int donorId, double amount, IPaymentStrategy method) {
+        int quantity = stockQuantity(amount, method);
         return repository.update(db -> {
+            if (!db.donors.containsKey(donorId)) throw new IllegalArgumentException("Donor not found.");
 
-            if (!db.donors.containsKey(donorId)) {
-                throw new IllegalArgumentException(
-                        "Donor not found."
-                );
-            }
-
-            Donation donation = new Donation(
-                    db.nextDonationId,
-                    donorId,
-                    amount,
-                    new Date(),
-                    "PENDING",
-                    method
-            );
-
-            // Strategy Pattern
-            if (donation.processDonation()) {
-
+            Donation donation = new Donation(db.nextDonationId++, donorId, amount, new Date(), "PENDING", method);
+            if (donation.processDonation()) { // Strategy: the chosen payment method does the work
                 int id = db.nextId++;
-
-                Resource stock;
-
-                if (method instanceof InKindPayment item) {
-
-                    stock = new Resource(
-                            id,
-                            item.getItemName(),
-                            item.getItemCategory(),
-                            quantity
-                    );
-
-                } else {
-
-                    stock = new Resource(
-                            id,
-                            "Funds in cents ("
-                                    + method.getMethodName() + ")",
-                            "FINANCIAL_CENTS",
-                            quantity
-                    );
-                }
-
-                db.resources.put(id, stock);
-
+                db.resources.put(id, method instanceof InKindPayment item
+                        ? new Resource(id, item.getItemName(), item.getItemCategory(), quantity)
+                        : new Resource(id, "Funds (" + method.getMethodName() + ")", Resource.MONEY, quantity));
                 donation.setResourceId(id);
             }
-
-            db.donations.put(
-                    db.nextDonationId++,
-                    donation
-            );
-
+            db.donations.put(donation.getDonationId(), donation);
             return donation;
         });
     }
 
-    @Override
-    public List<Donation> listDonations() {
-
-        return repository.read(db ->
-                new ArrayList<>(db.donations.values())
-        );
+    /** Items are stocked in units and money is stocked in cents. */
+    private static int stockQuantity(double amount, IPaymentStrategy method) {
+        if (!Double.isFinite(amount) || amount <= 0 || method == null)
+            throw new IllegalArgumentException("Choose a payment method and enter an amount above zero.");
+        try {
+            int cents = BigDecimal.valueOf(amount).movePointRight(2).intValueExact();
+            return method instanceof InKindPayment item ? item.getUnitQuantity() : cents;
+        } catch (ArithmeticException ex) {
+            throw new IllegalArgumentException("Enter an amount with at most two decimal places.");
+        }
     }
 
     @Override
+    public List<Donation> listDonations() {
+        return repository.read(db -> new ArrayList<>(db.donations.values()));
+    }
+
+    /** Deletes the donation and takes what it added back out of the inventory. */
+    @Override
     public void deleteDonation(int donationId) {
-
         repository.update(db -> {
-
-            if (!db.donations.containsKey(donationId)) {
-
-                throw new IllegalArgumentException(
-                        "Donation not found ID: " + donationId
-                );
-            }
-
-            Donation donation =
-                    db.donations.get(donationId);
+            Donation donation = db.donations.get(donationId);
+            if (donation == null) throw new IllegalArgumentException("Donation not found.");
 
             if ("COMPLETED".equals(donation.getStatus())) {
-
                 int id = donation.getResourceId();
-
                 Resource resource = db.resources.get(id);
+                if (resource == null)
+                    throw new IllegalStateException("This donation is not linked to the inventory. Keep it as history.");
+                if (db.distributions.values().stream().anyMatch(d -> d.getResourceId() == id)
+                        || db.requests.values().stream().anyMatch(q -> q.getResourceId() == id))
+                    throw new IllegalStateException("This donation was already used to help a beneficiary, so it cannot be deleted.");
 
-                if (id == 0 || resource == null) {
-
-                    throw new IllegalStateException(
-                            "No verified inventory link. "
-                                    + "Keep this historical donation."
-                    );
-                }
-
-                if (db.distributions.values().stream()
-                        .anyMatch(d -> d.getResourceId() == id)
-
-                        || db.requests.values().stream()
-                        .anyMatch(q -> q.getResourceId() == id)) {
-
-                    throw new IllegalStateException(
-                            "This donation is linked to assistance history."
-                    );
-                }
-
-                int left = resource.getStock()
-                        - units(
-                        donation.getAmount(),
-                        donation.getPaymentStrategy()
-                );
-
-                if (left < 0) {
-
-                    throw new IllegalStateException(
-                            "Insufficient stock to reverse donation."
-                    );
-                }
-
-                if (left == 0) {
-
-                    db.resources.remove(id);
-
-                } else {
-
-                    db.resources.put(
-                            id,
-                            new Resource(
-                                    id,
-                                    resource.getName(),
-                                    resource.getCategory(),
-                                    left
-                            )
-                    );
-                }
+                int left = resource.getStock() - stockQuantity(donation.getAmount(), donation.getPaymentStrategy());
+                if (left < 0) throw new IllegalStateException("There is not enough stock left to reverse this donation.");
+                if (left == 0) db.resources.remove(id);
+                else db.resources.put(id, new Resource(id, resource.getName(), resource.getCategory(), left));
             }
-
             db.donations.remove(donationId);
-
             return null;
         });
     }
 
-    // RECEIPTS
+    // ---- Documents ----
 
     @Override
     public String generateReceipt(int donationId) {
-
         return repository.read(db -> {
+            Donation donation = db.donations.get(donationId);
+            if (donation == null) throw new IllegalArgumentException("Donation not found.");
+            Donor donor = db.donors.get(donation.getDonorId());
 
-            Donation d = db.donations.get(donationId);
-
-            if (d == null) {
-                throw new IllegalArgumentException(
-                        "Invalid donation ID"
-                );
-            }
-
-            Donor donor = db.donors.get(d.getDonorId());
-
-            StringBuilder sb = new StringBuilder();
-
-            sb.append("=========================================\n");
-
-            sb.append("           OFFICIAL DONATION RECEIPT      \n");
-
-            sb.append("=========================================\n");
-
-            sb.append("Receipt No   : REC-")
-                    .append(d.getDonationId())
-                    .append("\n");
-
-            sb.append("Date         : ")
-                    .append(d.getDonationDate())
-                    .append("\n");
-
-            sb.append("Donor Name   : ")
-                    .append(donor != null
-                            ? donor.getName()
-                            : "N/A")
-                    .append("\n");
-
-            sb.append("Tax ID / SSN : ")
-                    .append(donor != null
-                            ? donor.getTaxId()
-                            : "N/A")
-                    .append("\n");
-
-            sb.append("Method       : ")
-                    .append(
-                            d.getPaymentStrategy()
-                                    .getMethodName()
-                    )
-                    .append("\n");
-
-            if (d.getPaymentStrategy()
-                    instanceof InKindPayment inKind) {
-
-                sb.append("Item Name    : ")
-                        .append(inKind.getItemName())
-                        .append("\n");
-
-                sb.append("Category     : ")
-                        .append(inKind.getItemCategory())
-                        .append("\n");
-
-                sb.append("Quantity     : ")
-                        .append(inKind.getUnitQuantity())
-                        .append("\n");
-
-                sb.append("Est. Value   : $")
-                        .append(
-                                String.format(
-                                        "%.2f",
-                                        d.getAmount()
-                                )
-                        )
-                        .append("\n");
-
+            String receipt = LINE + "        OFFICIAL DONATION RECEIPT\n" + LINE
+                    + "Receipt No   : REC-" + donation.getDonationId() + "\n"
+                    + "Date         : " + donation.getDonationDate() + "\n"
+                    + "Donor Name   : " + donor.getName() + "\n"
+                    + "Tax ID / SSN : " + donor.getTaxId() + "\n"
+                    + "Method       : " + donation.getPaymentStrategy().getMethodName() + "\n";
+            if (donation.getPaymentStrategy() instanceof InKindPayment item) {
+                receipt += "Item         : " + item.getItemName() + " (" + item.getItemCategory() + ")\n"
+                        + "Quantity     : " + item.getUnitQuantity() + "\n"
+                        + "Est. Value   : " + money(donation.getAmount()) + "\n";
             } else {
-
-                sb.append("Amount/Value : $")
-                        .append(
-                                String.format(
-                                        "%.2f",
-                                        d.getAmount()
-                                )
-                        )
-                        .append("\n");
+                receipt += "Amount       : " + money(donation.getAmount()) + "\n";
             }
-
-            sb.append("Status       : ")
-                    .append(d.getStatus())
-                    .append("\n");
-
-            sb.append("=========================================\n");
-
-            sb.append(
-                    "Thank you for your generous contribution!\n"
-            );
-
-            return sb.toString();
+            return receipt + "Status       : " + donation.getStatus() + "\n" + LINE
+                    + "Thank you for your generous contribution!\n";
         });
     }
-
-    // TAX STATEMENTS
 
     @Override
-    public String generateTaxSummary(int donorId,
-                                     int year) {
-
+    public String generateTaxSummary(int donorId, int year) {
         return repository.read(db -> {
-
             Donor donor = db.donors.get(donorId);
+            if (donor == null) throw new IllegalArgumentException("Donor not found.");
 
-            if (donor == null) {
-
-                throw new IllegalArgumentException(
-                        "Donor not found ID: " + donorId
-                );
+            StringBuilder text = new StringBuilder(LINE + "      ANNUAL TAX DEDUCTION STATEMENT\n" + LINE
+                    + "Taxpayer Name : " + donor.getName() + "\n"
+                    + "Tax ID / SSN  : " + donor.getTaxId() + "\n"
+                    + "Tax Year      : " + year + "\n" + LINE);
+            double total = 0;
+            for (Donation donation : db.donations.values()) {
+                int donationYear = donation.getDonationDate().toInstant().atZone(ZoneId.systemDefault()).getYear();
+                if (donation.getDonorId() != donorId || donationYear != year
+                        || !"COMPLETED".equals(donation.getStatus())) continue;
+                text.append("- ").append(donation.getDonationDate()).append(" | ")
+                        .append(donation.getPaymentStrategy().getMethodName()).append(" | ")
+                        .append(money(donation.getAmount())).append("\n");
+                total += donation.getAmount();
             }
-
-            double total = 0.0;
-
-            StringBuilder sb = new StringBuilder();
-
-            sb.append("=========================================\n");
-
-            sb.append("      ANNUAL TAX DEDUCTION STATEMENT     \n");
-
-            sb.append("=========================================\n");
-
-            sb.append("Taxpayer Name : ")
-                    .append(donor.getName())
-                    .append("\n");
-
-            sb.append("Tax ID / SSN  : ")
-                    .append(donor.getTaxId())
-                    .append("\n");
-
-            sb.append("Tax Year      : ")
-                    .append(year)
-                    .append("\n");
-
-            sb.append("-----------------------------------------\n");
-
-            Calendar cal = Calendar.getInstance();
-
-            for (Donation d : db.donations.values()) {
-
-                if (d.getDonorId() == donorId
-                        && "COMPLETED".equalsIgnoreCase(
-                        d.getStatus()
-                )) {
-
-                    cal.setTime(d.getDonationDate());
-
-                    if (cal.get(Calendar.YEAR) == year) {
-
-                        sb.append(
-                                String.format(
-                                        "- %s | %-12s | $%.2f\n",
-                                        d.getDonationDate(),
-                                        d.getPaymentStrategy()
-                                                .getMethodName(),
-                                        d.getAmount()
-                                )
-                        );
-
-                        total += d.getAmount();
-                    }
-                }
-            }
-
-            sb.append("-----------------------------------------\n");
-
-            sb.append("TOTAL TAX-DEDUCTIBLE CONTRIBUTIONS: $")
-                    .append(String.format("%.2f", total))
-                    .append("\n");
-
-            return sb.toString();
+            return text + LINE + "TOTAL TAX-DEDUCTIBLE CONTRIBUTIONS: " + money(total) + "\n";
         });
     }
+
+    private static String money(double amount) { return String.format("$%.2f", amount); }
 }

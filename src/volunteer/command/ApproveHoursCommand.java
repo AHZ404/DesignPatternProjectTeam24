@@ -1,30 +1,30 @@
 package volunteer.command;
 
 import user.model.User;
-import volunteer.service.VolunteerService;
 import volunteer.model.ApprovalStatus;
+import volunteer.service.VolunteerService;
 
+/** DESIGN PATTERN: Command (Concrete Command). Approves one hour record. The receiver is VolunteerService. */
 public final class ApproveHoursCommand implements Command {
-    //Encapsulation
-    private final VolunteerService service;
+    private final VolunteerService receiver;
     private final int recordId;
     private final User actor;
-    private double previousHours;
-// Refrence for the Volunteer service to implement the task
-    public ApproveHoursCommand(VolunteerService service, int recordId, User actor) {
-        this.service = service;
+    private double previousHours; // remembered so undo() can restore it
+
+    public ApproveHoursCommand(VolunteerService receiver, int recordId, User actor) {
+        this.receiver = receiver;
         this.recordId = recordId;
         this.actor = actor;
     }
 
     @Override
     public void execute() {
-        previousHours = service.approveHours(recordId, actor);
+        previousHours = receiver.approveHours(recordId, actor);
     }
 
     @Override
     public void undo() {
-        service.undoDecision(recordId, actor, ApprovalStatus.APPROVED, previousHours);
+        receiver.undoDecision(recordId, actor, ApprovalStatus.APPROVED, previousHours);
     }
 
     @Override

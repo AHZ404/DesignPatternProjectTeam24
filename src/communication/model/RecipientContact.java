@@ -22,20 +22,20 @@ public class RecipientContact {
     public String getPhone() { return phone; }
     public RecipientRole getRole() { return role; }
 
-    /** Picks the best contact string for the requested communication channel. */
+    /** Return an empty string when the selected channel has no destination. */
     public String getContactFor(ChannelType channel) {
         if (channel == ChannelType.SMS) {
-            return !phone.isBlank() ? phone : email;
+            return phone;
         }
         if (channel == ChannelType.SOCIAL_MEDIA) {
             return "@" + name.toLowerCase().replaceAll("[^a-z0-9]+", "_");
         }
-        return !email.isBlank() ? email : phone;
+        return email;
     }
 
     @Override
     public String toString() {
         String contact = !email.isBlank() ? email : phone;
-        return id + " - " + name + (contact.isBlank() ? "" : " (" + contact + ")");
+        return name + " - " + role + (contact.isBlank() ? "" : " (" + contact + ")");
     }
 }
