@@ -1,351 +1,253 @@
 package volunteer.controller;
 
-import volunteer.command.*;
-import volunteer.model.DecisionRequest;
-import user.model.EventCoordinator;
 import database.JsonRepository;
-
+import event.model.Event;
+import user.model.EventCoordinator;
 import user.model.User;
+import volunteer.command.ApproveHoursCommand;
+import volunteer.command.Command;
+import volunteer.command.CommandInvoker;
+import volunteer.command.CommandLog;
+import volunteer.command.CommandQueue;
+import volunteer.command.DecisionRequest;
+import volunteer.command.MacroCommand;
+import volunteer.command.RejectHoursCommand;
+import volunteer.model.ApprovalStatus;
 import volunteer.model.AvailabilitySlot;
 import volunteer.model.CertificateType;
 import volunteer.model.Skill;
 import volunteer.model.SkillLevel;
-import volunteer.model.TaskType;
 import volunteer.model.Volunteer;
-import volunteer.model.VolunteerAssignment;
 import volunteer.model.VolunteerCertificate;
 import volunteer.model.VolunteerHourRecord;
-import volunteer.model.VolunteerTask;
 import volunteer.service.VolunteerService;
-import volunteer.view.VolunteerPanel;
+import volunteer.state.VolunteerAssignment;
+import volunteer.template.FundraiserTask;
+import volunteer.template.OutreachTask;
+import volunteer.template.TaskType;
+import volunteer.template.VolunteerTask;
+import volunteer.template.WorkshopTask;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.time.format.DateTimeParseException;
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
+/** MVC Controller for the volunteer screens. It is also the Client of the Command pattern: it creates the commands. */
 public class VolunteerController {
     private final VolunteerService service;
     private final User currentUser;
-    private final CommandJournal journal = new CommandJournal(JsonRepository.getInstance());
-    private final CommandInvoker invoker = new CommandInvoker(journal);
+    private final CommandLog log = new CommandLog(JsonRepository.getInstance());
+    private final CommandQueue queue = new CommandQueue(JsonRepository.getInstance(), log);
+    private final CommandInvoker invoker = new CommandInvoker(log, queue);
     private List<Integer> pinned = List.of();
-    private VolunteerPanel view;
 
     public VolunteerController(VolunteerService service, User currentUser) {
         this.service = service;
         this.currentUser = currentUser;
     }
 
-    public void setView(VolunteerPanel view) {
-        this.view = view;
+    private boolean admin() { return currentUser instanceof EventCoordinator; }
+
+    private void requireAdmin() {
+        if (!admin()) throw new SecurityException("Administrator access required.");
     }
 
-    public User getCurrentUser() {
-        return currentUser;
+    private void requireOwner(int volunteerId) {
+        if (!admin() && currentUser.getUserId() != volunteerId)
+            throw new SecurityException("Select your own volunteer account.");
     }
 
-    public void handleRegister(String name, String email, String phone, String preferences) {
-        run(() -> {
-            Volunteer v = service.registerVolunteer(name, email, phone, splitList(preferences));
-            view.showMessage("Registered " + v.getName() + " with ID " + v.getUserId() + ".");
-        });
+    private void requireAssignmentAccess(int id) {
+        requireOwner(service.getAssignment(id).getVolunteerId());
     }
 
-    public void handleUpdateProfile(Integer volunteerId, String name, String email, String phone, String preferences) {
-        run(() -> {
-            service.updateVolunteer(require(volunteerId, "Select a volunteer first."), name, email, phone, splitList(preferences));
-            view.showMessage("Profile updated.");
-        });
-    }
+    // ---- Command pattern: hour decisions ----
 
-    public void handleDeactivate(Integer volunteerId) {
-        run(() -> service.deactivateVolunteer(require(volunteerId, "Select a volunteer first.")));
-    }
-
-    public void handleActivate(Integer volunteerId) {
-        run(() -> service.activateVolunteer(require(volunteerId, "Select a volunteer first."), currentUser));
-    }
-
-    public List<Volunteer> handleSearch(String keyword) {
-        return service.searchVolunteers(keyword);
-    }
-
-    public void handleAddSkill(Integer volunteerId, String skillName, SkillLevel level, boolean certified) {
-        run(() -> service.addSkill(require(volunteerId, "Select a volunteer first."), skillName, level, certified));
-    }
-
-    public void handleRemoveSkill(Integer volunteerId, Skill skill) {
-        run(() -> {
-            if (skill == null) throw new IllegalArgumentException("Choose a skill to remove.");
-            service.removeSkill(require(volunteerId, "Select a volunteer first."), skill.getSkillId());
-        });
-    }
-
-    public void handleAddAvailability(Integer volunteerId, DayOfWeek day, String start, String end) {
-        run(() -> service.addAvailability(require(volunteerId, "Select a volunteer first."), day,
-                parseTime(start, "start time"), parseTime(end, "end time")));
-    }
-
-    public void handleRemoveAvailability(Integer volunteerId, AvailabilitySlot slot) {
-        run(() -> {
-            if (slot == null) throw new IllegalArgumentException("Choose a time slot to remove.");
-            service.removeAvailability(require(volunteerId, "Select a volunteer first."), slot.getSlotId());
-        });
-    }
-
-    public List<event.model.Event> openEvents() {
-        return service.openEvents();
-    }
-
-    public void handleCreateTask(TaskType type, String title, String date, String start, String end,
-                                 String location, String requiredSkills, int maxVolunteers,
-                                 Integer eventId, String typeSpecificValue, String description) {
-        run(() -> {
-            LocalDate d = parseDate(date);
-            LocalDateTime s = LocalDateTime.of(d, parseTime(start, "start time"));
-            LocalDateTime e = LocalDateTime.of(d, parseTime(end, "end time"));
-            String extra = typeSpecificValue == null ? "" : typeSpecificValue.trim();
-            if (type == TaskType.FUNDRAISER && !extra.isEmpty()) parseDouble(extra, "Target amount");
-            if (maxVolunteers < 1) throw new IllegalArgumentException("A task needs at least 1 volunteer place.");
-
-            VolunteerTask task = service.prepareTask(type, title, s, e, currentUser);
-            task.setLocation(location == null ? "" : location.trim());
-            task.setDescription(description == null ? "" : description.trim());
-            task.setRequiredSkills(splitList(requiredSkills));
-            task.setMaxVolunteers(maxVolunteers);
-            task.setEventId(eventId);
-            task.configureDetail(extra);
-            service.saveTask(task, currentUser);
-            view.showMessage("Created " + task.getType() + " task #" + task.getTaskId() + ".");
-        });
-    }
-
-    public void handleStartTask(Integer taskId) {
-        run(() -> service.startTask(require(taskId, "Select a task first."), currentUser));
-    }
-
-    public void handleFinishTask(Integer taskId) {
-        run(() -> service.finishTask(require(taskId, "Select a task first."), currentUser));
-    }
-
-    public void handleCancelTask(Integer taskId) {
-        run(() -> service.cancelTask(require(taskId, "Select a task first."), currentUser));
-    }
-
-    public void handleShowSuitable(Integer taskId) {
-        run(() -> {
-            List<Volunteer> list = service.findSuitableVolunteers(require(taskId, "Select a task first."));
-            view.showMessage(list.isEmpty() ? "No eligible, free volunteers for this task."
-                    : "Suitable volunteers:\n" + list.stream().map(Volunteer::toString).collect(Collectors.joining("\n")));
-        });
-    }
-
-    public List<VolunteerTask> getTasks() {
-        return service.getAllTasks();
-    }
-
-    public void handleAssignTask(Volunteer volunteer, VolunteerTask task, String role) {
-        run(() -> {
-            if (volunteer == null || task == null) throw new IllegalArgumentException("Choose a volunteer and a task.");
-            VolunteerAssignment a = service.assignTask(volunteer.getUserId(), task.getTaskId(), role, currentUser);
-            view.showMessage("Assignment #" + a.getAssignmentId() + " created (PENDING). " + volunteer.getName() + " has been notified.");
-        });
-    }
-
-    public void handleRespondToAssignment(Integer assignmentId, boolean accept) {
-        run(() -> {
-            int id = require(assignmentId, "Select an assignment first.");
-            if (accept) service.acceptAssignment(id); else service.declineAssignment(id);
-        });
-    }
-
-    public void handleCompleteAssignment(Integer assignmentId) {
-        run(() -> service.completeAssignment(require(assignmentId, "Select an assignment first."), currentUser));
-    }
-
-    public void handleCancelAssignment(Integer assignmentId) {
-        run(() -> service.cancelAssignment(require(assignmentId, "Select an assignment first."), currentUser));
-    }
-
-    public void handleLogHours(Integer assignmentId, String date, String hours) {
-        run(() -> service.recordHours(require(assignmentId, "Select an assignment first."),
-                parseDate(date), parseDouble(hours, "Hours")));
-    }
-
-    // Client: bind the receiver, actor and selected IDs before a refresh can clear the table.
-    private Command buildCommand(List<Integer> ids, boolean approve) {
-        if (!(currentUser instanceof EventCoordinator)) throw new IllegalStateException("Coordinator required.");
-        if (ids.isEmpty()) throw new IllegalArgumentException("Select one or more hour records first.");
-        Command[] actions = new Command[ids.size()];
-        for (int i = 0; i < actions.length; i++) {
-            int id = ids.get(i);
-            actions[i] = approve ? new ApproveHoursCommand(service, id, currentUser)
-                                 : new RejectHoursCommand(service, id, currentUser);
+    /** One record gives a single command. Several records give a macro command. */
+    private Command createCommand(List<Integer> recordIds, boolean approve) {
+        requireAdmin();
+        if (recordIds.isEmpty()) throw new IllegalArgumentException("Select one or more hour records first.");
+        List<Command> commands = new ArrayList<>();
+        for (int id : recordIds) {
+            commands.add(approve ? new ApproveHoursCommand(service, id, currentUser)
+                                 : new RejectHoursCommand(service, id, currentUser));
         }
-        return actions.length == 1 ? actions[0] : new MacroCommand(actions);
+        return commands.size() == 1 ? commands.get(0) : new MacroCommand(commands);
     }
 
-    private void bind(int slot, List<Integer> ids) {
-        invoker.setCommand(slot, buildCommand(ids, true), buildCommand(ids, false));
+    private void loadSlot(int slot, List<Integer> recordIds) {
+        invoker.setCommand(slot, createCommand(recordIds, true), createCommand(recordIds, false));
     }
 
-    public void decideHours(List<Integer> ids, boolean approve) {
-        run(() -> {
-            bind(CommandInvoker.SELECTED, ids);
-            invoker.pressButton(CommandInvoker.SELECTED, approve);
-            view.showMessage((approve ? "Approved " : "Rejected ") + ids.size() + " hour record(s).");
-        });
+    public void approveHours(List<Integer> recordIds) {
+        loadSlot(CommandInvoker.SELECTED, recordIds);
+        invoker.pressOn(CommandInvoker.SELECTED);
     }
 
-    public void pin(List<Integer> ids) {
-        run(() -> {
-            bind(CommandInvoker.PINNED, ids);
-            pinned = List.copyOf(ids);
-            view.showMessage("Pinned hour records " + pinned);
-        });
+    public void rejectHours(List<Integer> recordIds) {
+        loadSlot(CommandInvoker.SELECTED, recordIds);
+        invoker.pressOff(CommandInvoker.SELECTED);
+    }
+
+    public void undo() { requireAdmin(); invoker.undo(); }
+    public void redo() { requireAdmin(); invoker.redo(); }
+    public List<String> decisionLog() { requireAdmin(); return log.entries(); }
+
+    public void pinHours(List<Integer> recordIds) {
+        requireAdmin();
+        loadSlot(CommandInvoker.PINNED, recordIds);
+        pinned = List.copyOf(recordIds);
     }
 
     public List<Integer> pinnedHours() { return pinned; }
+    public void approvePinned() { requireAdmin(); invoker.pressOn(CommandInvoker.PINNED); }
+    public void rejectPinned() { requireAdmin(); invoker.pressOff(CommandInvoker.PINNED); }
 
-    public void decidePinned(boolean approve) {
-        run(() -> {
-            if (pinned.isEmpty()) throw new IllegalStateException("Pin a selection first.");
-            invoker.pressButton(CommandInvoker.PINNED, approve);
-            view.showMessage((approve ? "Approved " : "Rejected ") + pinned);
-        });
+    public void queueHours(List<Integer> recordIds, boolean approve) {
+        requireAdmin();
+        if (recordIds.isEmpty() || recordIds.stream().distinct().count() != recordIds.size())
+            throw new IllegalArgumentException("Select one or more distinct records.");
+        for (int id : recordIds) {
+            if (service.getHourRecord(id).getApprovalStatus() != ApprovalStatus.PENDING)
+                throw new IllegalStateException("Only pending records can be queued.");
+        }
+        queue.add(new DecisionRequest(currentUser.getUserId(), approve, recordIds));
     }
 
-    public void undoDecision() { run(invoker::undo); }
-    public void redoDecision() { run(invoker::redo); }
+    public List<DecisionRequest> queuedDecisions() { requireAdmin(); return queue.waiting(); }
 
-    public void queueHours(List<Integer> ids, boolean approve) {
-        run(() -> {
-            if (!(currentUser instanceof EventCoordinator)) throw new IllegalStateException("Coordinator required.");
-            if (ids.isEmpty()) throw new IllegalArgumentException("Select hour records first.");
-            for (int id : ids) {
-                if (service.getHourRecord(id).getApprovalStatus() != volunteer.model.ApprovalStatus.PENDING)
-                    throw new IllegalStateException("Only pending records can be queued.");
-            }
-            journal.store(new DecisionRequest(currentUser.getUserId(), approve, ids));
-        });
+    public void runNextQueued() {
+        requireAdmin();
+        List<DecisionRequest> waiting = queue.waiting();
+        if (waiting.isEmpty()) throw new IllegalStateException("The queue is empty.");
+        DecisionRequest next = waiting.get(0);
+        if (next.actorId != currentUser.getUserId())
+            throw new IllegalStateException("This request was queued by a different coordinator.");
+        invoker.runQueued(createCommand(next.ids, next.approve));
     }
 
-    public List<String> queuedDecisions() {
-        if (!(currentUser instanceof EventCoordinator)) return List.of();
-        return journal.load().stream().map(DecisionRequest::toString).toList();
+    public void runAllQueued() {
+        do runNextQueued(); while (!queue.waiting().isEmpty());
     }
 
-    public void processQueue(boolean all) {
-        run(() -> {
-            List<DecisionRequest> waiting = journal.load();
-            if (waiting.isEmpty()) throw new IllegalStateException("Queue is empty.");
-            for (DecisionRequest request : waiting) {
-                if (request.actorId != currentUser.getUserId())
-                    throw new IllegalStateException("This request belongs to a different coordinator.");
-                invoker.executeQueued(buildCommand(request.ids, request.approve));
-                if (!all) break;
-            }
-        });
+    public void discardNextQueued() { requireAdmin(); queue.discardFirst(); }
+
+    // ---- Volunteers ----
+
+    public Volunteer register(String name, String email, String phone, List<String> preferences) {
+        requireAdmin();
+        return service.registerVolunteer(name, email, phone, preferences);
     }
 
-    public void discardNext() {
-        run(() -> {
-            if (!(currentUser instanceof EventCoordinator)) throw new IllegalStateException("Coordinator required.");
-            journal.discardNext();
-        });
+    public void updateProfile(int id, String name, String email, String phone, List<String> preferences) {
+        requireOwner(id);
+        service.updateVolunteer(id, name, email, phone, preferences);
     }
 
-    public List<String> decisionHistory() {
-        if (!(currentUser instanceof EventCoordinator)) return List.of();
-        return journal.history();
+    public void activate(int id) { service.activateVolunteer(id, currentUser); }
+    public void deactivate(int id) { requireAdmin(); service.deactivateVolunteer(id); }
+    public List<Volunteer> getVolunteers() {
+        return admin() ? service.getAllVolunteers() : List.of(getVolunteer(currentUser.getUserId()));
+    }
+    public Volunteer getVolunteer(int id) { requireOwner(id); return service.getVolunteer(id); }
+
+    public void addSkill(int volunteerId, String name, SkillLevel level, boolean certified) {
+        requireOwner(volunteerId);
+        service.addSkill(volunteerId, name, level, certified);
     }
 
-    public String certificates(int volunteerId) {
-        return service.getCertificates(volunteerId).stream()
-                .map(VolunteerCertificate::generate).collect(Collectors.joining("\n\n"));
+    public void removeSkill(int volunteerId, Skill skill) { requireOwner(volunteerId); service.removeSkill(volunteerId, skill.getSkillId()); }
+
+    public void addAvailability(int volunteerId, DayOfWeek day, LocalTime start, LocalTime end) {
+        requireOwner(volunteerId);
+        service.addAvailability(volunteerId, day, start, end);
+    }
+
+    public void removeAvailability(int volunteerId, AvailabilitySlot slot) {
+        requireOwner(volunteerId);
+        service.removeAvailability(volunteerId, slot.getSlotId());
+    }
+
+    // ---- Tasks ----
+
+    public List<Event> openEvents() { return service.openEvents(); }
+    public List<VolunteerTask> getTasks() { return service.getAllTasks(); }
+    public VolunteerTask getTask(int id) { return service.getTask(id); }
+
+    public VolunteerTask createFundraiser(String title, LocalDateTime start, LocalDateTime end, double target) {
+        FundraiserTask task = (FundraiserTask) service.prepareTask(TaskType.FUNDRAISER, title, start, end, currentUser);
+        task.setTargetAmount(target);
+        return task;
+    }
+
+    public VolunteerTask createWorkshop(String title, LocalDateTime start, LocalDateTime end,
+                                        String topic, List<String> materials) {
+        WorkshopTask task = (WorkshopTask) service.prepareTask(TaskType.WORKSHOP, title, start, end, currentUser);
+        task.setTopic(topic);
+        task.setMaterials(materials);
+        return task;
+    }
+
+    public VolunteerTask createOutreach(String title, LocalDateTime start, LocalDateTime end,
+                                        String area, String communityGroup) {
+        OutreachTask task = (OutreachTask) service.prepareTask(TaskType.OUTREACH, title, start, end, currentUser);
+        task.setTargetArea(area);
+        task.setCommunityGroup(communityGroup);
+        return task;
+    }
+
+    public void saveTask(VolunteerTask task) { service.saveTask(task, currentUser); }
+
+    /** Template Method: returns the start report of the task. */
+    public String startTask(int taskId) { return service.startTask(taskId, currentUser); }
+    public void finishTask(int taskId) { service.finishTask(taskId, currentUser); }
+    public void cancelTask(int taskId) { service.cancelTask(taskId, currentUser); }
+
+    // ---- Assignments and hours ----
+
+    public List<Volunteer> suitableVolunteers(int taskId) { requireAdmin(); return service.findSuitableVolunteers(taskId); }
+    public String whyNotSuitable(int taskId) { requireAdmin(); return service.whyNotSuitable(taskId); }
+
+    public void assign(int volunteerId, int taskId, String role) {
+        service.assignTask(volunteerId, taskId, role, currentUser);
+    }
+
+    public VolunteerTask taskOfAssignment(int assignmentId) {
+        requireAssignmentAccess(assignmentId);
+        return service.getTask(service.getAssignment(assignmentId).getTaskId());
     }
 
     public List<VolunteerAssignment> getAssignments() {
-        return service.getAllAssignments();
+        return admin() ? service.getAllAssignments() : service.getHistory(currentUser.getUserId());
+    }
+    public void accept(int assignmentId) {
+        requireAssignmentAccess(assignmentId);
+        service.acceptAssignment(assignmentId);
+    }
+    public void decline(int assignmentId) {
+        requireAssignmentAccess(assignmentId);
+        service.declineAssignment(assignmentId);
+    }
+    public void complete(int assignmentId) { service.completeAssignment(assignmentId, currentUser); }
+    public void cancelAssignment(int assignmentId) { service.cancelAssignment(assignmentId, currentUser); }
+
+    public void logHours(int assignmentId, LocalDate date, double hours) {
+        requireAssignmentAccess(assignmentId);
+        service.recordHours(assignmentId, date, hours);
     }
 
     public List<VolunteerHourRecord> getHourRecords() {
-        return service.getAllHourRecords();
+        return admin() ? service.getAllHourRecords() : service.getHourRecords(currentUser.getUserId());
     }
 
-    public List<VolunteerAssignment> getHistory(int volunteerId) {
-        return service.getHistory(volunteerId);
+    // ---- Certificates ----
+
+    public VolunteerCertificate issueCertificate(int volunteerId, CertificateType type) {
+        return service.issueCertificate(volunteerId, type, currentUser);
     }
 
-    public List<VolunteerHourRecord> getHourRecords(int volunteerId) {
-        return service.getHourRecords(volunteerId);
-    }
-
-    public void handleIssueCertificate(Volunteer volunteer, CertificateType type) {
-        run(() -> {
-            if (volunteer == null) throw new IllegalArgumentException("Choose a volunteer first.");
-            VolunteerCertificate c = service.issueCertificate(volunteer.getUserId(), type, currentUser);
-            view.showCertificate(c.generate());
-        });
-    }
-
-    public List<Volunteer> getVolunteers() { return service.getAllVolunteers(); }
-    public Volunteer getVolunteer(int id) { return service.getVolunteer(id); }
-    public VolunteerTask getTask(int id) { return service.getTask(id); }
-
-    private void run(Runnable action) {
-        try {
-            view.clearStatus();
-            action.run();
-        } catch (RuntimeException ex) {
-            view.showError(ex.getMessage());
-        }
-    }
-
-    private static int require(Integer id, String message) {
-        if (id == null) throw new IllegalArgumentException(message);
-        return id;
-    }
-
-    private static List<String> splitList(String text) {
-        if (text == null || text.isBlank()) return List.of();
-        return Arrays.stream(text.split(",")).map(String::trim).filter(s -> !s.isEmpty()).collect(Collectors.toList());
-    }
-
-    private static LocalTime parseTime(String text, String field) {
-        try {
-            return LocalTime.parse(text.trim());
-        } catch (DateTimeParseException | NullPointerException e) {
-            throw new IllegalArgumentException("Enter the " + field + " as HH:mm, for example 09:30.");
-        }
-    }
-
-    private static LocalDate parseDate(String text) {
-        try {
-            return LocalDate.parse(text.trim());
-        } catch (DateTimeParseException | NullPointerException e) {
-            throw new IllegalArgumentException("Enter the date as yyyy-MM-dd, for example 2026-11-14.");
-        }
-    }
-
-    private static int parseInt(String text, String field) {
-        try {
-            return Integer.parseInt(text.trim());
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(field + " must be a whole number.");
-        }
-    }
-
-    private static double parseDouble(String text, String field) {
-        try {
-            return Double.parseDouble(text.trim());
-        } catch (NumberFormatException | NullPointerException e) {
-            throw new IllegalArgumentException(field + " must be a number.");
-        }
-    }
+    public List<VolunteerCertificate> getCertificates(int volunteerId) { requireOwner(volunteerId); return service.getCertificates(volunteerId); }
 }

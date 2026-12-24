@@ -1,19 +1,25 @@
 package volunteer.service;
 
+import communication.model.ChannelType;
+import communication.model.RecipientRole;
+import communication.service.CommunicationService;
+import event.model.Event;
+import user.model.EventCoordinator;
 import user.model.User;
+import volunteer.factory.VolunteerTaskFactory;
 import volunteer.model.ApprovalStatus;
-import volunteer.model.AssignmentStatus;
 import volunteer.model.AvailabilitySlot;
 import volunteer.model.CertificateType;
 import volunteer.model.Skill;
 import volunteer.model.SkillLevel;
-import volunteer.model.TaskStatus;
-import volunteer.model.TaskType;
 import volunteer.model.Volunteer;
-import volunteer.model.VolunteerAssignment;
 import volunteer.model.VolunteerCertificate;
 import volunteer.model.VolunteerHourRecord;
-import volunteer.model.VolunteerTask;
+import volunteer.state.AssignmentStatus;
+import volunteer.state.VolunteerAssignment;
+import volunteer.template.TaskStatus;
+import volunteer.template.TaskType;
+import volunteer.template.VolunteerTask;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
@@ -25,24 +31,30 @@ import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
 
+/** Business rules for volunteers, tasks, assignments, hours and certificates. Receiver of the hour commands. */
 public class VolunteerService {
     public static final double MILESTONE_HOURS = 10;
 
     private final VolunteerRepository repository;
     private final VolunteerTaskFactory taskFactory;
-    private final VolunteerNotifier notifier;
+    private final CommunicationService communication;
 
-    public VolunteerService(VolunteerRepository repository, VolunteerTaskFactory taskFactory, VolunteerNotifier notifier) {
+    public VolunteerService(VolunteerRepository repository, VolunteerTaskFactory taskFactory, CommunicationService communication) {
         this.repository = repository;
         this.taskFactory = taskFactory;
-        this.notifier = notifier;
+        this.communication = communication;
+    }
+
+    private void notifyVolunteer(Volunteer v, String subject, String text) {
+        communication.sendMessage("Volunteer team", v.getName(), v.getEmail(), RecipientRole.VOLUNTEER,
+                ChannelType.EMAIL, subject, text, RecipientRole.VOLUNTEER.accountKey(v.getUserId()));
     }
 
     public Volunteer registerVolunteer(String name, String email, String phone, List<String> preferences) {
         requireUniqueEmail(email, -1);
         Volunteer v = new Volunteer(repository.nextId("volunteer"), name, email, phone, preferences);
         repository.save(v);
-        notifier.notify(v, "Welcome", "Your volunteer registration is confirmed. Your volunteer ID is " + v.getUserId() + ".");
+        notifyVolunteer(v, "Welcome", "Your volunteer registration is confirmed. Your volunteer ID is " + v.getUserId() + ".");
         return v;
     }
 
@@ -64,7 +76,7 @@ public class VolunteerService {
     }
 
     private static void requireCoordinator(User actor) {
-        if (!(actor instanceof user.model.EventCoordinator))
+        if (!(actor instanceof EventCoordinator))
             throw new IllegalArgumentException("Coordinator access required.");
     }
 
@@ -112,6 +124,10 @@ public class VolunteerService {
 
     public AvailabilitySlot addAvailability(int volunteerId, DayOfWeek day, LocalTime start, LocalTime end) {
         Volunteer v = getVolunteer(volunteerId);
+        for (AvailabilitySlot existing : v.getAvailability()) {
+            if (existing.getDay() == day && existing.getStartTime().equals(start) && existing.getEndTime().equals(end))
+                throw new IllegalArgumentException("That availability slot already exists.");
+        }
         AvailabilitySlot slot = new AvailabilitySlot(repository.nextId("slot"), day, start, end);
         v.addAvailability(slot);
         repository.save(v);
@@ -131,7 +147,7 @@ public class VolunteerService {
         return task;
     }
 
-    public List<event.model.Event> openEvents() {
+    public List<Event> openEvents() {
         return repository.openEvents();
     }
 
@@ -156,12 +172,14 @@ public class VolunteerService {
         return repository.findAllTasks();
     }
 
-    public void startTask(int taskId, User actor) {
+    /** Returns the start report built by the template method. */
+    public String startTask(int taskId, User actor) {
         requireCoordinator(actor);
         VolunteerTask task = getTask(taskId);
         checkEvent(task);
-        task.execute(); // Template Method: the subclass supplies the announcement and optional hook.
+        String report = task.startTask(); // Template Method
         repository.saveTask(task);
+        return report;
     }
 
     public void finishTask(int taskId, User actor) {
@@ -187,7 +205,7 @@ public class VolunteerService {
                 a.cancel();
                 task.placeFreed();
                 repository.saveAssignment(a);
-                notifier.notify(getVolunteer(a.getVolunteerId()), "Task cancelled",
+                notifyVolunteer(getVolunteer(a.getVolunteerId()), "Task cancelled",
                         "The task '" + task.getTitle() + "' has been cancelled.");
             }
         }
@@ -201,7 +219,7 @@ public class VolunteerService {
             problems.add(v.getName() + " is inactive.");
         }
         for (String skill : t.getRequiredSkills()) {
-            if (!v.hasSkill(skill)) problems.add("Missing required skill: " + skill + ".");
+            if (!v.hasSkill(skill)) problems.add(v.getName() + " does not have the skill " + skill + ".");
         }
         if (!v.isAvailable(t.getStartTime(), t.getEndTime())) {
             problems.add(v.getName() + " is not available on " + t.getStartTime().getDayOfWeek()
@@ -237,6 +255,19 @@ public class VolunteerService {
                 .collect(Collectors.toList());
     }
 
+    /** One line for each volunteer who cannot join the task, with the reason. */
+    public String whyNotSuitable(int taskId) {
+        VolunteerTask t = getTask(taskId);
+        StringBuilder text = new StringBuilder();
+        for (Volunteer v : repository.findAll()) {
+            List<String> problems = checkEligibility(v, t);
+            if (isAssigned(v, t)) problems.add(v.getName() + " is already assigned to this task.");
+            if (hasConflict(v, t)) problems.add(v.getName() + " has another task at the same time.");
+            if (!problems.isEmpty()) text.append("- ").append(String.join(" ", problems)).append("\n");
+        }
+        return text.toString();
+    }
+
     private boolean isAssigned(Volunteer v, VolunteerTask t) {
         return repository.findAssignmentsByTask(t.getTaskId()).stream()
                 .anyMatch(a -> a.getVolunteerId() == v.getUserId() && a.getStatus().isActive());
@@ -246,7 +277,7 @@ public class VolunteerService {
         Volunteer v = getVolunteer(volunteerId);
         VolunteerTask t = getTask(taskId);
 
-        if (!(assignedBy instanceof user.model.EventCoordinator)) {
+        if (!(assignedBy instanceof EventCoordinator)) {
             throw new IllegalArgumentException("Only a coordinator can assign volunteers.");
         }
         checkEvent(t);
@@ -277,7 +308,7 @@ public class VolunteerService {
         t.placeTaken();
         repository.saveAssignment(a);
         repository.saveTask(t);
-        notifier.notify(v, "New assignment", "You have been asked to join '" + t.getTitle() + "' on "
+        notifyVolunteer(v, "New assignment", "You have been asked to join '" + t.getTitle() + "' on "
                 + t.getStartTime() + " as " + a.getRole() + ". Please accept or decline.");
         return a;
     }
@@ -298,6 +329,8 @@ public class VolunteerService {
     public void completeAssignment(int assignmentId, User actor) {
         requireCoordinator(actor);
         VolunteerAssignment a = getAssignment(assignmentId);
+        if (getTask(a.getTaskId()).getStatus() != TaskStatus.IN_PROGRESS)
+            throw new IllegalStateException("Start the task before completing its assignment.");
         a.complete();
         freePlace(a);
         repository.saveAssignment(a);
@@ -332,13 +365,40 @@ public class VolunteerService {
             throw new IllegalStateException("Hours can only be logged on accepted or completed assignments (this one is "
                     + a.getStatus() + ").");
         }
-        if (date != null && date.isAfter(LocalDate.now())) {
-            throw new IllegalArgumentException("Hours cannot be logged for a future date.");
-        }
+        checkHours(a, date, hours, -1);
         VolunteerHourRecord r = new VolunteerHourRecord(repository.nextId("hour"), assignmentId,
                 a.getVolunteerId(), date, hours);
         repository.saveHourRecord(r);
         return r;
+    }
+
+    // Rejected rows release their time. Recheck the limits when a rejection is undone.
+    private void checkHours(VolunteerAssignment assignment, LocalDate date, double hours, int excludeId) {
+        VolunteerTask task = getTask(assignment.getTaskId());
+        if (task.getStatus() != TaskStatus.IN_PROGRESS && task.getStatus() != TaskStatus.COMPLETED)
+            throw new IllegalStateException("Start the task before logging hours.");
+        if (date == null || date.isAfter(LocalDate.now()) || date.isBefore(task.getStartTime().toLocalDate())
+                || date.isAfter(task.getEndTime().toLocalDate()))
+            throw new IllegalArgumentException("Use a date within the task dates, no later than today.");
+        if (!Double.isFinite(hours) || hours <= 0 || hours > 24)
+            throw new IllegalArgumentException("Enter more than zero and at most 24 hours.");
+
+        double daily = hours;
+        double assigned = hours;
+        for (VolunteerHourRecord other : getHourRecords(assignment.getVolunteerId())) {
+            if (other.getRecordId() == excludeId || other.getApprovalStatus() == ApprovalStatus.REJECTED) continue;
+            if (other.getDate().equals(date)) daily += other.getHours();
+            if (other.getAssignmentId() == assignment.getAssignmentId()) assigned += other.getHours();
+        }
+        double duration = java.time.Duration.between(task.getStartTime(), task.getEndTime()).toMinutes() / 60.0;
+        if (daily > 24 + 1e-9) throw new IllegalArgumentException("The daily total would exceed 24 hours.");
+        if (assigned > duration + 1e-9)
+            throw new IllegalArgumentException("The logged total exceeds the scheduled task duration.");
+    }
+
+    private void requireUnqueued(int id) {
+        if (repository.isQueued(id))
+            throw new IllegalStateException("This record is queued. Run or discard its queued decision first.");
     }
 
     public double approveHours(int recordId, User approver) {
@@ -346,6 +406,8 @@ public class VolunteerService {
         VolunteerHourRecord record = getHourRecord(recordId);
         Volunteer volunteer = getVolunteer(record.getVolunteerId());
         double previous = volunteer.getApprovedHours();
+        requireUnqueued(recordId);
+        checkHours(getAssignment(record.getAssignmentId()), record.getDate(), record.getHours(), recordId);
         record.approve(approver);
         volunteer.addApprovedHours(record.getHours());
         repository.saveApproval(record, volunteer);
@@ -356,6 +418,7 @@ public class VolunteerService {
         requireCoordinator(approver);
         VolunteerHourRecord record = getHourRecord(recordId);
         double previous = getVolunteer(record.getVolunteerId()).getApprovedHours();
+        requireUnqueued(recordId);
         record.reject(approver);
         repository.saveHourRecord(record);
         return previous;
@@ -373,6 +436,8 @@ public class VolunteerService {
                     throw new IllegalStateException("Undo would invalidate an issued certificate.");
             }
         }
+        if (expected == ApprovalStatus.REJECTED)
+            checkHours(getAssignment(record.getAssignmentId()), record.getDate(), record.getHours(), id);
         record.reopen(expected, actor);
         if (expected == ApprovalStatus.APPROVED) volunteer.restoreApprovedHours(previous);
         repository.saveApproval(record, volunteer);
@@ -398,6 +463,7 @@ public class VolunteerService {
                 .collect(Collectors.toList());
     }
 
+    /** The same certificate is never issued twice: something must have changed since the last one. */
     public VolunteerCertificate issueCertificate(int volunteerId, CertificateType type, User actor) {
         requireCoordinator(actor);
         Volunteer v = getVolunteer(volunteerId);
@@ -412,6 +478,12 @@ public class VolunteerService {
             throw new IllegalStateException(v.getName() + " has " + formatHours(hours) + " approved hours; "
                     + formatHours(MILESTONE_HOURS) + " are needed for an hours certificate.");
         }
+        boolean alreadyIssued = getCertificates(volunteerId).stream().anyMatch(c -> c.getType() == type
+                && c.getTotalHours() == hours && c.getCompletedTasks() == completed);
+        if (alreadyIssued)
+            throw new IllegalStateException(v.getName() + " already has this certificate. A new one can be issued"
+                    + " after more tasks are completed or more hours are approved.");
+
         VolunteerCertificate c = new VolunteerCertificate(repository.nextId("certificate"), volunteerId,
                 v.getName(), type, hours, (int) completed);
         repository.saveCertificate(c);

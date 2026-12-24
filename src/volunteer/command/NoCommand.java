@@ -1,8 +1,8 @@
 package volunteer.command;
 
-/** Empty remote slots are safe to press. */
+/** DESIGN PATTERN: Command (Null Object). Fills an empty slot of the invoker, so pressing it does nothing. */
 public final class NoCommand implements Command {
-    public void execute() { }
-    public void undo() { }
-    public String description() { return "Empty"; }
+    @Override public void execute() { }
+    @Override public void undo() { }
+    @Override public String description() { return "Empty"; }
 }

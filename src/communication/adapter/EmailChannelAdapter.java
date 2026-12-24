@@ -1,9 +1,8 @@
 package communication.adapter;
 
-import communication.model.ChannelType;
 import java.util.Objects;
 
-/** Adapter #1: Adapts SmtpEmailClient to the unified CommunicationChannel interface. */
+/** DESIGN PATTERN: Adapter (Adapter). Makes SmtpEmailClient usable as a CommunicationChannel. */
 public class EmailChannelAdapter implements CommunicationChannel {
     private final SmtpEmailClient smtpClient;
     private String lastResponse = "";
@@ -19,16 +18,6 @@ public class EmailChannelAdapter implements CommunicationChannel {
         String response = smtpClient.dispatchMail(recipient, safeSubject, safeBody);
         this.lastResponse = response;
         return response != null && response.startsWith("OK");
-    }
-
-    @Override
-    public ChannelType getChannelType() {
-        return ChannelType.EMAIL;
-    }
-
-    @Override
-    public String getChannelName() {
-        return "Email (SMTP Adapter)";
     }
 
     @Override

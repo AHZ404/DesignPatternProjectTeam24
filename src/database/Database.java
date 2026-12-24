@@ -1,13 +1,21 @@
 package database;
 
-import beneficiary.model.*;
+import beneficiary.model.AssistanceRequest;
+import beneficiary.model.Beneficiary;
+import beneficiary.model.ImpactRecord;
+import beneficiary.model.NeedAssessment;
+import beneficiary.model.Resource;
+import beneficiary.model.ResourceDistribution;
+import beneficiary.model.ServiceRecord;
 import communication.model.Message;
-import donation.model.*;
+import donation.model.Donation;
+import donation.model.Donor;
 import volunteer.model.Volunteer;
-import volunteer.model.VolunteerAssignment;
 import volunteer.model.VolunteerCertificate;
 import volunteer.model.VolunteerHourRecord;
-import volunteer.model.VolunteerTask;
+import volunteer.state.VolunteerAssignment;
+import volunteer.template.VolunteerTask;
+
 import java.io.Serializable;
 import java.util.*;
 
@@ -47,7 +55,7 @@ public class Database implements Serializable {
 
     // Communication Module
     public Map<Integer, Message> messages = new LinkedHashMap<>();
-    public List<volunteer.model.DecisionRequest> pendingDecisions = new ArrayList<>();
+    public List<volunteer.command.DecisionRequest> pendingDecisions = new ArrayList<>();
     public List<String> decisionLog = new ArrayList<>();
 
     public Database() { }

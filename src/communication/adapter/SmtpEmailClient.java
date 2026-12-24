@@ -1,7 +1,7 @@
 package communication.adapter;
 
 /**
- * Adaptee #1: Simulated third-party SMTP email library with an incompatible API.
+ * DESIGN PATTERN: Adapter (Adaptee). Simulated third-party SMTP email library with an incompatible API.
  * Expects (toAddress, header, htmlContent) and returns a status string starting with "OK".
  */
 public class SmtpEmailClient {

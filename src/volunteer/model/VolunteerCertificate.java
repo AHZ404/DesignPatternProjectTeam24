@@ -1,15 +1,8 @@
 package volunteer.model;
 
-import com.fasterxml.jackson.annotation.JsonAutoDetect;
-
 import java.io.Serializable;
-
 import java.time.LocalDate;
 
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,
-        getterVisibility = JsonAutoDetect.Visibility.NONE,
-        isGetterVisibility = JsonAutoDetect.Visibility.NONE,
-        setterVisibility = JsonAutoDetect.Visibility.NONE)
 public class VolunteerCertificate implements Serializable {
     private static final long serialVersionUID = 1L;
 
@@ -59,5 +52,6 @@ public class VolunteerCertificate implements Serializable {
     public int getVolunteerId() { return volunteerId; }
     public CertificateType getType() { return type; }
     public LocalDate getIssueDate() { return issueDate; }
+    public int getCompletedTasks() { return completedTasks; }
     public double getTotalHours() { return totalHours; }
 }

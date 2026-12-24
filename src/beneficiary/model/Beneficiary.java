@@ -1,6 +1,5 @@
 package beneficiary.model;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import java.io.Serializable;
 
 public final class Beneficiary implements Serializable {
@@ -17,11 +16,11 @@ public final class Beneficiary implements Serializable {
     public Beneficiary() { }
 
     public Beneficiary(
-            @JsonProperty("id") int id,
-            @JsonProperty("name") String name,
-            @JsonProperty("contact") String contact,
-            @JsonProperty("address") String address,
-            @JsonProperty("status") Status status) {
+            int id,
+            String name,
+            String contact,
+            String address,
+            Status status) {
         this.id = id;
         this.name = name;
         this.contact = contact;
@@ -36,5 +35,5 @@ public final class Beneficiary implements Serializable {
     public Status getStatus() { return status; }
 
     @Override
-    public String toString() { return id + " - " + name; }
+    public String toString() { return name; }
 }

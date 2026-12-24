@@ -1,17 +1,10 @@
 package volunteer.model;
 
-import com.fasterxml.jackson.annotation.JsonAutoDetect;
-
-import java.io.Serializable;
-
 import user.model.User;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY,
-        getterVisibility = JsonAutoDetect.Visibility.NONE,
-        isGetterVisibility = JsonAutoDetect.Visibility.NONE,
-        setterVisibility = JsonAutoDetect.Visibility.NONE)
 public class VolunteerHourRecord implements Serializable {
     private static final long serialVersionUID = 1L;
 

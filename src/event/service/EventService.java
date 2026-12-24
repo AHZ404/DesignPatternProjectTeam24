@@ -1,26 +1,26 @@
 package event.service;
 
-import communication.model.*;
+import communication.model.RecipientContact;
+import communication.model.RecipientRole;
 import communication.service.CommunicationService;
 import database.Database;
-import volunteer.model.TaskStatus;
 import database.JsonRepository;
 import event.model.Event;
 import event.model.EventRegistration;
+import volunteer.template.TaskStatus;
 
-import java.beans.PropertyChangeSupport;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+/** Business rules for events and tickets. Knows which account is signed in, so users only reach their own tickets. */
 public final class EventService {
     private final JsonRepository repository;
     private final CommunicationService communication;
     private final RecipientRole role;
     private final int userId;
     private final EventNotifications notifications;
-    private final PropertyChangeSupport changes = new PropertyChangeSupport(this);
 
     // Main supplies the signed-in account once per window.
     public EventService(JsonRepository repository, CommunicationService communication,
@@ -30,7 +30,6 @@ public final class EventService {
         this.role = Objects.requireNonNull(role);
         this.userId = userId;
         notifications = new EventNotifications(repository, communication);
-        changes.addPropertyChangeListener("event", notifications);
     }
 
     public boolean admin() { return role == RecipientRole.ORGANIZATION; }
@@ -76,8 +75,7 @@ public final class EventService {
             db.events.put(id, saved);
             return saved;
         });
-        // Fire only after persistence. Equal records produce no change notification.
-        if (previous != null) changes.firePropertyChange("event", previous, result);
+        if (previous != null && !previous.equals(result)) notifications.send(result, "Event updated");
         return result;
     }
 
@@ -113,9 +111,10 @@ public final class EventService {
         });
     }
 
-    public List<EventRegistration> tickets(int id) {
+    /** All tickets for the admin, and only their own tickets for everyone else. */
+    public List<EventRegistration> tickets() {
         return repository.read(db -> db.registrations.values().stream()
-                .filter(r -> r.eventId() == id && (admin() || r.belongsTo(role, userId))).toList());
+                .filter(r -> admin() || r.belongsTo(role, userId)).toList());
     }
 
     public List<RecipientContact> attendees() {

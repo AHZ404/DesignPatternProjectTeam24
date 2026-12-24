@@ -1,5 +1,7 @@
 package database;
 
+import com.fasterxml.jackson.annotation.JsonAutoDetect;
+import com.fasterxml.jackson.annotation.PropertyAccessor;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
@@ -12,7 +14,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.Function;
 
-/** Singleton: the one shared JSON database. Also the Observer subject that notifies UI screens of changes. */
+/**
+ * DESIGN PATTERN: Singleton. Private constructor and getInstance(): the whole system shares one database object.
+ * DESIGN PATTERN: Observer (Subject). After every saved change it notifies the registered screens.
+ */
 public final class JsonRepository {
     private static JsonRepository instance;
     private final List<DatabaseObserver> observers = new ArrayList<>();
@@ -48,14 +53,20 @@ public final class JsonRepository {
         this.filePath = Objects.requireNonNull(filePath).toAbsolutePath();
         this.mapper = new ObjectMapper();
         this.mapper.enable(SerializationFeature.INDENT_OUTPUT);
+        this.mapper.disable(SerializationFeature.FAIL_ON_EMPTY_BEANS); // CashPayment has no fields
         this.mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
         this.mapper.registerModule(new JavaTimeJsonModule());
+
+        // Save the private fields of every class, so the model classes need no JSON annotations
+        this.mapper.setVisibility(PropertyAccessor.ALL, JsonAutoDetect.Visibility.NONE);
+        this.mapper.setVisibility(PropertyAccessor.FIELD, JsonAutoDetect.Visibility.ANY);
+        this.mapper.setVisibility(PropertyAccessor.CREATOR, JsonAutoDetect.Visibility.ANY);
 
         // Polymorphic typing so polymorphic interface fields like IPaymentStrategy persist correctly
         this.mapper.activateDefaultTyping(
                 com.fasterxml.jackson.databind.jsontype.BasicPolymorphicTypeValidator.builder()
-                        .allowIfSubType("database.").allowIfSubType("donation.model.")
-                        .allowIfSubType("volunteer.model.").allowIfSubType("beneficiary.model.")
+                        .allowIfSubType("database.").allowIfSubType("donation.")
+                        .allowIfSubType("volunteer.").allowIfSubType("beneficiary.")
                         .allowIfSubType(communication.model.Message.class)
                         .allowIfSubType(java.util.LinkedHashMap.class)
                         .allowIfSubType(java.util.ArrayList.class)

@@ -3,7 +3,7 @@ package communication.adapter;
 import java.util.List;
 
 /**
- * Adaptee #3: Simulated social media platform SDK with an incompatible API.
+ * DESIGN PATTERN: Adapter (Adaptee). Simulated social media platform SDK with an incompatible API.
  * Expects (accountHandle, caption, hashtags) and returns a post reference ID (or null on failure).
  */
 public class SocialMediaApi {

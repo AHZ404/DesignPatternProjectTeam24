@@ -1,62 +1,74 @@
 package volunteer.command;
 
 import java.util.ArrayDeque;
-import java.util.Deque;
 import java.util.Arrays;
+import java.util.Deque;
 
-/** Two paired slots, one for the current selection and one for a pinned selection. */
+/**
+ * DESIGN PATTERN: Command (Invoker). Works like a remote control: each slot has an "on" command (approve)
+ * and an "off" command (reject). It runs commands without knowing what they do, and remembers them for undo and redo.
+ */
 public final class CommandInvoker {
-    public static final int SELECTED = 0, PINNED = 1;
-    private final Command[] on = new Command[2];
-    private final Command[] off = new Command[2];
-    private final Deque<Command> done = new ArrayDeque<>();
-    private final Deque<Command> undone = new ArrayDeque<>();
-    private final CommandJournal journal;
+    public static final int SELECTED = 0; // slot for the rows selected in the table
+    public static final int PINNED = 1;   // slot for the rows the coordinator pinned
 
-    public CommandInvoker(CommandJournal journal) {
-        this.journal = journal;
-        Arrays.fill(on, new NoCommand());
-        Arrays.fill(off, new NoCommand());
+    private final Command[] onCommands = new Command[2];
+    private final Command[] offCommands = new Command[2];
+    private final Deque<Command> undoStack = new ArrayDeque<>();
+    private final Deque<Command> redoStack = new ArrayDeque<>();
+    private final CommandLog log;
+    private final CommandQueue queue;
+
+    public CommandInvoker(CommandLog log, CommandQueue queue) {
+        this.log = log;
+        this.queue = queue;
+        Arrays.fill(onCommands, new NoCommand());
+        Arrays.fill(offCommands, new NoCommand());
     }
 
     public void setCommand(int slot, Command onCommand, Command offCommand) {
-        on[slot] = onCommand;
-        off[slot] = offCommand;
+        onCommands[slot] = onCommand;
+        offCommands[slot] = offCommand;
     }
 
-    public void pressButton(int slot, boolean useOn) {
-        execute(useOn ? on[slot] : off[slot], false);
+    public void pressOn(int slot) { run(onCommands[slot]); }
+    public void pressOff(int slot) { run(offCommands[slot]); }
+
+    private void run(Command command) {
+        if (command instanceof NoCommand) {
+            command.execute();
+            return; // An empty slot leaves the log and undo history unchanged.
+        }
+        log.record("Execute", command, command::execute);
+        remember(command);
     }
 
-    public void executeQueued(Command command) { execute(command, true); }
+    /** Runs the command built from the oldest queued request, and takes that request out of the queue. */
+    public void runQueued(Command command) {
+        log.record("Queued", command, () -> {
+            // Both steps are in the same transaction. Failure restores the request.
+            queue.removeFirst();
+            command.execute();
+        });
+        remember(command);
+    }
 
-    private void execute(Command command, boolean queued) {
-        if (command instanceof NoCommand) return;
-        journal.commit(queued ? "Queued" : "Execute", command, command::execute, queued);
-        done.push(command);
-        undone.clear();
+    private void remember(Command command) {
+        undoStack.push(command);
+        redoStack.clear();
     }
 
     public void undo() {
-        if (done.isEmpty()) throw new IllegalStateException("Nothing to undo in this session.");
-        Command last = done.peek();
-        journal.commit("Undo", last, last::undo, false);
-        undone.push(done.pop());
+        if (undoStack.isEmpty()) throw new IllegalStateException("There is nothing to undo.");
+        Command command = undoStack.peek();
+        log.record("Undo", command, command::undo);
+        redoStack.push(undoStack.pop());
     }
 
     public void redo() {
-        if (undone.isEmpty()) throw new IllegalStateException("Nothing to redo in this session.");
-        Command next = undone.peek();
-        journal.commit("Redo", next, next::execute, false);
-        done.push(undone.pop());
-    }
-
-    @Override
-    public String toString() {
-        StringBuilder result = new StringBuilder();
-        for (int i = 0; i < on.length; i++)
-            result.append("Slot ").append(i).append("  ").append(on[i].description())
-                  .append(" / ").append(off[i].description()).append("\n");
-        return result.toString();
+        if (redoStack.isEmpty()) throw new IllegalStateException("There is nothing to redo.");
+        Command command = redoStack.peek();
+        log.record("Redo", command, command::execute);
+        undoStack.push(redoStack.pop());
     }
 }

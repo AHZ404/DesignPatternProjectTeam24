@@ -1,12 +1,15 @@
 package communication.controller;
 
-import communication.model.*;
+import communication.model.ChannelType;
+import communication.model.Message;
+import communication.model.RecipientContact;
+import communication.model.RecipientRole;
 import communication.service.CommunicationService;
 
 import java.util.List;
 import java.util.Objects;
 
-// MVC Controller for the Communication Module: delegates UI actions to CommunicationService.
+/** MVC Controller for messages. */
 public final class CommunicationController {
     private final CommunicationService service;
 
@@ -42,10 +45,6 @@ public final class CommunicationController {
 
     public List<Message> listMessages() {
         return service.listMessages();
-    }
-
-    public List<Message> listMessagesFiltered(RecipientRole roleFilter, ChannelType channelFilter, String keyword) {
-        return service.listMessagesFiltered(roleFilter, channelFilter, keyword);
     }
 
     public List<Message> listMessagesForUser(RecipientRole role, int userId, String userContact) {

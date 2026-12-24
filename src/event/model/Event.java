@@ -21,5 +21,5 @@ public record Event(int id, String title, String type, String location, String d
         return new Event(id, title, type, location, description, start, end, capacity, next);
     }
 
-    @Override public String toString() { return "#" + id + " " + title; }
+    @Override public String toString() { return title; }
 }

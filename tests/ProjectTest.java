@@ -1,25 +1,31 @@
+import beneficiary.controller.BeneficiaryController;
+import beneficiary.model.AssistanceRequest.Status;
+import beneficiary.service.BeneficiaryService;
+import beneficiary.view.InventoryPage;
+import beneficiary.view.RequestsPage;
+import communication.model.ChannelType;
+import communication.factory.CommunicationChannelFactory;
+import communication.service.CommunicationService;
+import database.DatabaseObserver;
 import database.JsonRepository;
 import donation.controller.DonationController;
+import donation.decorator.FeeCoveredPayment;
 import donation.service.DonationService;
-import donation.model.*;
-import donation.view.DonationPanel;
-import beneficiary.controller.BeneficiaryController;
-import beneficiary.service.BeneficiaryService;
-import beneficiary.view.BeneficiaryPanel;
-import beneficiary.model.AssistanceRequest.Status;
+import donation.strategy.*;
+import user.model.EventCoordinator;
+import volunteer.command.ApproveHoursCommand;
 import volunteer.controller.VolunteerController;
-import volunteer.view.VolunteerPanel;
+import volunteer.factory.VolunteerTaskFactory;
 import volunteer.model.*;
 import volunteer.service.*;
-import volunteer.command.*;
-import user.model.EventCoordinator;
-import javax.swing.*;
-import java.awt.Component;
-import java.awt.Container;
+import volunteer.state.AssignmentStatus;
+import volunteer.template.*;
+import volunteer.view.HoursPage;
+
+import javax.swing.SwingUtilities;
 import java.nio.file.*;
 import java.time.*;
 import java.util.List;
-import java.util.function.Predicate;
 
 /** Runs against a temporary directory, including a real save and fresh JVM reload. */
 public class ProjectTest {
@@ -37,21 +43,6 @@ public class ProjectTest {
             return;
         }
         throw new AssertionError(label);
-    }
-
-    private static Component find(Component component, Predicate<Component> match) {
-        if (match.test(component)) return component;
-        if (component instanceof Container container) {
-            for (Component child : container.getComponents()) {
-                Component hit = find(child, match);
-                if (hit != null) return hit;
-            }
-        }
-        return null;
-    }
-
-    private static JButton button(Component panel, String text) {
-        return (JButton) find(panel, c -> c instanceof JButton b && text.equals(b.getText()));
     }
 
     public static void main(String[] args) throws Exception {
@@ -78,6 +69,8 @@ public class ProjectTest {
             var db = JsonRepository.getInstance();
             check(db.read(d -> d.volunteers.values().iterator().next().getApprovedHours()) == 3, "Approved hours persisted");
             check(db.read(d -> d.volunteerCertificates.size()) == 1, "Certificate persisted");
+            check(db.read(d -> d.volunteerAssignments.values().iterator().next().getStatus()) == AssignmentStatus.COMPLETED, "Assignment state persisted");
+            check(db.read(d -> d.pendingDecisions.size()) == 1 && !db.read(d -> d.decisionLog.isEmpty()), "Command queue and log persisted");
             check(db.read(d -> d.volunteerHours.values().stream().filter(h -> h.getApprovalStatus() == ApprovalStatus.REJECTED).count()) == 1, "Rejection persisted");
             check(db.read(d -> d.resources.get(d.donations.get(1).getResourceId()).getStock()) == 10075, "Stock link persisted");
             check(new DonationService(db).generateReceipt(1).contains("3%"), "Decorator persisted");
@@ -90,28 +83,27 @@ public class ProjectTest {
         var donations = new DonationService(db);
         var dc = new DonationController(donations);
         var b = new BeneficiaryService(db);
-        var v = new VolunteerService(new JsonVolunteerRepository(db), new VolunteerTaskFactory(), new ConsoleVolunteerNotifier());
+        var v = new VolunteerService(new VolunteerRepository(db), new VolunteerTaskFactory(), new CommunicationService(db));
         var admin = new EventCoordinator(0, "Administrator", "admin@ngo.org", "");
         var controller = new VolunteerController(v, admin);
-        var panel = new VolunteerPanel(controller);
-        panel.setDialogsEnabled(false);
-        var inventory = new BeneficiaryPanel(new BeneficiaryController(b));
-        db.registerObserver(inventory);
-        db.registerObserver(new DonationPanel(dc));
-        db.registerObserver(panel);
+        int[] refreshes = {0};
+        DatabaseObserver counter = () -> refreshes[0]++;
+        db.registerObserver(counter);
+        db.registerObserver(new InventoryPage(new BeneficiaryController(b)));
+        db.registerObserver(new RequestsPage(new BeneficiaryController(b), null));
+        db.registerObserver(new HoursPage(controller, null));
 
         int donor = donations.addDonor("Sam", "sam@example.org", "123", "T1").getDonorId();
-        var card = dc.submitDonation(donor,"Credit Card",new String[]{"100.75","TEST"},true);
+        var card = dc.submitDonation(donor, 100.75, DonationController.CREDIT_CARD, true, "TEST");
         check(card.getPaymentStrategy() instanceof FeeCoveredPayment, "Card wrapped");
         check(b.listResources().get(0).getStock() == 10075, "Financial inventory in cents");
-        check(find(inventory, c -> c instanceof JTable t && t.getColumnCount() == 4
-                && t.getRowCount() == 1 && t.getValueAt(0,3).equals(10075)) != null, "Observer refreshes inventory");
+        check(refreshes[0] == 2, "Observer: one notification for each saved change");
         blocked("Zero amount", () -> donations.recordDonation(donor,0,new CashPayment()));
         blocked("Non-finite amount", () -> donations.recordDonation(donor,Double.NaN,new CashPayment()));
         blocked("Invalid check", () -> new CheckPayment("", "Bank"));
         blocked("Invalid item quantity", () -> new InKindPayment("Rice","Food",-1));
         blocked("Donor history protected", () -> donations.deleteDonor(donor));
-        var gift = dc.submitDonation(donor,"In-Kind Item",new String[]{"20","Rice","Food","10"},false);
+        var gift = dc.submitDonation(donor, 20, DonationController.IN_KIND, false, "Rice", "Food", "10");
         int rice = gift.getResourceId();
         var other = donations.recordDonation(donor, 5, new CashPayment());
         b.restock(other.getResourceId(), 30);
@@ -141,50 +133,75 @@ public class ProjectTest {
         b.recordService(a,"Education",valid,"");
         b.recordImpact(a,"Completed course","");
         check(b.impactSummary(a).contains("Completed course"),"Service and impact report");
-        new DonationPanel(dc, donor);
-        new BeneficiaryPanel(new BeneficiaryController(b),a);
+        for (ChannelType type : ChannelType.values())
+            check(new CommunicationChannelFactory().createChannel(type) != null, "Factory creates the " + type + " adapter");
 
         var volunteer = v.registerVolunteer("Sara","sara@example.org","123",List.of("Workshop"));
         int id = volunteer.getUserId();
         LocalDate today = LocalDate.now();
         v.addAvailability(id,today.getDayOfWeek(),LocalTime.of(8,0),LocalTime.of(17,0));
-        controller.handleCreateTask(TaskType.WORKSHOP,"Tutoring",today.toString(),"09:00","14:00","Cairo","",1,null,"Math","");
-        var task = v.getAllTasks().get(0);
-        check(task instanceof WorkshopTask && task.getTypeDetails().contains("Math"),"Factory and task configuration");
-        int assignment = v.assignTask(id,task.getTaskId(),"Teacher",admin).getAssignmentId();
-        v.acceptAssignment(assignment);
-        JTable tasks = (JTable) find(panel, c -> c instanceof JTable t && t.getColumnCount() == 11);
-        tasks.setRowSelectionInterval(0,0);
-        button(panel,"Start task").doClick();
-        check(task.getStatus() == TaskStatus.IN_PROGRESS, "Start task through Swing");
-        blocked("Prevent repeated start", () -> v.startTask(task.getTaskId(), admin));
-        blocked("Finish requires resolved assignments", () -> v.finishTask(task.getTaskId(), admin));
-        int first = v.recordHours(assignment,today,1).getRecordId();
-        v.recordHours(assignment,today,2);
-        int last = v.recordHours(assignment,today,1).getRecordId();
-        blocked("Volunteer cannot approve", () -> new ApproveHoursCommand(v,first,volunteer).execute());
-        JTable hours = (JTable) find(panel,c -> c instanceof JTable t && t.getColumnCount()==7 && t.getColumnName(5).equals("Approval"));
-        hours.setRowSelectionInterval(0,1);
-        button(panel,"Approve").doClick();
-        check(volunteer.getApprovedHours() == 3 && controller.decisionHistory().size() == 2, "Bulk approval through Swing");
-        button(panel,"Undo").doClick();
-        check(volunteer.getApprovedHours() == 0, "Undo macro");
-        button(panel,"Redo").doClick();
-        check(volunteer.getApprovedHours() == 3, "Redo macro");
-        hours.setRowSelectionInterval(2,2);
-        button(panel,"Reject").doClick();
-        check(v.getHourRecord(last).getApprovalStatus() == ApprovalStatus.REJECTED && volunteer.getApprovedHours()==3,"Swing rejection");
-        controller.decideHours(List.of(first),true);
-        check(controller.decisionHistory().size()==7 && volunteer.getApprovedHours()==3, "No duplicate credit or false history");
-        v.completeAssignment(assignment,admin);
-        button(panel,"Finish task").doClick();
-        check(v.getTask(task.getTaskId()).getStatus() == TaskStatus.COMPLETED, "Finish task through Swing");
-        blocked("Volunteer cannot issue certificate", () -> v.issueCertificate(id,CertificateType.PARTICIPATION,volunteer));
-        v.issueCertificate(id,CertificateType.PARTICIPATION,admin);
-        var personal = new VolunteerPanel(new VolunteerController(v,volunteer),id);
-        check(button(personal,"Activate")==null && button(personal,"Approve")==null && button(personal,"Issue certificate")==null,
-                "Personal view excludes admin actions");
-        check(find(personal,c -> c instanceof JTextArea t && t.getText().contains("VC-"))!=null,"Personal certificate visible");
-        blocked("Volunteer cannot reactivate", () -> v.activateVolunteer(id,volunteer));
+        var task = controller.createWorkshop("Tutoring", today.atTime(9, 0), today.atTime(14, 0), "Math", List.of("Books"));
+        controller.saveTask(task);
+        check(task instanceof WorkshopTask && task.getTypeDetails().contains("Math"), "Factory creates a workshop");
+        int assignment = v.assignTask(id, task.getTaskId(), "Teacher", admin).getAssignmentId();
+
+        // State: what is allowed depends on the current state
+        blocked("State: a pending assignment cannot be completed", () -> controller.complete(assignment));
+        controller.accept(assignment);
+        blocked("State: an accepted assignment cannot be accepted again", () -> controller.accept(assignment));
+
+        // Template Method: the same steps, with different instructions for each task type
+        String report = controller.startTask(task.getTaskId());
+        check(report.contains("teach the topic: Math") && report.contains("Books"), "Template Method: workshop report with hook");
+        check(!new OutreachTask("Visit", today.atTime(9, 0), today.atTime(10, 0)).startTask().contains("materials"),
+                "Template Method: outreach report without hook");
+        check(task.getStatus() == TaskStatus.IN_PROGRESS, "Task started");
+        blocked("Prevent repeated start", () -> controller.startTask(task.getTaskId()));
+        blocked("Finish requires resolved assignments", () -> controller.finishTask(task.getTaskId()));
+
+        // Command: approve, reject, macro, undo, redo, log, queue and pinned records
+        int first = v.recordHours(assignment, today, 1).getRecordId();
+        int second = v.recordHours(assignment, today, 2).getRecordId();
+        int last = v.recordHours(assignment, today, 1).getRecordId();
+        blocked("Volunteer cannot approve", () -> new ApproveHoursCommand(v, first, volunteer).execute());
+        blocked("Nothing to undo yet", controller::undo);
+        int before = refreshes[0];
+        controller.approveHours(List.of(first, second));
+        check(controller.getVolunteer(id).getApprovedHours() == 3 && controller.decisionLog().size() == 2, "Macro approves two records");
+        check(refreshes[0] == before + 1, "Macro is saved once");
+        controller.undo();
+        check(controller.getVolunteer(id).getApprovedHours() == 0, "Undo macro");
+        controller.redo();
+        check(controller.getVolunteer(id).getApprovedHours() == 3, "Redo macro");
+        controller.rejectHours(List.of(last));
+        check(v.getHourRecord(last).getApprovalStatus() == ApprovalStatus.REJECTED && controller.getVolunteer(id).getApprovedHours() == 3, "Reject");
+        int logged = controller.decisionLog().size();
+        blocked("Failed macro changes nothing", () -> controller.approveHours(List.of(last, first)));
+        check(controller.decisionLog().size() == logged && controller.getVolunteer(id).getApprovedHours() == 3
+                && v.getHourRecord(last).getApprovalStatus() == ApprovalStatus.REJECTED, "No false log entry or half-done macro");
+
+        controller.undo(); // the last record is pending again
+        controller.pinHours(List.of(last));
+        controller.approvePinned();
+        check(controller.getVolunteer(id).getApprovedHours() == 4 && controller.pinnedHours().equals(List.of(last)), "Approve pinned record");
+        controller.undo();
+        controller.queueHours(List.of(last), true);
+        blocked("Same record cannot be queued twice", () -> controller.queueHours(List.of(last), false));
+        controller.discardNextQueued();
+        controller.queueHours(List.of(last), false);
+        controller.runAllQueued();
+        check(controller.queuedDecisions().isEmpty() && v.getHourRecord(last).getApprovalStatus() == ApprovalStatus.REJECTED,
+                "Queued rejection runs");
+        int waiting = v.recordHours(assignment, today, 1).getRecordId();
+        controller.queueHours(List.of(waiting), true); // stays in the queue, checked after the reload
+
+        controller.complete(assignment);
+        controller.finishTask(task.getTaskId());
+        check(v.getTask(task.getTaskId()).getStatus() == TaskStatus.COMPLETED, "Finish task");
+        blocked("Volunteer cannot issue certificate", () -> v.issueCertificate(id, CertificateType.PARTICIPATION, volunteer));
+        controller.issueCertificate(id, CertificateType.PARTICIPATION);
+        blocked("Same certificate cannot be issued twice", () -> controller.issueCertificate(id, CertificateType.PARTICIPATION));
+        check(controller.getCertificates(id).size() == 1, "Only one certificate exists");
+        blocked("Volunteer cannot reactivate", () -> v.activateVolunteer(id, volunteer));
     }
 }

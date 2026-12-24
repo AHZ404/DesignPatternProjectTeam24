@@ -1,12 +1,13 @@
 import database.JsonRepository;
 import donation.controller.DonationController;
-import donation.model.CashPayment;
-import donation.service.DonationProxy;
+import donation.proxy.DonationProxy;
 import donation.service.DonationService;
-import donation.view.DonationPanel;
+import donation.view.DonationsPage;
+import donation.view.DonorsPage;
 import java.nio.file.Files;
 import javax.swing.SwingUtilities;
 
+/** Proxy pattern: a donor can only reach their own donations, and the admin can reach all of them. */
 public class DonationProxyTest {
     private static void denied(Runnable operation) {
         try {
@@ -32,15 +33,15 @@ public class DonationProxyTest {
             var alice = new DonationController(DonationProxy.forDonor(service, a));
 
             // Create Bob's donation first to show why donation ID cannot stand in for donor ID.
-            int other = admin.recordDonation(b, 20, new CashPayment()).getDonationId();
-            int own = alice.recordDonation(a, 15, new CashPayment()).getDonationId();
+            int other = admin.submitDonation(b, 20, DonationController.CASH, false).getDonationId();
+            int own = alice.submitDonation(a, 15, DonationController.CASH, false).getDonationId();
             check(admin.listDonations().size() == 2 && admin.listDonors().size() == 2);
             check(alice.listDonations().size() == 1 && alice.listDonors().size() == 1);
             check(alice.generateReceipt(own).contains("Alice"));
-            check(alice.generateTaxSummary(a, 2026).contains("Alice"));
+            check(alice.generateTaxSummary(a, java.time.Year.now().getValue()).contains("Alice"));
             denied(() -> alice.generateReceipt(other));
-            denied(() -> alice.generateTaxSummary(b, 2026));
-            denied(() -> alice.recordDonation(b, 50, new CashPayment()));
+            denied(() -> alice.generateTaxSummary(b, java.time.Year.now().getValue()));
+            denied(() -> alice.submitDonation(b, 50, DonationController.CASH, false));
             denied(() -> alice.deleteDonation(own));
             denied(() -> alice.updateDonor(b, "Changed", "", "", ""));
             denied(() -> alice.deleteDonor(b));
@@ -48,8 +49,9 @@ public class DonationProxyTest {
             check(admin.generateReceipt(other).contains("Bob"));
             check(admin.listDonations().size() == 2);
             SwingUtilities.invokeAndWait(() -> {
-                new DonationPanel(admin);
-                new DonationPanel(alice, a);
+                new DonationsPage(admin, true).refresh();
+                new DonorsPage(admin).refresh();
+                new DonationsPage(alice, false).refresh();
             });
             admin.deleteDonation(own);
             check(alice.listDonations().isEmpty() && admin.listDonations().size() == 1);

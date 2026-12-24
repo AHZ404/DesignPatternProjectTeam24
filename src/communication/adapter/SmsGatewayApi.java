@@ -1,7 +1,7 @@
 package communication.adapter;
 
 /**
- * Adaptee #2: Simulated third-party SMS gateway API with an incompatible API.
+ * DESIGN PATTERN: Adapter (Adaptee). Simulated third-party SMS gateway API with an incompatible API.
  * Expects (phoneNumber, textBody) and returns an HTTP-like integer status code (200 = success).
  */
 public class SmsGatewayApi {
@@ -12,7 +12,7 @@ public class SmsGatewayApi {
     }
 
     public int pushTextMessage(String phoneNumber, String textBody) {
-        if (phoneNumber == null || phoneNumber.isBlank()) {
+        if (phoneNumber == null || !phoneNumber.matches("[+]?[0-9() .-]*[0-9][0-9() .-]*")) {
             return 400;
         }
         System.out.println("[SMS " + providerName + "] To: " + phoneNumber + " | Text: " + textBody);

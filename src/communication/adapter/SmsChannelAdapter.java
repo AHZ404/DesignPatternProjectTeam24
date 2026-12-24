@@ -1,9 +1,8 @@
 package communication.adapter;
 
-import communication.model.ChannelType;
 import java.util.Objects;
 
-/** Adapter #2: Adapts SmsGatewayApi to the unified CommunicationChannel interface. */
+/** DESIGN PATTERN: Adapter (Adapter). Makes SmsGatewayApi usable as a CommunicationChannel. */
 public class SmsChannelAdapter implements CommunicationChannel {
     private static final int MAX_SMS_LENGTH = 160;
     private final SmsGatewayApi smsGateway;
@@ -26,16 +25,6 @@ public class SmsChannelAdapter implements CommunicationChannel {
                 ? "OK (" + statusCode + "): SMS sent via " + smsGateway.getProviderName()
                 : "ERR (" + statusCode + "): SMS rejected by " + smsGateway.getProviderName();
         return success;
-    }
-
-    @Override
-    public ChannelType getChannelType() {
-        return ChannelType.SMS;
-    }
-
-    @Override
-    public String getChannelName() {
-        return "SMS (Gateway Adapter)";
     }
 
     @Override
